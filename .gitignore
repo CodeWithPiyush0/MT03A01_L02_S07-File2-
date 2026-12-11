@@ -1,0 +1,9 @@
+# Dev-only material - kept on disk, not in the repo (and not served by Vercel)
+MT03A01_L02_S07_Feedback_Revised.pptx
+*.pptx
+_feedback/
+_review_shots/
+vo_source/
+_archive_v1/
+__pycache__/
+*.pyc

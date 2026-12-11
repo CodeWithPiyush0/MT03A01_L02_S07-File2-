@@ -26,7 +26,7 @@
       ]
     },
     {
-      "source": "/(index\\.html|MT03A01_L01_S05\\.html|app\\.js|style\\.css|swiftpal-bridge\\.js)",
+      "source": "/(index\\.html|MT03A01_L02_S07\\.html|app\\.js|style\\.css|swiftpal-bridge\\.js)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
