@@ -1,3 +1,22 @@
+# MT03A01_L02_S07 — round 14 (hotfix): the live site played the old VOs (2026-12-11)
+
+Source: the user's message of 2026-12-11 ("in live version its playing the old generic VOs please fix it asap"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| H1 | Live version plays the old VOs | ✅ | **Cause:** the 60 re-recorded VOs keep their first-draft names, and `vercel.json` let browsers keep anything under `/assets/` for a day, then use it stale for up to 7 more days (`max-age=86400, stale-while-revalidate=604800`). The commit `e451a9c` does contain the new clips; a browser that had opened the old build simply never asked for them again. **Reproduced** on a local server sending the same headers: after the server's `vo_landing.ogg` changed from 26,750 to 33,636 bytes, a reload still played 26,750, both from the app's loader and from the browser's cache. **Fix:** (1) app.js: the asset loader fetches with `cache: "no-cache"`, so every file is checked with the server on each load; (2) `vercel.json`: `/assets/` is now `public, max-age=0, must-revalidate`, like the HTML and JS. **After:** with the old clip cached under the old headers, deploying the fix plus the new clip and reloading once gives 33,636 in the loader and in the browser's cache. **Cost:** on a repeat visit all 267 asset requests were 304 (not modified), so nothing is downloaded again unless it changed. 0 console errors. |
+
+## Card diff (round 14)
+None. app.js: one `fetch` option in the asset loader. vercel.json: the `/assets/` Cache-Control. index.html = MT03A01_L02_S07.html: `?v=` → `20261211t`.
+
+## EAR-CHECK (round 14)
+No new sounds or VO.
+
+## Observations: noticed, NOT changed
+- I could not open the live URL from here. After you push and Vercel deploys, one normal reload on any device should play the new VOs. If one still plays the old voice, send me the link and the device or browser.
+- Any future re-recorded VO or redrawn picture can keep its file name: the revalidation now picks it up.
+
 # MT03A01_L02_S07 — round 13: Codex's round-12 pictures in, cover tidied (2026-12-11)
 
 Source: the user's message of 2026-12-11 ("codex have generated assets so now use it, in the cover page remove, "ikai, dahai, and saikra" text from it, also if needed add a character there it feels bit empty (only if it will look good otherwise skip adding character)"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

@@ -5240,7 +5240,11 @@ const Assets = (function(){
     const abort = ()=>{ try{ if(ctl) ctl.abort(); }catch(e){} end(null); };   // stalled / too long: counts as done
     const arm = ()=>{ clearTimeout(stallT); stallT = setTimeout(abort, STALL_MS); };
     capT = setTimeout(abort, it.tag <= CRIT ? CRIT_CAP_MS : CAP_MS); arm();
-    fetch(it.src, ctl ? { signal: ctl.signal } : undefined).then(r =>{
+    /* (user 2026-12-11: "in live version its playing the old generic VOs") a re-recorded clip keeps its name, so a browser
+       that had the old one kept playing it from its cache (assets were cached a day, then up to a week while revalidating).
+       "no-cache": every file is checked with the server on each load - an unchanged one is a 304 (no download), a changed
+       one comes fresh, and the browser's cache is updated with it too */
+    fetch(it.src, ctl ? { signal: ctl.signal, cache: "no-cache" } : { cache: "no-cache" }).then(r =>{
       if(!r.ok) throw new Error("HTTP " + r.status);
       const len = +r.headers.get("content-length");
       if(len > 0 && !r.headers.get("content-encoding")) it.size = len;
