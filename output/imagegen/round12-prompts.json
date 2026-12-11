@@ -1,0 +1,42 @@
+[
+  {
+    "name": "cover_board",
+    "prompt": "Use case: illustration-story. Production art for children's educational game age8. Clean flat-vector children's-book style, soft gradients, light inner shadows, no black outlines. The attached image is a POSITION GUIDE ONLY: remove ALL annotations, guide lines, colored markers, labels and checkerboard; paint only the requested asset. No text, numbers, letters, logos, characters, faces, flame or smoke. Opaque full backdrop, exact aspect2426:1260. Warm plain cream-peach wall #FFF4E2 top to #F3D9B2 bottom. ONLY big empty green chalkboard with warm honey wood frame and wooden tray. Match guide positions EXACTLY relative to entire2426x1260 canvas: frame outer x512?1914 y244?960, width28; EMPTY mid-green #2F5E48 to #3C6B53 writing face x540?1886 y272?932. Tray x580?1846 y948?980. No writing on board, very faint corner smudges only. Top y0?236 plain light wall, bottom-left x0?500 y760?1260 plain, bottom center around1212,1096 plain wall. Nothing else, no floor or table or children or window or plant. Subtle wood grain and soft shadow beneath frame."
+  },
+  {
+    "name": "rk_rocket",
+    "prompt": "Use case: illustration-story. Production art for children's educational game age8. Clean flat-vector children's-book style, soft gradients, light inner shadows, no black outlines. The attached image is a POSITION GUIDE ONLY: remove ALL annotations, guide lines, colored markers, labels and checkerboard; paint only the requested asset. No text, numbers, letters, logos, characters, faces, flame or smoke. Transparent canvas exact aspect440:840. Guide's LEFT440x840 region is the asset canvas; right side annotations are NOT part of asset. Preserve exact guide outline and placement: upright white rocket with red cone tip at220,24, red fins y496?708, short gray nozzle bottom y716. Transparent empty space below nozzle until y840 for code flame. Round light-blue #BFE6FF glass centered220,296 radius80 with dark blue-gray rim; MUST retain exact window position and radius, empty plain glass for face overlay. Body inlet center220,412 plain white. Muted unlit band at y452?488 and three small unlit blue-gray portholes near y552. White softly shaded hull, red fins, no tilt or ground shadow. Entire rocket fits canvas, transparent outside silhouette. Do not copy annotations, dashed boxes or yellow inlet guide dot."
+  },
+  {
+    "name": "rk_can",
+    "prompt": "Use case: illustration-story. Production art for children's educational game age8. Clean flat-vector children's-book style, soft gradients, light inner shadows, no black outlines. The attached image is a POSITION GUIDE ONLY: remove ALL annotations, guide lines, colored markers, labels and checkerboard; paint only the requested asset. No text, numbers, letters, logos, characters, faces, flame or smoke. Transparent canvas exact aspect240:300. Use ONLY guide's left240x300 asset area; ignore annotation region. Rounded blue canister: dark cap x80?160 y8?48; blue body x20?220 y56?288. Preserve outline and geometry. Dark-blue edge, subtle soft left-edge highlight. Number overlay area centered122,172 size156x84 MUST be plain even blue, no inset label or symbols. No handle added. Empty outside can alpha transparent."
+  },
+  {
+    "name": "vb_cell",
+    "prompt": "Use case: illustration-story. Production art for children's educational game age8. Clean flat-vector children's-book style, soft gradients, light inner shadows, no black outlines. The attached image is a POSITION GUIDE ONLY: remove ALL annotations, guide lines, colored markers, labels and checkerboard; paint only the requested asset. No text, numbers, letters, logos, characters, faces, flame or smoke. Transparent horizontal canvas exact aspect432:192. Use ONLY guide's left432x192 area; ignore annotation region. Battery power-cell answer card lying sideways, rounded rectangular light blue-white body x0?400 y0?192, blue-grey rim, small terminal nub on right x400?422 y60?132. Exact guide silhouette and positions, no added margins. Plain evenly light number zone centered200,96 size240x96. Subtle inner shadow, rounded rim. No lightning, plus/minus or signs. Transparent outside rounded body and terminal."
+  },
+  {
+    "name": "vb_body",
+    "prompt": "Use case: illustration-story. Production art for children's educational game age8. Clean flat-vector children's-book style, soft gradients, light inner shadows, no black outlines. The attached image is a POSITION GUIDE ONLY: remove ALL annotations, guide lines, colored markers, labels and checkerboard; paint only the requested asset. No text, numbers, letters, logos, characters, faces, flame or smoke. Transparent square canvas exact240x240. ONLY guide's top-left240x240 is asset; ignore all annotations. Bot body SHELL TILE, radius60 rounded square filling x0?240 y0?240. Pale blue-white panel #EEF4FC to #DCE7F6, uniform blue-grey #6E8DB8 rim on every edge. Nine-slice scalable with cuts x60,180 y60,180: corners radius60, all straight edges constant thickness and color, very plain EVEN middle. No screws, eyes, screen, meter, antenna, slot, arms, boots or details anywhere. No guide grid. Alpha transparent outside rounded corners."
+  },
+  {
+    "name": "rk_can repair",
+    "prompt": "Edit this blue canister asset. Keep its exact canvas, silhouette, cap, rim and left highlight. CRITICAL repair: its middle currently has a transparent hole/dark patch. Fill the ENTIRE can body with continuous fully OPAQUE even bright blue #299DF2, especially the large central number zone. There must be NO transparent pixels inside the can body and NO dark central shading or hole or label. Transparency ONLY outside the can silhouette. Keep dark cap and blue rim. No numbers, text, letters, logo, icons or symbols. Soft clean flat-vector children's-book style. Preserve geometry and location exactly."
+  },
+  {
+    "name": "rk_rocket_lit",
+    "prompt": "Precise lighting edit of attached rocket. Change ONLY the gray horizontal band into a glowing yellow band and the three small lower portholes into glowing light-blue lights. Leave the large main window plain light-blue, empty. ALL other pixels, rocket silhouette, body, red nose and fins, nozzle, canvas dimensions, position, transparency and large window must remain IDENTICAL pixel for pixel. No rescaling, repositioning, added margin, extra objects, flame, smoke or text. Transparent background preserved. This is a crossfade state, so EXACT alignment is essential."
+  },
+  {
+    "name": "rk_can_ok",
+    "prompt": "Precise recoloring edit. Change ONLY the blue can BODY to bright green #2BCB5A with a darker green rim. Preserve existing gentle left highlight as light green. Cap stays dark blue-gray unchanged. All outlines, silhouette, canvas dimensions, object position, alpha and geometry IDENTICAL pixel for pixel to attached can; no rescaling or repositioning. Body remains fully OPAQUE, entire central number zone even green with no hole, label or text. True transparent outside can."
+  },
+  {
+    "name": "vb_cell_ok",
+    "prompt": "Precise recoloring edit. Change ONLY the light-blue-white battery body to very PALE GREEN and its blue-gray rim and right terminal to GREEN #00B132. Keep number zone very light pale green and plain for dark blue numbers overlaid by code. All outlines, corners, silhouette, canvas dimensions, position and alpha IDENTICAL pixel for pixel; no rescaling or repositioning. Preserve same shading and design. No numbers, symbols, text, bolts or signs. Transparent outside battery."
+  },
+  {
+    "name": "rk_can_ok solid green intermediate",
+    "prompt": "Recolor the attached blue can into its correct-answer GREEN state. Exact same shape, dimensions, position, shading, cap and highlight. Change blue body to bright GREEN #2BCB5A and darker green rim, keeping body uniformly painted and fully solid including large center. Dark cap unchanged. NO holes, symbols, labels, text, numbers or marks. Render on an opaque pale gray background #D7DCE5; NO TRANSPARENCY ANYWHERE in this intermediate rendering. Keep same canvas. This is a solid sealed canister; front face must be continuous green with subtle edge shading only."
+  }
+]

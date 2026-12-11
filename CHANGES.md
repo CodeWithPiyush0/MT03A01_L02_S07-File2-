@@ -1,3 +1,546 @@
+# MT03A01_L02_S07 — round 13: Codex's round-12 pictures in, cover tidied (2026-12-11)
+
+Source: the user's message of 2026-12-11 ("codex have generated assets so now use it, in the cover page remove, "ikai, dahai, and saikra" text from it, also if needed add a character there it feels bit empty (only if it will look good otherwise skip adding character)"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change (the user's words, shortened) | status | proof |
+|---|---|---|---|
+| C0 | "codex have generated assets so now use it" | ✅ | All 8 files are the exact sizes codex.md asked for (RGBA where transparency was asked; the cover is RGB): `cover_board`, `rk_rocket`, `rk_rocket_lit`, `rk_can`, `rk_can_ok`, `vb_cell`, `vb_cell_ok`, `vb_body`. `ASSET_SIZES` was regenerated (245 files) and normalised to CRLF. The round-12 slots now show them: **cover** board; **G1–G3, P1–P3** bot shell, power cells, green cell in the bot's slot; **P4–P6** rocket, lit rocket after fuelling, fuel cans, green can. The wrong cell still wiggles. The rocket and cell pictures are also preloaded with their pages now. `_review_shots/r13/a1_*`, `a2_*` |
+| C1 | Cover: remove the इकाई / दहाई / सैकड़ा text | ✅ | The written sum on the cover is built with no place words (`heads:false`). The sum moves up into their room and is centred on the board face (first row's top at y 200, F 49 → 50). The dashed column bands stay, as the columns. `c1_cover_final_no_headings_with_boy.png` |
+| C2 | Cover: add a character if it looks good, else skip | ✅ (added) | I tried the boy and the girl (mirrored) from the old cover in the empty right corner, and both looked good. I chose the boy, because he faces the board in his own picture (no mirroring) and his open hand presents the sum. He is cut by the card's foot, like someone in front of the board. He rises in as the board starts (0.1 s), breathes gently, and hops once when the answer 324 is done. With reduced motion he is simply there. No new asset: `assets/cover25/boy.webp` (88 KB, preloaded with the cover). `c1_cover_BEFORE_boy_no_headings.png` → `c1_cover_final_no_headings_with_boy.png`, `c1_cover_frame_*.png`, the alternative `c2_cover_ALTERNATIVE_girl_mirrored_not_used.png` |
+
+## Decisions (round 13)
+- **The boy, not the girl:** mirroring a drawn person swaps details such as her bindi and ponytail. The boy needs no flip.
+- **Kept the column bands** on the cover: only the text was asked to go, and the bands still show "digit under digit".
+- **No change to Codex's pictures** was needed: each matched its guide (number zones, window, inlet, 9-slice rim).
+
+## Card diff (round 13)
+None: `card.json` and `tools/lessons.py` are unchanged.
+- app.js: `ASSET_SIZES` (+8); preload of the rocket, can, cell and shell pictures (`slideArt`); cover `[cover hto_write]` with no place words, the new vertical layout, and the boy (+ `cover25/boy.webp` in the cover preload).
+- style.css: `.cw-kid` + `cwKidBreath`.
+- index.html = MT03A01_L02_S07.html: `?v=` → `20261211s`.
+- codex.md: status "all 8 delivered and in use"; the cover's bottom-right corner is kept for the boy; keep `cover25/boy.webp`.
+
+## EAR-CHECK (round 13)
+No new sounds or VO.
+
+## Verification (round 13)
+- **Mount sweep:** 28/28 lines, no errors.
+- **Dev-menu navigation test:** 17 clips, 0 from the wrong page, 0 errors.
+- **Cover autoplay:** phase "done", Play button shown, 0 errors.
+- **G1 autoplay** (one wrong cell): 0 errors.
+- **P4, P5, P6 autoplays:** 0 errors.
+- Clicked by script (Selenium), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- The column headings were removed on the cover only. P4–P6 and the bot pages still show सैकड़ा / दहाई / इकाई over their sums, as the lesson teaches them.
+- The right cell's green picture is seen only small, in the bot's head slot. The row empties as soon as it is tapped, as before.
+- Round 12's note that `assets/cover25/*` can be deleted is now wrong for `boy.webp`, which the cover uses. `girl.webp`, `room.webp` and `codex/cover_scene.webp` are still unused.
+- `output/imagegen/round12-prompts.json` is Codex's prompt log. I left it alone; it is not part of the lesson.
+- `assets/` is now 23 MB (the size note from round 12 still applies).
+
+# MT03A01_L02_S07 — round 12: the user's 5 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (5 points). All edits are in File2 only. File1 was only read (`git show` of its last commit, `8d7c2cf` "changed poor qaulity gifs and added a fun element at last") and opened in a browser. `git status` in File1 shows 0 changes. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change (the user's words, shortened) | status | proof |
+|---|---|---|---|
+| P1 | "Why you didn't added to generate bot, rocket, fuel box, battery, image, add it in the codex.md file so that I can generate these" | ✅ | **Why:** they were drawn in code because parts of them move: the flame, Swiftie in the window, the numbers, and the bot's eyes, screen and battery meter. **Now:** codex.md lists 7 new pictures for them: `rk_rocket` + `rk_rocket_lit`, `rk_can` + `rk_can_ok`, `vb_cell` + `vb_cell_ok`, `vb_body` (plus `cover_board`, P4). Each entry gives the exact size and the areas the page needs kept plain. `codex_guides/` holds a layout guide for each. The page already has a slot for every picture: the picture is the body, and the moving parts stay in code on top of it. A missing file keeps today's drawing. Tested with placeholder pictures in a scratch copy (the real `assets/` has none): `_review_shots/r12/p1_PLACEHOLDER_*.png` (bot shell + cells, cell turns green, can turns green, rocket lit after fuelling, cover board). |
+| P2 | "the tower and lonch pad feels floating in the air in p4" | ✅ | Read as "should look like it stands on the ground" (see Decisions). The pad's feet sat on the far hill line (y 644), so the pad looked as if it hovered at the back. The pad, the tower and the rocket now stand 56 px lower, on the near grass (feet about y 700), with a soft shadow under the pad's legs and the tower's foot. P5 and P6 follow the same line: the dock sits in the cloud tops, and the station sits in front of the Earth's edge. `p2_P4_BEFORE_floating.png` → `p2_P4_pad_and_tower_grounded.png`, `p2_rocket_P4_P6_sheet.png` |
+| P3a | "regenerated many gifs that had poor quality … in my last commit of file1, so extract and use it" | ✅ | From `8d7c2cf`, the files File2 uses: `assets/swifty/` (cel_idle, cel_jump, cel_talk, cheer-cutout, hint-cutout, idle-cutout, laugh, rest, tryagain-cutout, wave-soft, sheets.js), `swifty-sprites.js`, `assets/sfx/sfx_swifty_giggle.ogg`, and File1's code for them (app.js and style.css parts, 2 script tags). The corner Swiftie now uses the new sheets (idle, hint, try-again, cheer), as do the cover Swiftie (wave) and the end screen (jump, talk, idle). Visible in every capture this round (for example `p1_PLACEHOLDER_bot_shell_and_cells.png` = try-again face, `p1_PLACEHOLDER_bot_powered.png` = cheer). |
+| P3b | "when we tap on the swifty it loughs" | ✅ | End screen: Swiftie is a button once the line ends. A tap plays the giggle, and the laugh frames follow the sound's clock (logged every 0.2 s: frames 1→2→4→5→7→10→11→9→12→13→14), then she returns to rest at about 2.4 s. 0 errors. `p3_end_swiftie_rest.png`, `p3_end_swiftie_tap_laugh.png` |
+| P4 | Cover: not File1's background; something about "3 anko ki sankhya upar neeche likh ke ghatana"; no kids if not needed; new assets in codex.md | ✅ | The cover is now a chalkboard, with no children, no table and no blocks. While Swiftie says the greeting, the page writes **452 − 128** on it, in step with the voice: first side by side, then one under the other ("ऊपर-नीचे लिखकर", 5.9–6.7 s), with the सैकड़ा / दहाई / इकाई headings. Then the line, the borrow from the tens (5→4, 2→12) and the answer **324** ("घटाना सीखेंगे"). The written sum is the same component the lesson pages use. New picture in codex.md: `cover_board.webp` (2426 × 1260, opaque, with a guide). Until it exists, a drawn board stands in. `p4_cover_story_sheet.png`, `p4_cover_frame_00…14.png`, `p1_PLACEHOLDER_cover_board.png` |
+| P5 | "when I move forward and backward using devmenu, it plays previous/next page's VO or clashes the VOs" | ✅ | **Reproduced on the old build:** after a dev jump back to the cover, T1's `vo_t1_digits` played over it. **Fix:** File1's navigation fix from the same commit. Every dev-menu jump now stops the current audio and clears its handlers, cancels pending waits, transitions and the celebration, and VO is tied to the page that started it, so a late callback from the old page can't start its line. Added for this file: the rocket's synth sounds (engine, cough, glug) are cut, and their timers cancelled, on every page change. **Test** (31 rapid and mid-VO dev jumps): before, 18 clips, 1 from the wrong page; after, 17 clips, 0 from the wrong page, 0 errors. `p5_nav_before_fix.json`, `p5_nav_after_fix.json` |
+
+## Decisions (round 12)
+- **P2:** "it should be feel like its in the sky" is read as "it should look like it stands on the ground", because the complaint is that it floats. If you meant something else (for example, the pad up among the clouds), tell me and I'll change it.
+- **P1:** every new picture is optional and replaces only its drawing. The moving parts stay in code: the flame, the face, the numbers, and the bot's eyes, screen and battery meter. The `_lit` and `_ok` versions are separate files, because the page fades between them.
+- **P1:** `codex_guides/` (5 PNGs) is for making the art only; the lesson never loads it. It can go in the commit or stay local.
+- **P3:** I copied only the files File2's code loads. Not copied: the `-clean` and `-soft` alternates (except `wave-soft`, which is used), the plain cheer/hint/tryagain/wave sheets, `sfx_swifty_duck_laugh.wav`, `sfx_swifty_laugh.ogg`, `art_source/` and File1's `tools/`.
+- **P4:** 452 − 128 needs one exchange (tens to ones) and has no zeros, so it shows the lesson's key step once and cleanly. The cover's text and VO are unchanged; only the art and the animation are new.
+
+## Card diff (round 12)
+`landing_hero` only (P4): `kind` "hto_break" → "hto_write", `take` removed, `a` 452 and `b` 128 added (tools/lessons.py line 439). Nothing else in `card.json` changed.
+- app.js: File1's sprite, laugh and navigation code (P3, P5); `ASSET_SIZES` regenerated (+ assets/swifty, + giggle); rocket sound bus (P5); DOCK 600 → 656 + shadows (P2); new cover `[cover hto_write]` + its preload (P4); picture slots `codexArt`, `RK2_ART`, `HTO_CAN`, `.vb-art` (P1).
+- style.css: File1's mascot-circle / playful end-screen rules (P3); `.rk2-shadow` (P2); `.cw-*` cover (P4); picture-slot rules (P1).
+- index.html = MT03A01_L02_S07.html: + `assets/swifty/sheets.js`, + `swifty-sprites.js`; `?v=` → `20261211r`.
+- New: `swifty-sprites.js`, `assets/swifty/*` (11 files), `assets/sfx/sfx_swifty_giggle.ogg`, `codex_guides/*` (5).
+- codex.md: round-12 section (8 pictures, why, guides); `cover_scene.webp` marked unused.
+
+## EAR-CHECK (round 12)
+- `sfx_swifty_giggle.ogg`: the same file you chose for File1 (Freesound 243378, CC0, lead-in trimmed). Play it once in File2: on the end screen, tap Swiftie.
+- The rocket sounds are unchanged, but now fade out over 0.08 s when you leave the page. Listen once for a click: dev-jump away from P4 during lift-off.
+- No new VO.
+
+## Verification (round 12)
+- **Mount sweep:** 28/28 lines (14 slides × 2 HTML files), no errors.
+- **Dev-menu navigation test:** 17 clips, 0 from the wrong page, 0 in a transition, 0 errors.
+- **End screen:** tap → laugh, synced to the sound → rest, 0 errors.
+- **Autoplay:** P4, P5, P6 (21–25 s each), 0 errors; the rocket lands on the dock and the station.
+- **Cover autoplay:** phase "done", Play button shown, 0 errors.
+- **Picture slots:** placeholder files in a scratch copy, on G1, P4 and the cover; 0 errors.
+- Clicked by script (Selenium), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **Size:** the new Swiftie sheets add about 9.8 MB (`assets/` is now 22 MB), the same files as File1. A delivery copy would need the slimming step to stay under 10 MB.
+- The old animated heads (`assets/gif/…`) are still in the asset list, and the end screen still preloads `sw_lg_celebrating_anim.webp`. File1's commit does the same. The rocket's window still uses `assets/sw_head_talking.webp`.
+- These are no longer used by the cover and can be deleted when you choose: `assets/codex/cover_scene.webp`, `assets/cover25/*`, and the old cover code (`hto_break`, `hto_sub`, `hto_gift`) in app.js. I left them in place.
+- On P6 the station sits in front of the Earth's edge rather than above it. This is unchanged from before.
+- If Codex's bot shell comes with a rim wider or narrower than the guide's 60 px, only the two `border-image` numbers in style.css need changing (`.vb-bot.vb-art .vb-body::before`).
+
+# MT03A01_L02_S07 — round 11: Codex's pictures in (2026-12-11)
+
+Source: the user's message of 2026-12-11 ("ok now codex have generated assets so now use the required assets and make this file to next level"). File2 only; File1 was not opened. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| A0 | Use the assets Codex made | ✅ | All 12 files in `assets/codex/` are the sizes codex.md asked for (RGB backdrops, RGBA objects). All 12 are registered in `ASSET_SIZES` (app.js), so the page uses each one in place of its drawn stand-in: `cover_scene` (cover), `bg_workshop` (G1–G4, P1–P3 wall), and `rk_ground`, `rk_tower`, `rk_pad`, `rk_cloudsea`, `rk_skydock`, `rk_station`, `rk_earth`, `rk_nebula`, `rk_planet_ring`, `rk_planet_small` (rocket pages P4–P6). 0 failed loads in every capture. |
+| A1 | Cover: Codex's classroom | ✅ | The cover plays on `cover_scene.webp`: chalkboard, window, plant and table, with the children at the table. The green tens were hard to see against the green chalkboard, so the cover blocks now have a thin white edge. The cover runs to "done" with 0 errors. `_review_shots/r11/a1_cover_scene_final.png`, `a1_cover_story_sheet.png` |
+| A2 | Rocket stands on the new pad, sky-dock and station | ✅ | Codex's decks are drawn a little from above, so with them the rocket hovered about 90 px over the pad, dock and station. (The old stand-ins also left a gap of about 45 px.) Each deck picture is now lifted until the middle of its top face is under the rocket's nozzle (P4 pad top face 538–560, nozzle foot 552). Lift-off, the climb and the landing on the next page's dock all end on the deck. `a2_before_rocket_floating_p6.png` → `a2_p4_rocket_on_pad.png`, `a2_p5_…skydock.png`, `a2_p6_…station.png`, `a3_rocket_flight_p4_to_p6_sheet.png` |
+| A3 | Launch tower reads as a tower | ✅ | Codex drew the lattice thin (21 of 92 px), so it looked like an aerial. It is now shown twice as wide, on the same centre line. `a2_p4_rocket_on_pad.png` |
+| A4 | Outside the 16:9 (tall and wide screens) | ✅ | The colours that continue the art past the stage now match Codex's art: grass `#428A19`, ocean `#1A71C3`. The Earth picture's lower edge fades into the ocean, so its land no longer ends in a straight cut on a 4:3 screen. `a4_tall_4x3_p4_ground.png`, `a4_tall_4x3_p6_earth_fade.png`, `a5_wide_g1_p4_p5_p6.png` (1800 × 900) |
+| A5 | Workshop wall on the bot pages | ✅ (no code change) | `bg_workshop.webp` shows behind G1–G4 and P1–P3. It is pale on purpose: codex.md asked for a soft, calm wall. `a5_workshop_g1_g4_p1_t1_cel.png` |
+
+## Decisions (round 11)
+- **"Next level" = make the new art land properly**: the rocket on its decks, the cover blocks visible, clean edges on any screen. I made no change to the maths, the mechanics, the VO or the text. Other ideas are listed under Observations.
+- **The stand-ins are kept in the code**, so the page still works if a picture is removed. Every change in this round applies only when Codex's picture is present.
+
+## Card diff (round 11)
+None: `card.json` is unchanged.
+- app.js: `ASSET_SIZES` +12 entries; the rocket world (`RK2.world`: deck lift, tower width, fill colours, Earth fade); one class on the cover scene (`cb-break`). The file was normalised to CRLF after `gen_asset_sizes.js`.
+- style.css: two rules (`.cb-scene.cb-break .cb-block`, `.rk2-earth-art`).
+- `?v=` bumped to `20261211p`. codex.md: status "all 12 delivered", plus fitting notes.
+
+## EAR-CHECK (round 11)
+No new sounds or VO.
+
+## Verification (round 11)
+- **Autoplay P4 → P6 → CEL** (one wrong can first): 66 s, 0 console errors. The rocket stands on the pad, dock and station in every frame.
+- **Cover autoplay:** phase "done", Play button shown, 0 errors.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Position probe** (P4, screen px at 1333 × 750): nozzle foot 550, pad box from 500 (deck face 538–560). Before this round: pad box from 597, deck face about 645.
+- **Captures:** 1333 × 750, 1800 × 900 and 1200 × 900, 0 errors.
+- Clicked by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- On P6 at rest, the nebula peeks out at the top, half behind the instruction band. It shows in full during the deep-space finish. This is the round-6 placement, unchanged.
+- The workshop wall is very pale and mostly hidden behind the table; only the shelf on the right shows. If you want more feel there, Codex could paint a slightly stronger wall. The page needs no change for that.
+- On a screen wider than about 2.2 : 1, the Earth picture (x −200 to 1533) could end before the screen's sides. I tested up to 2 : 1.
+- `assets/cover25/room.webp` is now only the cover's fallback. The old `hto_sub` and `hto_gift` cover code is still in app.js, unused.
+- On a tall 4:3 screen the area under the ground is plain green, and above P4 the next level's clouds show. Both work; I did not change them.
+
+# MT03A01_L02_S07 — round 10: keypad and table (2026-12-11)
+
+Source: the user's message of 2026-12-11 ("move the keypad little down … slightly smaller … near the bot, then make the table slightly bigger (as bigger as possible) and if putting hundred blocks in one horizontal row will make the table bigger then go ahead (specially in g4) … otherwise keep it in two row"). File2 only. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change (the user's words, shortened) | status | proof |
+|---|---|---|---|
+| M1a | Move the keypad a little down | ✅ | Its foot is now 22 px lower (y 738 of the 750 px stage, into the floor strip). It used to stop at the content area's foot (716). |
+| M1b | Make it slightly smaller | ✅ | ×0.9 of File1's pad (284 × 320; keys about 76 × 63), was ×1. Same design (3 × 4, 1–9 then 0). |
+| M1c | Put it near the bot | ✅ | It stands right beside the bot, 24 px from its edge (x 417), level with the bot's answer row. It used to be centred under the table. |
+| M2 | Make the table as big as possible | ✅ | While the keypad is up, the table takes the bigger of two rooms: the whole width above the pad, or the whole height right of it. Above wins on every page. Table while typing: G4 / P1 **75%** (was 63%), P2 **93%** (was 78%), P3 **100%** (was 85%). It still grows back after each digit. `_review_shots/r10/m1_g4_…`, `m1_p1_…`, `m1_p2_…`, `m1_p3_…` |
+| M3 | Hundreds in one row if that makes the table bigger (esp. G4), else keep two rows | ✅ — kept two rows (measured) | The keypad pages now try both and keep one row only if it is clearly bigger. Measured (block scale; 1.80 = full size): **G4** one row: 1.38 while building, 1.38 while typing; two rows: **1.80** while building, 1.35 while typing. The tie while typing does not make up for the 23% loss the rest of the time, and the table area is smaller with one row (875 × 239 against 876 × 492 / 654 × 368). **P1** one row: 1.10 / 1.10 against 1.80 / 1.35. So by the user's rule, both keep two rows. P2 / P3 (5 hundreds) are unchanged. |
+
+## Decisions (round 10)
+- **Two rows stay on G4.** One row is not bigger (numbers above), so the user's "otherwise keep it in two row" applies.
+- **The pad's foot goes into the floor strip** ("a little down"). It is still 12 px clear of the stage's bottom edge.
+
+## Card diff (round 10)
+None: `card.json` is unchanged. Only app.js changed (`layoutBot`), and `?v=` was bumped to `20261211m`.
+
+## EAR-CHECK (round 10)
+No new sounds or VO.
+
+## Verification (round 10)
+- **Autoplays, 0 console errors:** G4, P1, P2, P3 (each with one wrong key). The first parallel run of P1–P3 was too slow to finish in 150 s on a loaded machine; each re-run alone finished (47–59 s).
+- **Mount sweep:** 28/28 lines, no errors.
+- **Layout probe:** pad ×0.90 at (417, 418) on all four pages; table k G4 / P1 0.75, P2 0.93, P3 1.00; G1–G3 unchanged.
+- Clicked by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- With the pad on the left, the area right of it (below the table) is empty while typing. No table arrangement fills it without making the table smaller.
+
+# MT03A01_L02_S07 — round 9: the user's 2 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (keypad, cover + codex.md). All edits are in File2 only. File1 was only opened in a browser to look at its cover; nothing in it was changed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| K1 | 1 | The keypad looks worse: same design as earlier, just play with the size of the table | ✅ | Round 8's wider keys are removed. The pad is File1's 3 × 4 pad exactly as before (keys 84 × 70, 1–9 then 0), now at its own size (×1; round 6 had ×0.72). It is centred under the table and pops in at its size, never over the table. The **table** is what gives way while the pad is up: G4 / P1 63%, P2 78%, P3 85%. It grows back to full size after each digit, as before. `_review_shots/r9/k1_g4_original_keypad.png`, `k1_p1_…`, `k1_p2_…`, `k1_p3_…` |
+| C1 | 2 | Simplify the cover more - like File1's cover, simple yet attractive | ✅ | New cover in File1's style (`landing_hero = {kind: "hto_break", take: 3}`): one illustrated scene, the girl and the boy at the table, the title, Swiftie and the Play button. Only a few blocks, telling the lesson's one idea, borrowing: one hundred drops onto the table, wobbles and breaks into ten tens; three tens leave in a poof; the seven left close up and hop, and the children cheer. Plays once (about 6 s), no sounds. The bot, rocket, space and sum are gone from the cover. `c1_cover_story_sheet.png`, `c1_cover_break_and_take.png`, `c1_cover_final.png` (phase "done", 0 errors) |
+| C2 | 2 | If a new image is needed, add it to codex.md | ✅ | codex.md (round 9) asks for one new picture: `assets/codex/cover_scene.webp` (2426 × 1260). It is a warm classroom corner in File1's cover style (plain green chalkboard, window, plant, long wooden table) with no people. Its tabletop starts at y 449 of the shown size, so the children and blocks sit on it. `cover_bg.webp` (round 8) and `cover_space.webp` (round 7) are marked "don't make". Until the picture exists, the round-2 room stands in. The slot was tested with a dummy image, since removed: `c2_cover_with_test_scene.png` |
+
+## Decisions (round 9)
+- **Keypad size ×1 (File1's own pad):** "same design as earlier", and big enough after round 7's "too small". The table shrinks instead. G4 / P1 drop to 63% because their tables are the tallest (two rows of hundreds and of tens). Putting the pad beside the table instead would give 62%, so it stays under it.
+- **Cover story = one hundred → ten tens → take three.** It shows borrowing (1 सैकड़ा = 10 दहाई) with only 1 then 10 blocks on screen.
+- **The children are kept** (`cover25/girl.webp`, `boy.webp`), as on File1's cover. Only the room is new, so the File2 cover matches the series but is not a copy of File1's.
+
+## Card diff (round 9)
+Against round 8, only `landing_hero` changed (`{kind: "hto_bot", a: 452, b: 128}` → `{kind: "hto_break", take: 3}`, C1). `?v=` bumped to `20261211l`.
+
+## EAR-CHECK (round 9)
+No new sounds or VO.
+
+## Verification (round 9)
+- **Autoplays, 0 console errors:** G4, P1, P2, P3 (each with one wrong key or pick), and the cover to "done" (with and without a test scene).
+- **Mount sweep:** 28/28 lines, no errors.
+- **Layout probe:** pad ×1.00 on all four pages; table while it is up: G4 / P1 0.63, P2 0.78, P3 0.85.
+- Clicked by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- Until `cover_scene.webp` is made, the cover's room is the same picture as File1's cover (round 2 copied it), so the two covers look alike apart from the blocks.
+- `assets/codex/` doesn't exist yet. Create it for the new picture, then run `node tools/gen_asset_sizes.js` and bump `?v=` (codex.md, "After adding the files").
+
+# MT03A01_L02_S07 — round 8: the user's 3 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (keypad, cover, codex.md). All edits are in File2 only; File1 was not touched. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| Z1a | 1 | Bring back the old keypad - no 5 × 2 keypad | ✅ | The 3 × 4 pad (1–9, then 0 in the middle; no back / tick key) is back on G4 and P1–P3. The 5 × 2 layout is removed from app.js and style.css. `_review_shots/r8/z1_g4_old_keypad_wide_keys.png`, `z1_p1_…`, `z1_p2_…`, `z1_p3_…` |
+| Z1b | 1 | Utilise space and make it look better | ✅ | The keys are wider (132 × 70 at scale 1, so about 119 × 63 on screen; round 6 had 60 × 50). The pad (414 × 322 on screen) fills more of the strip under the table and is centred under it. It still pops in at its final size, so it never covers the table. While it is up, the table shrinks only as much as the pad needs: G4 / P1 70%, P2 87%, P3 94%. After each digit it grows back to full size. Same shots |
+| Z2 | 2 | No rocket or space scene on the cover; simple yet attractive, not too many elements | ✅ | New cover (`landing_hero.kind = "hto_bot"`, 452 − 128). On a light sky-blue card with a soft floor, only two things are drawn: the bot (left) and one hundred, one ten and one one in place-value order (right), plus the title, Swiftie and the Play button. It plays once: the blocks pop up, the bot flies in, and the ones light up (2 < 8). The 5 is cut to 4, "+10" flies across and the 2 becomes 12. 3 2 4 appears with sparkles, the battery fills, the bot wakes and the blocks hop. Then the blocks bob gently. No sound. `z2_cover_story_sheet.png`, `z2_cover_final.png` (phase "done", 0 errors) |
+| Z3 | 3 | Update codex.md if needed | ✅ | codex.md set to round 8. `cover_space.webp` is dropped. One optional cover file replaces it: `assets/codex/cover_bg.webp` (2426 × 1260, a soft, light, almost plain backdrop with a gentle floor; plain top for the title; no objects or text). "Don't make these" and the after-adding checks are updated for the new cover. Tested with a dummy image (since removed): it fills the card and the code's floor steps aside (`z3_cover_with_test_backdrop.png`) |
+
+## Decisions (round 8)
+- **Wider keys, same layout.** The 3 × 4 pad is tall, so under the table it can't get much taller without shrinking the table. Wider keys make bigger targets and fill the strip under the table instead of leaving empty bands beside a narrow pad.
+- **The keypad sits under the table, not beside it.** Beside it, the table would be smaller (G4 / P1: 64% against 70%).
+- **P2 / P3 tables:** their arrangement (3 + 2 hundreds) is unchanged, and they are full size while building. Only while the keypad is up do they shrink a little (P2 87%, P3 94%), so the old pad fits under them; they grow back after each digit. Say if you want them kept at 100%: the pad would then be smaller (keys about 64 px tall on P2).
+- **Cover:** one hundred, one ten and one one, not the answer's 3 + 2 + 4 blocks, to keep the cover to very few elements. The title keeps the lesson's usual style.
+
+## Card diff (round 8)
+Against the end of round 7, only `landing_hero.kind` changed (`hto_space` → `hto_bot`, Z2). `?v=` on app.js / style.css bumped to `20261211k`.
+
+## EAR-CHECK (round 8)
+No new sounds or VO. The cover is silent, as in round 7.
+
+## Verification (round 8)
+- **Autoplays, 0 console errors:** G4, P1, P2, P3 (each with one wrong key or pick), and the cover to "done" (also with the test backdrop).
+- **Mount sweep:** 28/28 lines, no errors.
+- **Layout probe:** keypad ×0.90 on all four pages; table G4 / P1 0.70, P2 0.87, P3 0.94; G1–G3 unchanged.
+- Clicked by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- The pad's bottom row has two empty cells beside the 0 (File1's hidden back / tick keys), so its lower corners look open. This is how File1's pad looks.
+- `assets/cover25/*` and the older cover code are still in the project, unused. The round-7 space-cover CSS / JS were removed.
+- `assets/codex/` doesn't exist yet. Create it when you add the images, then run `node tools/gen_asset_sizes.js` (see codex.md).
+
+# MT03A01_L02_S07 — round 7: the user's 6 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (6 numbered points), plus two answers: the wide keypad (asked during the round) and "Yes, change it too" for the P6 line. All edits are in File2 only. File1 (`MT03A01_L01_S05_Compose and Decompose`) was not touched. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| Y1a | 1 | G4, P1, P2, P3: the numpad looks too small - use as much space as possible, make it as big as possible | ✅ | New wide keypad: 5 × 2 keys (1–5 / 6–0) in place of the 3-column pad, centred under the table, beside the bot. It takes all the room left under the table: G4 and P1 660×250 (keys about 109 px), P2 714×270 (about 118 px), P3 762×288 (about 126 px). In round 6 the keys were about 64 px. `_review_shots/r7/y1_g4_wide_keypad_centred.png`, `y1_p1_wide_keypad_centred.png`, `y1_y3_p2_keypad_table_full.png`, `y1_y3_p3_keypad_table_full.png` |
+| Y1b | 1 | When the numpad appears it overlaps the table, but later it gets small | ✅ | Cause: the shared pop-in animation scaled the keypad from 0.8 to 1 and overrode its own size, so for a moment it drew at the wrong size over the table. Then it snapped back. The keypad now has its own pop-in (fade + slide up only, `pvsPadIn`), so it appears at its final size, below the table. P1 sheet across the keypad phase: `y1_p1_keypad_phase_sheet.png` |
+| Y2 | 2 | Pages with 3 hundreds: arrange the hundreds in two rows, as on the 4-hundred pages; blocks as big as possible, no whitespace | ✅ | `layoutBot`: 3 hundreds now go in two rows (2 + 1), and the tens fold into two rows with them, as on the 4-hundred pages. G2 table 876×492 (round 6: 875×239, about twice as tall); G4 the same. `y2_g2_three_hundreds_two_rows.png`, `y2_g4_three_hundreds_two_rows.png`. T1/T2 not changed (see Decisions): `y2_t1_unchanged_one_row.png` |
+| Y3 | 3 | Don't change the P2, P3 table - it looks okay | ✅ | P2 / P3 tables: same layout as round 6 (B-phase 875×396 / 875×364), and they stay at **100%** while the keypad is up (layout probe `tK=1.00` for both). Only the keypad under them changed. `y1_y3_p2_keypad_table_full.png`, `y1_y3_p3_keypad_table_full.png` |
+| Y4 | 4 | Change the VO «स्विफ्टी का रॉकेट … जाना चाहता है» (it reads as double meaning) | ✅ | `vo_p4_game`: «आइए, स्विफ्टी के साथ अंतरिक्ष की सैर पर चलें! हर सही उत्तर से रॉकेट में ईंधन भरेगा, और रॉकेट ऊपर उड़ेगा।». Also, as approved, `vo_p6_launch`: «वाह! हम अंतरिक्ष में पहुँच गए!». Both re-voiced with the same Edge voice as the rest (hi-IN-SwaraNeural); the old clips are in `vo_source/replaced_r7/`. card.json: 0 matches left for «स्विफ्टी का रॉकेट». P4→P6 autoplay: 0 errors |
+| Y5 | 5 | A cool new cover page with cool animation, relevant to the file | ✅ | New space cover (`landing_hero.kind = "hto_space"`, 452 − 128). It plays once: stars twinkle, then the bot flies in with the sum on its screen. Ones: 2 < 8, so the 5 is cut to 4, a "+10" chip flies over, and 2 becomes 12. Then 3 2 4 is written with sparkles. The battery fills, the bot wakes, the rocket ignites and lifts off its pad, and the Play button appears. Drawn in code (the same bot, rocket, blocks and "+10" chip as the lesson). Reduced motion shows the final frame. No sound. `y5_cover_story_sheet.png`, `y5_cover_final.png` (the cover reached phase "done", 0 errors) |
+| Y6 | 6 | Update codex.md if needed | ✅ | codex.md set to round 7. One new **optional** file: `assets/codex/cover_space.webp` (2426 × 1260, opaque deep-space backdrop with the Earth's curve along the bottom; plain top for the title). It replaces the code's sky, nebula and Earth when present. Also added to "Don't make these" (the cover's bot, rocket, pad, planet and stars) and to the after-adding checks. The old `cover25` pictures are noted as no longer used |
+
+## Decisions (round 7)
+- **Wide 5 × 2 keypad** (asked during the round): the widest keys that fit under the table.
+- **The keypad is centred under the table.** At first it sat flush left, which left an empty strip on its right.
+- **G4 and P1: the table shrinks to 85% while the keypad is up** (round 6: 82% with a much smaller pad), so the keys can reach about 109 px. After each digit the table glides back to full size, as in round 6. P2 and P3 stay at 100% (point 3).
+- **T1 and T2 (tutorials with 3 hundreds) keep one row.** There the sum sits under the table, so the table is a wide strip: one row of 3 hundreds already fills it (T1 1180×273). Two rows would make each block about half the size, the opposite of "as big as possible". Say if you want them in two rows anyway.
+- **The P6 line changed too** (approved): it had the same «स्विफ्टी का रॉकेट» phrasing.
+- **The cover has no sound effects.** The browser blocks sound before the first tap, and the greeting VO is unchanged.
+- **The old cover pictures are no longer loaded** at start-up (`cover25/room`, `girl`, `boy`). Only the space cover's optional backdrop is preloaded, once it exists. The files stay in `assets/`.
+
+## Card diff (round 7)
+Against the pre-round snapshot, only these changed:
+- `assets.audio_text.vo_p4_game` and `vo_p6_launch` (Y4);
+- `landing_hero` (`hto_sub` 245 − 123 → `hto_space` 452 − 128) (Y5).
+
+Nothing else differs. The `?v=` on app.js and style.css was bumped to `20261211i`.
+
+## EAR-CHECK (round 7) - a human should play these before delivery
+- `assets/voiceover/vo_p4_game.ogg` and `vo_p6_launch.ogg`: re-voiced (Edge TTS, hi-IN-SwaraNeural, the same voice as the other clips).
+- The cover is silent (no new sounds).
+
+## Verification (round 7)
+- **Autoplays, 0 console errors:**
+  - G2, G4, P1, P2, P3 (each with one wrong key / pick / card);
+  - P4→P6 into the celebration, with one wrong can;
+  - T1 (partial);
+  - the cover, to its end.
+- **Mount sweep:** 28/28 lines (index.html and MT03A01_L02_S07.html, 14 slides each), no errors.
+- **Layout probe:** G2/G4 876×492; keypad G4/P1 ×1.30, P2 ×1.41, P3 ×1.50; P2/P3 table ×1.00.
+- Clicked by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- On G4 and P1–P3 the keypad's lower edge reaches the light floor strip at the bottom of the stage. It is inside the play area, and nothing is cut.
+- The old cover code (room with the two children) is still in app.js, used only by `landing_hero` kinds this lesson no longer sets. The `assets/cover25/*` files are still in the folder. Both can be deleted in a clean-up pass.
+- The autoplay sometimes tapped a correct key twice before the keypad hid. The second tap did nothing (no error, no double digit).
+
+# MT03A01_L02_S07 — round 6: the user's 6 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (6 numbered points). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| X1 | 1 | Show the cutting of a number with animation, so the child sees how it is cut and how the borrow appears (how borrowing works) | ✅ | The exchange is now a 4-beat sequence that callers wait on (`written()` → `Wr.exchange`, `Wr.carry`, `Wr.mark(k, v, anim)`): ① the strike line **draws** across the lender digit from its top corner (CSS `pvsCutIn` clip), the digit greys, a pencil-swish sound; ② its new value pops up above; ③ a yellow **"+10" chip** lifts off above the lender, arcs to the next column and drops onto the borrower digit; ④ the borrower is cut the same way and its new value pops up, with a chime. All callers now wait for it to finish: G/P taps, the tutorial cue, VFIX finish, rocket help 2. Burst frames: `_review_shots/r6/x1_cut_and_carry_lender.png`, `…_borrower.png`; T3: `x1_t3_tutorial_exchange.png` |
+| X2 | 2 | The instruction panel is white - it was blue in File1: put the colour back | ✅ | Both overrides removed from style.css: workshop `--band-bg:#FFFFFF` (round 4) and space `#E7F3FF`. The band is File1's `#CBE8FF` with a white border on every page. Seen in G1/P1/P4 frames (`x2_x3_p1_two_rows_blue_band.png`, `x5_rocket_p4_p6.png`) |
+| X3a | 3 | G1, G3, P1, P2, P3: hundreds in TWO rows; blocks as big as possible, use the space, no whitespace | ✅ | `layoutBot`: 4 or more hundreds → two rows (2 + 2 / 3 + 2). G2 and G4 (3 hundreds, not named) keep one row. With two rows of hundreds the **tens fold into two rows too** (`geom` `tRows`), and a broken hundred's ten rods stand 5 + 5 inside one ring, with the rest beside them. Otherwise the tens column was the widest part and kept the table small. Table size (B, stage px): G1/P1 876×492 (s 1.80), G3 875×421 (s 1.50), P2 875×396, P3 875×364, against round 5's 872×191–307. Frames: `x3_g1.png`, `x3_g3.png`, `x2_x3_p1_two_rows_blue_band.png`, `x3_p2.png`, `x3_p3.png` |
+| X3b | 3 | P1–P3: when the keypad appears the table gets too small (not clearly visible), too much whitespace - use it | ✅ | Keypad phase: a smaller keypad (×0.72, keys about 64 px) at the foot next to the bot's answer row. The table takes the bigger of two rooms, **above** the keypad (full width) or right of it (full height). Keypad-phase table: P1 82% of full size (719×404), P2 and P3 **100%** (round 5: about 70% of a smaller table). `x3_p1_keypad_phase_and_after.png` |
+| X3c | 3 | P1–P3: after the keypad goes, the table grows | ✅ | After each typed digit, the hundreds included (round 5 stayed small after the last one), the table glides back to its full-size place (`go("B")`). G4 already did this. Last frames of P1/P2/P3 show the full-size table |
+| X4 | 4 | Wrong attempt: don't colour the option yellow - the wiggle is enough | ✅ | Removed `.vb-cards .mq-opt.wrong{border-color:#F5A623}`, the only rule that coloured a wrong option (no mcq passes `amber`). G3 burst after a wrong tap: the card keeps its normal rim and only wiggles (`x4_wrong_card_no_amber.png`). The bot's own amber "ouch" (round 5) is unchanged |
+| X5a | 5 | Game: the place labels touch the numbers - a little more space | ✅ | Cause: the code took the label pill as 22 px tall, but it renders 36 px (1.7em of 21 px), so the digits sat on it. Now `HH` is the real height and there are 16 px clear under it. The borrow lift (LIFT 50) still leaves room for the new values. `x5_rocket_label_gap.png` |
+| X5b | 5 | Game: the option's number written ON the fuel box | ✅ | The white tag is gone: the number is printed on the can body in white with a navy outline (green outline on the right can). Measured centred on the body: number centre 990.5 / 185.5 vs body centre 990 / 185 (the option box is 224 px wide, so it is placed on the art, not at 50%). `x5_rocket_label_gap.png`, `x5_rocket_p4_p6.png` |
+| X5c | 5 | Game: more cool sfx - the rocket, flying and other elements | ✅ | New WebAudio sfx in `RK2.SFX`: `ignite` (spark crackle + thump before every lift-off and the final fly-off), `climb` (wind during the climb), `retro` (braking burn before landing), `clank` (feet on the dock), `warp` (P6 star streak), `whee` (slide whistle as Swiftie flies in/out of the window), `swish` (camera crane / push-in / pull-out), `bloop` (each can appearing), `powerUp` (arpeggio when fuelled), `zoom` (last fly-off). Also on the written sum: the pencil swish on each cut and a chime on the "+10" landing. P4→P6 autoplay with 2 wrong cans: 0 errors. **EAR-CHECK** below |
+| X6 | 6 | Update codex.md if needed | ✅ | No new art is needed. codex.md is updated for round 6: a note at the top (the blue band, the table now filling the right side, the can numbers and "+10" drawn in code); the workshop rules (the table's real extent, keep the top strip lighter than the blue band); "Don't make these" lists the can numbers and the cut marks / "+10" chip |
+
+## Decisions (round 6)
+- **Two rows only where there are 4 or more hundreds** (G1, G3, P1, P2, P3: exactly the pages named). G2 and G4 have 3 hundreds and keep one row; they were not named.
+- **The tens fold into two rows on those pages.** This was not asked, but without it the two-row hundreds alone could not make the blocks bigger: the tens column set the table's width. The broken ten keeps one ring (5 + 5), so the borrow story reads the same.
+- **The keypad got smaller (×0.88 → ×0.72)** so the table keeps most of its size; the keys are still about 64 px.
+- **"+10" on the chip** for both borrows: one hundred gives the tens +10 tens, and one ten gives the ones +10 ones. It matches the new value that pops up (1 → 11, 3 → 13).
+
+## Card diff (round 6)
+`card.json` is identical to the pre-round snapshot, and `tools/lessons.py` is unchanged. Everything is in app.js / style.css. The `?v=` on app.js and style.css was bumped to `20261211g`.
+
+## EAR-CHECK (round 6) - a human should play these before delivery
+All are code-synthesized (WebAudio):
+- the cut swish (every exchange) and the "+10" landing chime: T2, T3, G2–G4, P1, P3, P5;
+- rocket: ignite, climb, retro, clank, warp, whee, swish, bloop, powerUp, zoom: P4–P6.
+
+## Verification (round 6)
+- **Autoplays, 0 console errors:**
+  - T2, T3, G1, G2, G3, G4, P1, P2, P3;
+  - P4→P6 with 2 wrong cans;
+  - G3 with a wrong card;
+  - P1 burst through the exchange.
+- **Mount sweep:** 28/28 lines, all slides mount.
+- Click-tested by script (Selenium auto-play), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- The can's tap box is 224 px wide while the can art is 120 px: the tap area reaches to the right of the can. This was there before round 6.
+- In T3 (tutorial) the "+10" chip passes over the table's bottom edge for a moment, because the gap between the table and the sum is tight there. On the bot pages it is clear.
+- G2 and G4 keep one row of 3 hundreds, so their tables stay smaller (875×239) than the two-row pages.
+
+# MT03A01_L02_S07 — round 5: the user's 11 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (11 numbered points). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| F1 | 1 | T3: the numbers look small - make them bigger | ✅ | Tutorial written sums never under 56 px digits (`Fmin`); T3 was at the 40 px floor - _review_shots/r5/t3_bigger_digits_marks_together.png |
+| F2a | 2 | Moving blocks from one column to another: it should be visible that they move across | ✅ | `T.bring`: the block lifts (×1.14, glow + shadow, `.pvs-carry`), arcs over the column line (1.1 s, whoosh) and lands, turning flat/shrinking only as it lands - G3 frame: the hundred in the air over the divider - _review_shots/r5/g3_one_row_stacked_carry.png |
+| F2b | 2 | When a dragged block breaks down, the gap between the new and the older blocks is too big - reduce it | ✅ | Ring margin 8 → 6 px, the gap keeping the broken ten clear 28 → 12 px (`RING_M`, `RG`) - same shot / T3 shot |
+| F3 | 3 | Borrow marks: undo round 4's S1 - both marks update at the same time, as before | ✅ | `Wr.exchange` back to round 3: lender then borrower marked together (260 ms apart); `Wr.settle` now a no-op - T3: «3» and «12» appear together - _review_shots/r5/t3_bigger_digits_marks_together.png |
+| F4a | 4 | Wrong attempt: the bot over-acts (too much wiggle) - tone it down | ✅ | `err()`: a 0.48 s side-shake (±5 px) of the bot AND the sum on its screen (`BT.ride`); no squash/jump, no stars, no smoke - _review_shots/r5/g2_jets_amber_oops.png |
+| F4b | 4 | The bot gets jets (like Iron Man's boots) so it looks like it floats | ✅ | Two jet boots with flickering blue flames + a pulsing floor shadow; layout keeps 46 px under the bot for them - same shot |
+| F4c | 4 | No red on the bot for a wrong attempt (red = wrong, not good for kids) - another colour | ✅ | Wrong state amber (`#F5A524`) screen edge + antenna, eyes squeezed «> <» - no red anywhere on the bot - same shot (row 5, col 3) |
+| F4d | 4 | Right option: the battery goes inside the bot, breaks, and the number flies into the answer box with a cool animation + sfx | ✅ | `BT.feed`: the card flies up to a slot on the bot's head, slides in (clip), gulp + clunk; it cracks inside the screen (shards, crack/tinkle), the digits fly from the screen into the answer boxes, the battery charges - burst frames _review_shots/r5/g2_battery_into_bot.png |
+| F5 | 5 | The cut line through a number goes outside its box - keep it inside | ✅ | Main cut 1.64 → 1.40 em (box diagonal 1.77 em); small marks' cut 10% inset each side - T3/G3 shots |
+| F6 | 6 | G3: hundreds in ONE HORIZONTAL row (not vertical) | ✅ | `layoutBot` rows = [all hundreds] → one horizontal row on every bot page; when that makes the table wide and low it goes across the top (STACKED) - _review_shots/r5/g3_one_row_stacked_carry.png, g1_p1_p2_layouts.png |
+| F7 | 7 | The ones column highlight: its right border is cut - fix | ✅ | The ones column/head end at `right:0` (inside the 3 px border) instead of at their width - forced-amber capture: the ring closes on the right - _review_shots/r5/ones_column_border.png |
+| F8 | 8 | G4: move the keypad near the bot, so we see where it is written | ✅ | G4: keypad right beside the bot, level with the answer row; the table fits the room to its right while it is up. Made the rule for every keypad page (P1–P3 too, see decisions) - _review_shots/r5/g4_keypad_by_bot.png |
+| F9 | 9 | P1, P2, P3: the same background as the G pages | ✅ | lessons.py practice() `"bg": "workshop"` (was "lab") - _review_shots/r5/g1_p1_p2_layouts.png, p3_stacked_keypad.png |
+| F10a | 10 | Game: when Swiftie moves into the rocket, her speaker button stays behind - remove it | ✅ | `body.sw-away #audioChip{opacity:0}` - the speaker goes with Swiftie into the rocket - _review_shots/r5/p4_p6_rocket.png (rows 5–6: no speaker) |
+| F10b | 10 | Game: with the panel showing, the table touches it - move the table a little down | ✅ | Panel top 128 → 184 (band bottom 146) - same shot |
+| F10c | 10 | Game table: less space between the सैकड़ा/दहाई/इकाई labels and the numbers | ✅ | Place words now 12 px over the digits (were ~100 px) - same shot |
+| F10d | 10 | Game table: when a borrow appears, the table gets bigger and the labels move up | ✅ | First exchange (`room()`): the words lift 50 px and the panel grows up with them before the marks appear - _review_shots/r5/p4_borrow_lift.png |
+| F10e | 10 | Game table: remove the green/yellow decoration on its top | ✅ | `.rk2-panel::before{display:none}` - same shot |
+| F10f | 10 | Game: wrong attempt - Swiftie's expression changes, as in the rest of the file | ✅ | Wrong can → the window face switches to `sw_head_tryagain` for 2.2 s, then back - _review_shots/r5/p4_tryagain_face.png |
+| F10g | 10 | Game: at the end the rocket flies up and out of the screen | ✅ | P6: after «launch» the engine relights and the rocket shoots up off the top of the screen, then the celebration - _review_shots/r5/p6_fly_out.png |
+| F11 | 11 | Update codex.md for any new assets the current version needs | ✅ | codex.md rewritten for the current build: new optional `bg_workshop.webp` (hooked: `.ws-art` when it is in ASSET_SIZES), rk_ground mirroring note, cloud_a/b dropped, colour joins for fills, the bot/jets/cards stay in code |
+
+## Decisions taken without asking (correct any of them)
+- **Point 6 everywhere:** one horizontal row of hundreds on every bot page (G1–G4, P1–P3), not only G3 - point 9 of round 4 asked it for P1–P3 too.
+- **Stacked layout (points 6 / 11):** a single row makes the table wide and low; when putting it across the top (right of Swiftie's circle) with the bot underneath gives a clearly bigger table, that is used - G1, G3, P2, P3. G2, G4, P1 keep the side-by-side layout. The cards / keypad sit beside the bot.
+- **Point 8 everywhere:** the keypad beside the bot on every keypad page (P1–P3 too), for the same reason as G4.
+- **Wrong colour (point 4):** amber - the file's one "wrong" colour everywhere else.
+- **Bot "oops" (point 4):** a small side-shake that moves the sum on its screen with it (it is not part of the bot element); dizzy stars and smoke removed.
+- **Jets (point 4):** the bot does not bob - the sum on its screen would drift off it; the flames flicker and its floor shadow breathes instead.
+- **Carry (point 2):** lifted + glowing + arced over the column line, about 1.4 s (was a 0.64 s glide).
+- **Rocket faces (point 10):** the corner's "try again" head (`sw_head_tryagain.webp`) in the window - no new art.
+- **codex.md (point 11):** one new optional file (the workshop wall); without it the CSS wall stays.
+
+## EAR-CHECK (a human plays these before delivery - code-synthesized)
+- The bot's "oops" boing + buzz (unchanged sound, softer motion).
+- Battery into the bot: the existing whoosh (`tt_tray_fly`) + a new low clunk (square 98→74 Hz + triangle 196 Hz), then the crack/tinkle.
+- The carry whoosh (`tt_tray_fly`, existing file) on every regroup.
+- P6 fly-out: the existing rocket roar, 1.8 s.
+
+## Observations - noticed, NOT changed
+- Stacked pages (G1, G3, P2, P3) leave open space at the bottom right until the cards / keypad come; the table is as big as the one-row shape allows.
+- The P4–P6 panel still has its three beacon dots (green / yellow / red) at the bottom - only the top decoration was asked to go.
+- The wrong rocket can is not marked (no ✗/dim) after a wrong pick, unlike the bot pages' cards - unchanged behaviour.
+
+
+# MT03A01_L02_S07 — round 4: the user's 11 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (11 numbered points). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| S1 | 1 | Ones borrow from tens: show only the tens borrow then; the hundreds borrow shows only when it is taken (now both show at once) | ✅ | Asked → "ones mark first". Written: `Wr.exchange` marks only the borrower; the lender's cut + new value wait in `Wr.pend` and land via `Wr.settle(k)` when that column starts. T2: «12» at the ones step, «4» only at the tens step; G3/P3: «13»/«11» first, «3»/«4» over the hundreds only at the hundreds step - _review_shots/r4/t2_borrow_order_and_shrink.png, g3_play.png, p3_keypad_table.png |
+| S2a | 2 | The → button appears only at the end, when the VO ends; until then use its space: the table bigger | ✅ | Tutorial pages use `AREA.tutFull` (y to 676, the → button's strip) while the VO plays - T2 sheet: the table/sum sit lower and bigger until the end - _review_shots/r4/t2_borrow_order_and_shrink.png |
+| S2b | 2 | When the → button appears, the table gets smaller to make room | ✅ | finishTut: before setNavActive the content scales (520 ms) to clear `AREA.tut.y1` = 584; T2 last frame: everything shrunk above the → - same shot |
+| S3 | 3 | «X में से Y घटाने पर Z बचे»: light the main number, not the borrowed one; the borrowed number lights only when it is subtracted | ✅ | `litMain` lights the box itself (the main number); the borrowed/new value lights (`litOne`) only in the column step where it is subtracted; correct/end lines light `q` from the «… बचे» time (lessons.py `mese` tz) - G2 shot: the 3/7 boxes lit, not the small marks - _review_shots/r4/g2_cards_ouch_shatter.png |
+| S4 | 4 | G1: «जिसमें X सैकड़े, Y दहाई और Z इकाई …» - light the number(s) | ✅ | lessons.py G1 lit: the build line's «X सैकड़े / Y दहाई / Z इकाई» light the digit + its column at each word (cue fractions from silencedetect) - _review_shots/r4/g1_workshop_panel_lights.png |
+| S5 | 5 | The panel closes only when space is needed; G1, G2: close it after the introduction so the table has the top | ✅ | Build pages (G1–G3): `HTOS.closeBand` after the prompt; layout phase A uses the full height (`closedA`) - G1/G2/G3 sheets: band gone, number + table at the top - _review_shots/r4/g1_workshop_panel_lights.png, g2_play.png |
+| S6a | 6 | A minimal background (plain white looks bad) | ✅ | `.stage[data-bg="workshop"]` (soft wall, dot grid, skirting, floor) on G1–G4; bleed outside 16:9 continues it (floor solid below) - _review_shots/r4/g2_play.png, g2_tall_1000x1000.png |
+| S6b | 6 | Wrong attempt: the machine wiggles with a cartoon (Tom & Jerry-like) animation | ✅ | Bot `err()`: squash → jump → wobbly landing, X eyes, spinning stars, puffs, red screen, «boing + buzz» sfx - _review_shots/r4/g2_cards_ouch_shatter.png (row 2, col 3) |
+| S6c | 6 | Redesign the options to fit the robot | ✅ | G2/G3 options are power cells (bolt, terminal cap, number plate) - same shot, row 2 |
+| S6d | 6 | Right option: the card breaks and the number flies to the answer box, cool animation + sfx | ✅ | `HTOS.shatter`: the card cracks into 10 shards with a flash ring + crack/tinkle sfx, then `flyDigits` flies each digit into its answer box; the bot's battery charges - same shot, row 3 |
+| S6e | 6 | G4: add the bot and the background too | ✅ | G4 (HTO_VFIX) mounts the bot + workshop bg; wrong key → bot ouch; right key → digit flies from the key to the box - _review_shots/r4/g4_bot_keypad.png |
+| S7 | 7 | G3, P1: the table too small, too much white space | ✅ | New `layoutBot`: narrower bot (F 58→44 until it fits), every hundreds-per-row option scored; G3 table B ≈ 875 px wide, full height (was ≈ 460) - _review_shots/r4/g3_play.png, p1_play.png |
+| S8 | 8 | G1, G2, G3: numbers light in sync with the VO, as on T1–T3 | ✅ | G1/G2/G3 lit cues added in lessons.py (build digits, «… घटाते» → b, «पंद्रह इकाइयाँ» → a.o, correct line → q); seen lighting in the G1/G2 sheets - _review_shots/r4/g1_workshop_panel_lights.png, g2_cards_ouch_shatter.png |
+| S9a | 9 | P1–P3: with the keypad up the table is too small - bigger, use the upper space (panel closed); hundreds may go in 1 row | ✅ | Keypad phase K: the table on top, the pad (×0.88) under it, both centred in the free height; scoring counts phase K double, so P2/P3 (5 hundreds) go 3 + 2 → P3 table by the keypad 866 px wide (was 612; round 3 ≈ 460), P1 693 px - _review_shots/r4/p3_keypad_table.png, p1_play.png |
+| S9b | 9 | P1–P3: after the keypad goes, the table grows to use the space | ✅ | After the key: `go("B")` / phase B - the table returns to its full size, centred in the free area - same shots |
+| S10a | 10 | Game: camera movement while introducing | ✅ | P4 `craneIn()`: camera scale 1.24 → 1 while the world rises 240 px (3.8 s) before the panel speaks; `pushIn`/`pullOut` at P5/P6 - _review_shots/r4/p4_p6_rocket_flight.png (row 1) |
+| S10b | 10 | After the intro the panel closes and Swiftie goes into the rocket | ✅ | After the prompt: `board()` = closeBand + Swiftie flies from her circle into the window (talking face shows there) - same shot, row 3 |
+| S10c | 10 | Remove the clouds (distracting) | ✅ | Drifting mid-layer clouds removed from `RK2.world`; only the cloud-sea floor that P5's dock stands on stays - same shot, rows 4–5 |
+| S10d | 10 | Wrong attempt: the rocket wiggles too | ✅ | Wrong pick → `cough()`: the rocket squashes, shakes and puffs smoke (cartoon) - run log `mcq-wrong 561`, rocket frames |
+| S10e | 10 | P5: remove the planet (distracting) | ✅ | Ring planet moved to deep space (only reached at P6) - P5 frames: sky + cloud sea only - same shot, rows 4–5 |
+| S10f | 10 | Smooth P4 → P5 → P6: the rocket flies up to the next station and stays on its pad; Swiftie comes out and forms the panel; after the intro she goes back in | ✅ | One continuous flight: P4 correct → liftoff → the camera follows up → lands on P5's dock (land sfx, squash, puffs); P5 mounts with no fade (`flight`), push-in, Swiftie flies out and the panel opens; after the prompt she boards again. Same P5 → P6; P6 → warp + launch → CEL. Autoplay P4→CEL 63 s, 0 errors - same shot |
+| S10g | 10 | Fill the space outside the 16:9 stage with the game's background | ✅ | Rocket pages: world wider than the stage (sky 4733 px, ground mirrored both sides, soil/ocean fills) - _review_shots/r4/p4_wide_1900x750.png, p6_tall_1000x1000.png |
+| S11 | 11 | Every page: use as much space as possible | ✅ | Covered by S2/S5/S7/S9 + mount sweep of all 14 slides × 2 HTML files, 0 errors; autoplay T1, T2, T3, G1–G4, P1–P3, P4→CEL all 0 errors |
+
+## Decisions taken without asking (correct any of them)
+- **Layout (S7/S9/S11):** the bot's sum starts at 58 px digits and shrinks to 44 only if it doesn't fit; all hundreds-per-row options are tried and the one giving the biggest table (phase B + 2 × phase K on keypad pages) wins. P2/P3 hundreds go 3 + 2 (not all 5 in one row: one row would make each block smaller, 0.82 vs 1.06). Cost: P3's table without the keypad is shorter than before (block scale 1.06, was 1.26) - the same size now in both phases.
+- **G3's panel:** G3 has no build step, so its panel closes after the prompt like G1/G2 (S5) - no other change.
+- **G1 (S4):** the build line lights the digit and its whole column together.
+- **Clouds (S10c):** only the drifting clouds were removed; the cloud-sea floor stays because P5's dock stands on it.
+- **Planet (S10e):** the ring planet is moved up into deep space (seen on P6), not deleted.
+- **Options (S6c):** power cells (a battery card with a bolt and a terminal cap) - the bot "charges" from the right one.
+- **P4 intro (S10a):** a crane shot (zoom-out + rise) while the scene settles, then the panel speaks.
+- **Outside 16:9 (S10g):** the land past the stage edges is the same ground drawn mirrored, so the hills join without a step.
+
+## EAR-CHECK (a human plays these before delivery - all are code-synthesized, none recorded)
+- Bot "ouch": sine boing 220→620→160 Hz + a square buzz at 380 ms (G2, G3 wrong card; G4/P1–P3 wrong key).
+- Card break: high-passed noise crack + 4 tinkle tones (G2, G3 right card).
+- Swiftie flying into / out of the rocket: reuses the existing `tt_tray_fly` file.
+- Rocket: the existing roar / cough / landing thump (P4 → P5 → P6), now also on landing at each dock.
+- No new VO clips this round (147 lines, 0 missing).
+
+## Observations - noticed, NOT changed
+- On a portrait-shaped window (e.g. 1000×1000) the rocket world above the stage shows P5's cloud sea with a flat lower edge (the fill under it only appears once the camera is up there). Landscape windows are clean. Left as is.
+- During the liftoff scroll (~1 frame) a strip of lighter sky shows under the cloud sea before the fill switches on. Hardly visible at speed.
+- P6 still shows the earth's horizon and green islands under the station - point 10 named only P5's planet, so P6 was left.
+
+
+# MT03A01_L02_S07 — round 3: the user's 11 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (11 numbered points). Asked and answered: point 6's bot goes on G1–G3 and P1–P3.
+Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Decisions taken without asking (correct any of them)
+- Q-D1 · point 6, bot layout: on G1–G3 / P1–P3 the bot stands at the left and holds the written sum (digits 64 px, 44 px when space is short); the table takes the rest of the width at the right, as big as it fits. On the option pages the table shrinks and moves up, and the cards come under it (phase C). On P1–P3, while a digit is typed, the keypad stands next to the bot and the table shrinks into the right-hand space (phase K); it grows back for the blocks.
+- Q-D2 · the bot's battery has one cell per answer digit on P1–P3 (3 cells, one per right key) and is filled in one go on G1–G3 (the right card). When it is full, its eyes open, it hops, and it plays `tt_machine_happy`. A wrong card or key makes it shake with a short buzz.
+- Q-D3 · point 4a: on G1–G3 the instruction panel now stays open through the build and closes on the «… घटाइए» line, when the bot and the second number need its place. On P1–P3 it closes after the intro line, when the bot rolls in. T1–T3 and G4 are unchanged.
+- Q-D4 · point 10: the moon and the progress bar are gone, so two VO lines changed: `vo_p4_game` «स्विफ्टी का रॉकेट अंतरिक्ष तक जाना चाहता है! हर सही उत्तर से रॉकेट में ईंधन भरेगा, और रॉकेट ऊपर उड़ेगा।» and the new `vo_p6_launch` «वाह! स्विफ्टी का रॉकेट अंतरिक्ष में पहुँच गया!». The three pages form one climb:
+  - P4: from the launch pad up to the cloud dock;
+  - P5: from the cloud dock up to the space station;
+  - P6: from the station into deep space, then a warp and the celebration.
+  Each page lands, asks, fills one fuel can into the rocket and lifts off, with a parallax world of 6 layers (GSAP camera plus a slight lean under the pointer).
+- Q-D5 · point 8: P1's `lent_o` line now says what to do next, «अब ग्यारह इकाइयाँ हो गईं। इनमें से आठ इकाइयाँ हटाइए।», and that line is what the idle replay says while the ones are taken (new clip `vo_p1_lent_o`).
+- Q-D6 · point 2d, the rule line on T2:
+  - «जब ऊपर कम हों» lights the top ones digit and the ones to subtract in amber;
+  - «बगल वाले … लाकर» lights the tens digit and the tens column;
+  - «तोड़ते हैं» lights the ones digit and the ones column.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| Q1 | 1 | Cover: remove the numbers, keep only the blocks | ✅ | the board sum and its tweens are removed from `[cover hto_sub]`: the blocks drop in, then are taken away ones → tens → hundreds, and the kept blocks beat. SH `_review_shots/r3/cover_blocks_only.png`, `cover_sheet.png`; 0 errors |
+| Q2a | 2 | T1–T3 and the other pages with the written sum: space below the 2nd number and below the blue line (now touching); nothing touches / overlaps the → button | ✅ | `HTOS.sumOf`: row 2 sits bh + max(12, .24F) below row 1 and the answer row bh + max(30, .62F) below row 2; AREA.tut bottom is 584, so the → (top ≈610) is clear. SH `T1_end_next_clear.png`, `t2_sheet.png` (last frame) |
+| Q2b | 2 | «386 में से 152 घटाने पर …»: 152 stays lit - it must not | ✅ | `L.ab` turns both numbers off at the end of the «में से» phrase (te+.03, lessons.py `mese()` 4th value). T1 end frame: no number lit. SH `T1_end_next_clear.png` |
+| Q2c | 2 | «ब्लॉक्स की सहायता से 386 बनाते हैं»: light 386 | ✅ | `lit_intro` / `lit_built` cues (lessons.py `span()`) → `L.lit` lights row a on the words «386». Cues are in card.json `cues.lit_*` |
+| Q2d | 2 | «जब ऊपर कम हों, तो बगल वाले …»: light the numbers so the child sees what «कम» is and what we do | ✅ | the T2 rule line has 3 lit spans (Q-D6): amber `pvs-warn` on the top ones digit and the ones to subtract, then the tens digit and column, then the ones digit and column. `t2_sheet.png` |
+| Q2e | 2 | After the needed blocks are removed the blocks still pulse - stop at once | ✅ | the last take in `removeCol` / `handRemove` calls `T.calm(k)` straight away. Probe on G1–G3, P1–P3: `.pvh-lc` = 0 at the cards / keypad ("LC at cards=0 hl=0", "LC at pad=0" in every run) |
+| Q2f | 2 | Lighting a number never lights the struck (cut) digit - the new number above it lights | ✅ | `litOne` lights `.pvs-ex`'s new value (b.pvs-lit) when the box carries one. SH `t2_sheet.png` frame 7: «4» above the struck 5 is lit |
+| Q2g | 2 | The cut a little bigger, almost corner to corner of the digit's box | ✅ | `.pvs-cut::after`: a 1.64em diagonal at −52.4°, corner to corner. SH `t2_sheet.png`, `g3_sheet.png` |
+| Q3 | 3 | Every page: «X इकाई/दहाई/सैकड़ा में से …» - the X blocks light / pulse | ✅ | `L.ab` 3rd field = column: at X's word time `T.lx(col)` gives every block of that column the `pvs-lx` pulse, as well as lighting the number. The `ab_*` cues are on every «में से» line (lessons.py `mese()`) |
+| Q4a | 4 | Pages where the instruction panel closes: close it only when its place is needed | ✅ | see Q-D3. G1 sheet: the band stays open over the build and is gone once the bot is in. SH `g1_sheet.png` |
+| Q4b | 4 | G1: when the options come, the table a little smaller and higher, room below; hundreds in two rows if needed (as G3) | ✅ | phase C of `layoutBot`: the table scale is ≤ .86 and it moves up, with 46 px free under the 644×96 cards; hundreds in 2 rows (G1 = 4 hundreds). SH `g1_sheet.png`, `g3_sheet.png` frame 5 |
+| Q5 | 5 | Option pages: after the right answer the option's number flies into the answer boxes, with a good animation and sound | ✅ | `HTOS.flyDigits`: the digits leave the card, swing over the sum and drop into each box with sparkles, a chime per digit and then `tt_success_chime`. Used on G1–G3 (cards), P1–P3 (keys) and P4–P6 (cans). SH `g3_sheet.png` frame 6 |
+| Q6 | 6 | G1–G3, P1–P3: a simple, discharged bot holding the sum (big numbers); a right answer flies into it and charges it (animation + sound); a wrong one: it wiggles / errors with a sound | ✅ | `HTOS.bot`: it rolls in discharged (red cell, sleepy eyes). Right → spark to a cell plus a rising tone; full → eyes open, hop, `tt_machine_happy`. Wrong → `vb-err` shake plus a buzz. Runs with a wrong card / key on G2, G3, P2, P3: 0 errors. SH `g3_sheet.png`, `p2_sheet.png`, `p1_sheet.png` |
+| Q7 | 7 | One tap on a block still sometimes takes more than one - one tap, one block | ✅ | `T.zones` is now one hit layer per column: a tap takes only the nearest live block, and a tap near a taken block takes nothing. Probe P1: the ones went 11→10→…→4, one per take, and the script's repeat clicks were ignored |
+| Q8 | 8 | P1: idle while taking the ones away plays «एक दहाई के बंडल को इधर लाइए» - wrong | ✅ | see Q-D5. Probe: idle 40 s after the regroup → VO played `vo_p1_lent_o` at 18 s, 36 s and 53 s; never the «दहाई … लाइए» line |
+| Q9 | 9 | P1–P3: the table too small - big enough to see and tap | ✅ | the keypad leaves the block phase (it is shown only while typing, phase K), so the table gets the full right side next to the bot, at a scale up to 1.9. SH `p1_sheet.png`, `p2_sheet.png`, `p3_sheet.png` |
+| Q10 | 10 | P4–P6: no progress bar, no moon; after the right answer the rocket flies; one fuel per page; parallax, GSAP, much more fun | ✅ | see Q-D4. A wrong can makes the rocket cough. The right can: its number flies into the sum, the can flies to the inlet, the fuel stripe fills and Swiftie cheers; then liftoff (flame burn, roar, smoke, shake, speed lines, GSAP camera climb through the parallax layers). P6 ends with a warp into deep space and confetti, then auto-advances to the celebration. Runs P4/P5/P6 (with a wrong can): 0 errors. SH `p4_sheet.png`, `P5_landed_cans.png`, `P5_liftoff.png`, `P6_liftoff.png`, `P6_final_flight_warp.png` |
+| Q11 | 11 | A codex.md telling Codex which assets to generate (the user runs Codex on it) | ✅ | `codex.md` in the project root: 12 files under `assets/codex/`, exact sizes, style rules, what not to make, and "run `node tools/gen_asset_sizes.js`". The code uses each file once it is listed in ASSET_SIZES, and falls back to the drawn stand-ins until then |
+
+Build: `tools/lessons.py` → «card: 14 slides {'tutorial': 3, 'guided': 4, 'practice': 7} · 147 VO lines · 0 not on disk yet». `node tools/gen_asset_sizes.js` → «ASSET_SIZES: 213 files». Version `?v=20261211d`. Mount sweep: all 14 slides in `index.html` and `MT03A01_L02_S07.html`, 0 console errors. Autoplay runs T1–T3, G1–G4, P1–P6: every page finishes, 0 console errors.
+
+## EAR-CHECK (a human plays these before delivery)
+- New Edge Swara clips: `vo_p1_lent_o`, `vo_p4_game`, `vo_p6_launch`.
+- Code-made sounds (WebAudio):
+  - the bot's charge tone and error buzz (G1–G3, P1–P3);
+  - the rocket roar, landing rumble, cough and glug (P4–P6).
+
+## Observations - noticed, NOT changed
+- G4 (find and fix) still uses the stacked layout, with no bot (the user named G1–G3 for the bot), so its table is smaller than on G1–G3.
+- On P1–P3 the table shrinks while the keypad is up (phase K). It is still readable, but it is about half its block-phase size.
+- The rocket world uses drawn stand-ins until the Codex art from `codex.md` arrives. The nebula has no stand-in.
+
+# MT03A01_L02_S07 — round 2: the user's 13 points (2026-12-11)
+
+Source: the user's message of 2026-12-11 (13 numbered points + "make p4, p5, p6 gamified"). File1 = MT03A01_L01_S05,
+File6 = MTG2A01_L04_S01. Status key as below (✅ / ⚑ / ⏳ / N/C). The session was non-interactive, so the interpretive
+choices are written in the "Decisions" list for the user to correct.
+
+## Decisions taken without asking (correct any of them)
+- R-D1 · point 2 "VOs too generic / AI generated, use File1's VO type": about 50 clips were still the first build's Gemini
+  "Kore" voice, the rest Edge "Swara". File1 is Edge Swara (+ 7 human recordings). Every line is now voiced the File1 way
+  (Edge hi-IN-SwaraNeural, File1's finishing chain), the 4 File1 recordings whose words are the same are kept, and the
+  story lines (robot / store / order) are gone with the robot. Deck wording otherwise kept.
+- R-D2 · point 8 "g1, g2, g3, g4, p1 … the instruction panel will be closed": applied to P2 and P3 as well (same page type).
+- R-D3 · point 13: P4–P6 become one game across three pages, «स्विफ्टी का रॉकेट» (see R13).
+- R-D4 · point 4 "bigger blocks": the cube stays as wide as a rod (File1's true proportions, 10 cubes = 1 rod); blocks grow by
+  giving the table the full width, each block gets a tap area larger than itself, and the ones get more space between them.
+
+## Checklist
+| # | point | change (the user's words, shortened) | status | proof |
+|---|---|---|---|---|
+| R1 | 1 | Cover: File1's rectangle size; the cover is too basic | ✅ | `assets/cover25/` copied from File1; new cover kind `hto_sub` (app.js `[cover hto_sub]`): File1's card size, room and two children; the blocks of 245 drop onto the table, «245 − 123 = ?» is written on the board, then 123 is taken away ones → tens → hundreds, each answer digit filled as its column ends (122). Plays once, Play button waits for it. SH `_review_shots/r2/cover_build.png`, `cover_done.png`; `__sgCoverBuilt` = true, 0 errors |
+| R2 | 2 | VOs in File1's VO type, not generic / AI | ✅ | 58 clips re-voiced in Edge hi-IN-SwaraNeural with File1's finishing chain (`vo_source/edge_run_r2.log`); 4 recordings kept; 146 lines, 0 missing (lessons.py). Ear-check list below |
+| R3 | 3 | No heading on T1–T3 | ✅ | T1–T3 `prompt_hi` = ""; the empty heading collapses (`.tut-prompt.tut-noprompt`); SH `T1_A0_number_above.png` |
+| R4a | 4 | Every page: blocks bigger, bigger tap area | ✅ | the layout solver picks the biggest table scale that fits every phase of the page (HTOS.layout); the written sum's digits now follow the blocks (⅓ rod) so the table gets the height. Each block has its own tap area, its size plus half the gap all round, at least 50 px (`.pvs-bz`). SH `G3_layout.png`, `T2_ring_strike.png` |
+| R4b | 4 | More space between the ones blocks | ✅ | gap between cubes = ½ cube (was 5 px × scale) - HTO.geom `cgK` |
+| R4c | 4 | Use as much space as possible without disturbing other elements | ✅ | the table takes the full width / height left by the other elements. Limit: on P1–P3 File1's keypad (316 × 356) has to fit under the table, so the table there is shorter than on the guided pages |
+| R4d | 4 | The + box only appears when the child has to tap it, and goes after | ✅ | the + box exists only during the build: it slides in (the table and number move up for it) and goes after the last block (phases A0 → A → A0). SH `T1_plus_box.png` |
+| R4e | 4 | Activity in the centre; when a new element comes, the others move | ✅ | every element is placed by the centred stack; a new element (+ box, 2nd number, cards, keypad) moves the others (`go(phase)` glides) |
+| R5a | 5 | Blocks and table-header highlight as File1, in sync with the VO | ✅ | a column lit = its head word glows + its coloured blocks pulse on one beat (File1's lightCol), cued to the words (`digits`, `subPlaces`, `total`, `h2`, `wr2` cues) |
+| R5b | 5 | Number highlight as File6 (the whole number card turns yellow) | ✅ | `.pvs-lit` = File6's `.pv-num.pv-lit` (border #F5B301, fill #FFF6D6, inset glow) on the whole number or one digit. SH `T1_number_below_lit.png` |
+| R6a | 6 | T1–T3, G1–G3: first number above the table; moves below it when the 2nd number comes; nothing overlaps | ✅ | phase A0: the number above the table; on the «… घटाइए» line it glides below (behind the table, never over the blocks) and the 2nd number is written under it. SH `T1_A0_number_above.png` → `T1_number_below_lit.png` |
+| R6b | 6 | «386 में से 152 घटाने पर …»: the numbers light in sync | ✅ | every line with «में से» gets word times (`ab_<role>` cues, lessons.py `mese()`): the first number lights, then the second. Probe: speaker replay on P4 lit row a ×3 then row b ×3 |
+| R6c | 6 | After the take-away the remaining blocks must not keep pulsing | ✅ | `T.calm(k)` after each column (glow off, pulse class off, leftover beats finished). DOM probe at the cards (G2) and the keypad (P1): `.pvh-lc` = 0, `.pvh-th.hl` = 0 |
+| R6d | 6 | Moving a ten / hundred to the next column: the blocks already there move aside, never hidden | ✅ | `T.bring`: the blocks already in the next column glide to their places behind the ten first, then the lender lands in the room made (a rod turns flat into the ones' two rows) and breaks there. SH `T2_rod_brought_flat.png` |
+| R6e | 6 | A struck digit: not red, cut diagonally | ✅ | the struck digit is grey with ONE diagonal navy cut (`::after`, −52°), no red. SH `T2_ring_strike.png` |
+| R6f | 6 | The ring round a broken ten must not touch the blocks below | ✅ | a broken ten stands first with a gap of 2 × ring margin + 12 px before the rest (`T.slot` ring-aware), so the ring clears the blocks below / beside. SH `T2_ring_strike.png` |
+| R6g | 6 | «X में से Y घटाइए»: the numbers light too, not only the blocks | ✅ | same cue mechanism as R6b on every «X में से Y …» line (prompt, sub, rm_*, cant_*, regroup_*, go_*, correct) |
+| R7 | 7 | Speaker: File1's logic (the latest line again, with its animation) | ✅ | each line registers its replay WITH its lights (HTO.fx); the speaker and the idle reminder play the latest line that way. Probe: replay on P4 → 6 lights, 0 errors |
+| R8a | 8 | Options, 3rd wrong: the right one turns green and WAITS for the child's tap | ✅ | 3rd wrong: `lock()` + green breathing `.pvs-reveal` on the right card, the others faded; no `win()` - the page waits for the tap. AP G1 (3 wrong → tap → done) |
+| R8b | 8 | A wrong option wiggles with the wrong SFX, no yellow (File1) | ✅ | the card shakes + `sfxWrongSoft`; the amber option (`cfg.amber`) is no longer passed |
+| R8c | 8 | G1–G4, P1 (+P2, P3): after the intro the instruction panel closes, only Swiftie's circle stays | ✅ | after the first line `body.band-mini` clips the band away into Swiftie's circle (speaker stays); the page, laid out for the closed band and shown smaller under the open one, grows into place. Reset on every mount. G1–G4, P1–P3. SH `G1_band_closed.png` |
+| R9a | 9 | G4: a hand nudge | ✅ | after the ask line (and on idle) the hand sweeps the three answer digits - where to tap, not which. SH `G4_hand.png` |
+| R9b | 9 | G4: File1's keypad | ✅ | File1's pad: `pv-pad pv-pad-3 pv-pad-digits` (3 × 4, 84 × 70 keys, back / tick hidden); the v3 five-a-row override removed. SH `G4_keypad.png` |
+| R9c | 9 | G4, P1–P3: the number being subtracted below the table; the keypad just right of the numbers | ✅ | G4, P1–P3: table on top, the sum under it, the keypad opens to the right of the sum. SH `P1_keypad_right.png` |
+| R10 | 10 | P1–P3: no robot | ✅ | robot, its SVG, story lines and backdrop props removed from P1–P3 (the lab wall stays) |
+| R11 | 11 | Keypad, 3rd wrong: wrong keys off, the child taps the right key (no auto-fill) | ✅ | 3rd wrong key: `pad.only(want)` - every other key off, the right key ringed; the child taps it. AP G4, P1 (3 wrong keys → right key) |
+| R12 | 12 | One tap on a block = exactly one block | ✅ | one tap area per block → that block only; 380 ms lock between taps; a taken block's area is removed |
+| R13 | 13 | P4–P6: a new, game-like screen instead of the teaching screen | ✅ | «स्विफ्टी का रॉकेट» (HTO_ROCKET): Swiftie in a rocket on a launch pad, a 3-part fuel gauge carried over P4 → P6, the sum on the rocket's control panel, three bobbing fuel cans. Right can flies into the rocket, the gauge fills, the answer fills; P6 ends with lift-off. Wrong: the can wiggles + wrong sound; help: think → exchanges shown + columns lit → right can green, waits for the tap. SH `P4_rocket.png`, `P5_fuel.png`, `P6_liftoff.png`; AP P4–P6 |
+
+### Round-2 verification
+- AP (headless, VO 2.5×), every page of the lesson: T1, T2, T3, G1 (3 wrong cards), G2, G3 (2 wrong), G4 (1 wrong pick + 3 wrong keys per digit), P1 (3 wrong keys per digit), P2, P3 (1 wrong key per digit), P4 (3 wrong cans), P5, P6 (lift-off). Every run ended with 0 console errors.
+- Engine-side: `body.band-mini` removed on every mount; `.slide-stage:has(.pvs-vc)` no longer clips above itself (the closed band's room is used); `HTO_ROCKET` added to `XAPI_ANSWERABLE`.
+- Unused after this round, moved (not deleted) to `vo_source/replaced_r2/unused/`: `vo_p5_end.ogg`, `hto_hero.webp`. Asset-size manifest regenerated (212 files). Version `v=20261211c`.
+- Not click-tested by a person: the timing feel of the cues at 1× speed, and touch on a real tablet. Play it once on a tablet before sign-off.
+
 # MT03A01_L02_S07 — change checklist and scorecard (SME deck `MT03A01_L02_S07_Feedback_Revised.pptx`, 16 pages)
 
 Status key: ✅ DONE · ⚑ FLAGGED-BACK · ⏳ PENDING · N/C (nothing asked)
@@ -142,3 +685,8 @@ These are left exactly as built or as the deck specified.
 85 clips are new or changed in this run. A person must listen to each before delivery, and the VO team should replace them with recordings:
 
 vo_g1_h2 vo_g1_reveal vo_g2_h2 vo_g2_now_o vo_g2_opened_o vo_g2_reveal vo_g3_h2 vo_g3_regroup_t vo_g3_reveal vo_g3_rm_o vo_g3_rm_t vo_g4_ask vo_g4_fix_chk vo_g4_wr2 vo_p1_correct vo_p1_correct_late vo_p1_intro vo_p1_need_o vo_p1_order vo_p1_wr2_h vo_p1_wr2_o vo_p1_wr2_t vo_p2_correct vo_p2_correct_late vo_p2_go_o vo_p2_go_t vo_p2_intro vo_p2_wr2_h vo_p2_wr2_o vo_p2_wr2_t vo_p2_zero_h vo_p3_correct vo_p3_correct_late vo_p3_go_h vo_p3_go_o vo_p3_intro vo_p3_now_t vo_p3_regroup_t vo_p3_wr2_h vo_p3_wr2_o vo_p3_wr2_t vo_p4_correct vo_p4_correct_late vo_p4_h2 vo_p4_reveal vo_p5_correct_late vo_p5_h2 vo_p5_reveal vo_p6_correct vo_p6_correct_late vo_p6_h2 vo_p6_reveal vo_t1_build_h vo_t1_digits vo_t1_left_o vo_t1_rm_h vo_t1_rm_o vo_t1_rm_t vo_t1_sub vo_t2_intro vo_t2_left_o vo_t2_now_o vo_t2_open_o vo_t2_rm_h vo_t2_rm_o vo_t2_rm_t vo_t2_sub vo_t2_total vo_t3_build vo_t3_built vo_t3_cant_t vo_t3_left_h vo_t3_left_o vo_t3_left_t vo_t3_now_t vo_t3_open_t vo_t3_rm_h vo_t3_rm_o vo_t3_rm_t vo_t3_sub vo_t3_total vo_vs_ask_box vo_vs_think vo_vs_wr1 vo_vs_wr3_digit
+
+### Round 2 (2026-12-11) - re-voiced in Edge Swara, play each once
+vo_g1_build vo_g1_built vo_g1_correct vo_g1_correct_late vo_g1_prompt vo_g1_rm_h vo_g1_rm_o vo_g1_rm_t vo_g1_sub vo_g2_build vo_g2_correct vo_g2_correct_late vo_g2_prompt vo_g2_regroup_o vo_g2_rm_o vo_g2_rm_t vo_g2_sub vo_g2_zero_h vo_g3_correct vo_g3_correct_late vo_g3_prompt vo_g3_rm_h vo_g3_sub vo_g4_end vo_g4_found_o vo_g4_found_t vo_g4_intro vo_g4_more vo_landing vo_num_1 vo_num_2 vo_num_3 vo_num_4 vo_num_5 vo_num_6 vo_num_7 vo_num_8 vo_num_9 vo_p4_game vo_p4_prompt vo_p5_prompt vo_p6_launch vo_p6_prompt vo_t1_build_o vo_t1_build_t vo_t1_built vo_t1_intro vo_t1_total vo_t2_built vo_t2_cant_o vo_t2_rule vo_t3_intro vo_vs_ask vo_vs_correct_m vo_vs_go_h vo_vs_go_t vo_vs_nope
+
+Hand-finished (too short for loudness measuring - gain matched to vo_num_2 by peak): vo_num_1, vo_num_5, vo_num_6. Listen to these three side by side with vo_num_2.
