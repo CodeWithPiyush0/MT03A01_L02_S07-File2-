@@ -1,0 +1,1122 @@
+{
+ "version": "0.2",
+ "skill_code": "MT03A01_L02_S07",
+ "lo_code": "MT03A01_L02",
+ "grade": "G3",
+ "attribute": "A01",
+ "skill_type": "CORE",
+ "part_label": "",
+ "theme": "toybox",
+ "title": {
+  "hi": "3-अंकीय संख्याओं का घटाव",
+  "en": "Regroup & subtract 3-digit numbers vertically"
+ },
+ "landing_hero": {
+  "kind": "image",
+  "src": "assets/hto_hero.webp"
+ },
+ "skill_description_hi": "3-अंकीय संख्याओं को ऊपर-नीचे लिखकर घटाता है — पुनः समूहन (दहाई या सैकड़ा तोड़कर) के साथ और उसके बिना।",
+ "phase_distribution": {
+  "tutorial": 3,
+  "guided": 4,
+  "practice": 7
+ },
+ "scaffold_rules": {
+  "nudge_timeout_ms": {
+   "tutorial": 12000,
+   "guided": 12000,
+   "practice": 12000,
+   "independent": 12000
+  },
+  "max_attempts": 3
+ },
+ "signals_expected": [
+  "slide_entered",
+  "slide_completed",
+  "hto_sub_built",
+  "hto_sub_demo_done",
+  "hto_regroup",
+  "mcq_correct",
+  "hto_sub_solved",
+  "hto_sub_fixed",
+  "mastery_score",
+  "lesson_completed"
+ ],
+ "assets": {
+  "audio_ext": "ogg",
+  "img_ext": "webp",
+  "audio": {
+   "sfx_celebrate": "assets/voiceover/sfx_celebrate.ogg",
+   "vo_cel": "assets/voiceover/vo_cel.ogg",
+   "vo_g1_build": "assets/voiceover/vo_g1_build.ogg",
+   "vo_g1_built": "assets/voiceover/vo_g1_built.ogg",
+   "vo_g1_correct": "assets/voiceover/vo_g1_correct.ogg",
+   "vo_g1_correct_late": "assets/voiceover/vo_g1_correct_late.ogg",
+   "vo_g1_h2": "assets/voiceover/vo_g1_h2.ogg",
+   "vo_g1_prompt": "assets/voiceover/vo_g1_prompt.ogg",
+   "vo_g1_reveal": "assets/voiceover/vo_g1_reveal.ogg",
+   "vo_g1_rm_h": "assets/voiceover/vo_g1_rm_h.ogg",
+   "vo_g1_rm_o": "assets/voiceover/vo_g1_rm_o.ogg",
+   "vo_g1_rm_t": "assets/voiceover/vo_g1_rm_t.ogg",
+   "vo_g1_sub": "assets/voiceover/vo_g1_sub.ogg",
+   "vo_g2_build": "assets/voiceover/vo_g2_build.ogg",
+   "vo_g2_correct": "assets/voiceover/vo_g2_correct.ogg",
+   "vo_g2_correct_late": "assets/voiceover/vo_g2_correct_late.ogg",
+   "vo_g2_h2": "assets/voiceover/vo_g2_h2.ogg",
+   "vo_g2_now_o": "assets/voiceover/vo_g2_now_o.ogg",
+   "vo_g2_opened_o": "assets/voiceover/vo_g2_opened_o.ogg",
+   "vo_g2_prompt": "assets/voiceover/vo_g2_prompt.ogg",
+   "vo_g2_regroup_o": "assets/voiceover/vo_g2_regroup_o.ogg",
+   "vo_g2_reveal": "assets/voiceover/vo_g2_reveal.ogg",
+   "vo_g2_rm_o": "assets/voiceover/vo_g2_rm_o.ogg",
+   "vo_g2_rm_t": "assets/voiceover/vo_g2_rm_t.ogg",
+   "vo_g2_sub": "assets/voiceover/vo_g2_sub.ogg",
+   "vo_g2_zero_h": "assets/voiceover/vo_g2_zero_h.ogg",
+   "vo_g3_correct": "assets/voiceover/vo_g3_correct.ogg",
+   "vo_g3_correct_late": "assets/voiceover/vo_g3_correct_late.ogg",
+   "vo_g3_h2": "assets/voiceover/vo_g3_h2.ogg",
+   "vo_g3_prompt": "assets/voiceover/vo_g3_prompt.ogg",
+   "vo_g3_regroup_t": "assets/voiceover/vo_g3_regroup_t.ogg",
+   "vo_g3_reveal": "assets/voiceover/vo_g3_reveal.ogg",
+   "vo_g3_rm_h": "assets/voiceover/vo_g3_rm_h.ogg",
+   "vo_g3_rm_o": "assets/voiceover/vo_g3_rm_o.ogg",
+   "vo_g3_rm_t": "assets/voiceover/vo_g3_rm_t.ogg",
+   "vo_g3_sub": "assets/voiceover/vo_g3_sub.ogg",
+   "vo_g4_ask": "assets/voiceover/vo_g4_ask.ogg",
+   "vo_g4_end": "assets/voiceover/vo_g4_end.ogg",
+   "vo_g4_fix_chk": "assets/voiceover/vo_g4_fix_chk.ogg",
+   "vo_g4_found_o": "assets/voiceover/vo_g4_found_o.ogg",
+   "vo_g4_found_t": "assets/voiceover/vo_g4_found_t.ogg",
+   "vo_g4_intro": "assets/voiceover/vo_g4_intro.ogg",
+   "vo_g4_more": "assets/voiceover/vo_g4_more.ogg",
+   "vo_g4_wr2": "assets/voiceover/vo_g4_wr2.ogg",
+   "vo_landing": "assets/voiceover/vo_landing.ogg",
+   "vo_num_1": "assets/voiceover/vo_num_1.ogg",
+   "vo_num_2": "assets/voiceover/vo_num_2.ogg",
+   "vo_num_3": "assets/voiceover/vo_num_3.ogg",
+   "vo_num_4": "assets/voiceover/vo_num_4.ogg",
+   "vo_num_5": "assets/voiceover/vo_num_5.ogg",
+   "vo_num_6": "assets/voiceover/vo_num_6.ogg",
+   "vo_num_7": "assets/voiceover/vo_num_7.ogg",
+   "vo_num_8": "assets/voiceover/vo_num_8.ogg",
+   "vo_num_9": "assets/voiceover/vo_num_9.ogg",
+   "vo_p1_correct": "assets/voiceover/vo_p1_correct.ogg",
+   "vo_p1_correct_late": "assets/voiceover/vo_p1_correct_late.ogg",
+   "vo_p1_intro": "assets/voiceover/vo_p1_intro.ogg",
+   "vo_p1_need_o": "assets/voiceover/vo_p1_need_o.ogg",
+   "vo_p1_order": "assets/voiceover/vo_p1_order.ogg",
+   "vo_p1_wr2_h": "assets/voiceover/vo_p1_wr2_h.ogg",
+   "vo_p1_wr2_o": "assets/voiceover/vo_p1_wr2_o.ogg",
+   "vo_p1_wr2_t": "assets/voiceover/vo_p1_wr2_t.ogg",
+   "vo_p2_correct": "assets/voiceover/vo_p2_correct.ogg",
+   "vo_p2_correct_late": "assets/voiceover/vo_p2_correct_late.ogg",
+   "vo_p2_go_o": "assets/voiceover/vo_p2_go_o.ogg",
+   "vo_p2_go_t": "assets/voiceover/vo_p2_go_t.ogg",
+   "vo_p2_intro": "assets/voiceover/vo_p2_intro.ogg",
+   "vo_p2_wr2_h": "assets/voiceover/vo_p2_wr2_h.ogg",
+   "vo_p2_wr2_o": "assets/voiceover/vo_p2_wr2_o.ogg",
+   "vo_p2_wr2_t": "assets/voiceover/vo_p2_wr2_t.ogg",
+   "vo_p2_zero_h": "assets/voiceover/vo_p2_zero_h.ogg",
+   "vo_p3_correct": "assets/voiceover/vo_p3_correct.ogg",
+   "vo_p3_correct_late": "assets/voiceover/vo_p3_correct_late.ogg",
+   "vo_p3_go_h": "assets/voiceover/vo_p3_go_h.ogg",
+   "vo_p3_go_o": "assets/voiceover/vo_p3_go_o.ogg",
+   "vo_p3_intro": "assets/voiceover/vo_p3_intro.ogg",
+   "vo_p3_now_t": "assets/voiceover/vo_p3_now_t.ogg",
+   "vo_p3_regroup_t": "assets/voiceover/vo_p3_regroup_t.ogg",
+   "vo_p3_wr2_h": "assets/voiceover/vo_p3_wr2_h.ogg",
+   "vo_p3_wr2_o": "assets/voiceover/vo_p3_wr2_o.ogg",
+   "vo_p3_wr2_t": "assets/voiceover/vo_p3_wr2_t.ogg",
+   "vo_p4_correct": "assets/voiceover/vo_p4_correct.ogg",
+   "vo_p4_correct_late": "assets/voiceover/vo_p4_correct_late.ogg",
+   "vo_p4_h2": "assets/voiceover/vo_p4_h2.ogg",
+   "vo_p4_prompt": "assets/voiceover/vo_p4_prompt.ogg",
+   "vo_p4_reveal": "assets/voiceover/vo_p4_reveal.ogg",
+   "vo_p5_correct_late": "assets/voiceover/vo_p5_correct_late.ogg",
+   "vo_p5_end": "assets/voiceover/vo_p5_end.ogg",
+   "vo_p5_h2": "assets/voiceover/vo_p5_h2.ogg",
+   "vo_p5_prompt": "assets/voiceover/vo_p5_prompt.ogg",
+   "vo_p5_reveal": "assets/voiceover/vo_p5_reveal.ogg",
+   "vo_p6_correct": "assets/voiceover/vo_p6_correct.ogg",
+   "vo_p6_correct_late": "assets/voiceover/vo_p6_correct_late.ogg",
+   "vo_p6_h2": "assets/voiceover/vo_p6_h2.ogg",
+   "vo_p6_prompt": "assets/voiceover/vo_p6_prompt.ogg",
+   "vo_p6_reveal": "assets/voiceover/vo_p6_reveal.ogg",
+   "vo_pt_guided": "assets/voiceover/vo_pt_guided.ogg",
+   "vo_pt_practice": "assets/voiceover/vo_pt_practice.ogg",
+   "vo_pt_tutorial": "assets/voiceover/vo_pt_tutorial.ogg",
+   "vo_t1_build_h": "assets/voiceover/vo_t1_build_h.ogg",
+   "vo_t1_build_o": "assets/voiceover/vo_t1_build_o.ogg",
+   "vo_t1_build_t": "assets/voiceover/vo_t1_build_t.ogg",
+   "vo_t1_built": "assets/voiceover/vo_t1_built.ogg",
+   "vo_t1_digits": "assets/voiceover/vo_t1_digits.ogg",
+   "vo_t1_intro": "assets/voiceover/vo_t1_intro.ogg",
+   "vo_t1_left_o": "assets/voiceover/vo_t1_left_o.ogg",
+   "vo_t1_rm_h": "assets/voiceover/vo_t1_rm_h.ogg",
+   "vo_t1_rm_o": "assets/voiceover/vo_t1_rm_o.ogg",
+   "vo_t1_rm_t": "assets/voiceover/vo_t1_rm_t.ogg",
+   "vo_t1_sub": "assets/voiceover/vo_t1_sub.ogg",
+   "vo_t1_total": "assets/voiceover/vo_t1_total.ogg",
+   "vo_t2_built": "assets/voiceover/vo_t2_built.ogg",
+   "vo_t2_cant_o": "assets/voiceover/vo_t2_cant_o.ogg",
+   "vo_t2_intro": "assets/voiceover/vo_t2_intro.ogg",
+   "vo_t2_left_o": "assets/voiceover/vo_t2_left_o.ogg",
+   "vo_t2_now_o": "assets/voiceover/vo_t2_now_o.ogg",
+   "vo_t2_open_o": "assets/voiceover/vo_t2_open_o.ogg",
+   "vo_t2_rm_h": "assets/voiceover/vo_t2_rm_h.ogg",
+   "vo_t2_rm_o": "assets/voiceover/vo_t2_rm_o.ogg",
+   "vo_t2_rm_t": "assets/voiceover/vo_t2_rm_t.ogg",
+   "vo_t2_rule": "assets/voiceover/vo_t2_rule.ogg",
+   "vo_t2_sub": "assets/voiceover/vo_t2_sub.ogg",
+   "vo_t2_total": "assets/voiceover/vo_t2_total.ogg",
+   "vo_t3_build": "assets/voiceover/vo_t3_build.ogg",
+   "vo_t3_built": "assets/voiceover/vo_t3_built.ogg",
+   "vo_t3_cant_t": "assets/voiceover/vo_t3_cant_t.ogg",
+   "vo_t3_intro": "assets/voiceover/vo_t3_intro.ogg",
+   "vo_t3_left_h": "assets/voiceover/vo_t3_left_h.ogg",
+   "vo_t3_left_o": "assets/voiceover/vo_t3_left_o.ogg",
+   "vo_t3_left_t": "assets/voiceover/vo_t3_left_t.ogg",
+   "vo_t3_now_t": "assets/voiceover/vo_t3_now_t.ogg",
+   "vo_t3_open_t": "assets/voiceover/vo_t3_open_t.ogg",
+   "vo_t3_rm_h": "assets/voiceover/vo_t3_rm_h.ogg",
+   "vo_t3_rm_o": "assets/voiceover/vo_t3_rm_o.ogg",
+   "vo_t3_rm_t": "assets/voiceover/vo_t3_rm_t.ogg",
+   "vo_t3_sub": "assets/voiceover/vo_t3_sub.ogg",
+   "vo_t3_total": "assets/voiceover/vo_t3_total.ogg",
+   "vo_vs_ask": "assets/voiceover/vo_vs_ask.ogg",
+   "vo_vs_ask_box": "assets/voiceover/vo_vs_ask_box.ogg",
+   "vo_vs_correct_m": "assets/voiceover/vo_vs_correct_m.ogg",
+   "vo_vs_go_h": "assets/voiceover/vo_vs_go_h.ogg",
+   "vo_vs_go_t": "assets/voiceover/vo_vs_go_t.ogg",
+   "vo_vs_nope": "assets/voiceover/vo_vs_nope.ogg",
+   "vo_vs_think": "assets/voiceover/vo_vs_think.ogg",
+   "vo_vs_wr1": "assets/voiceover/vo_vs_wr1.ogg",
+   "vo_vs_wr3_digit": "assets/voiceover/vo_vs_wr3_digit.ogg"
+  },
+  "audio_text": {
+   "vo_cel": "शाबाश! आपने कर दिखाया।",
+   "vo_g1_build": "सबसे पहले ब्लॉक्स की सहायता से चार सौ उनहत्तर बनाइए, जिसमें चार सैकड़े, छह दहाई और नौ इकाई हैं।",
+   "vo_g1_built": "बहुत बढ़िया! आपने ब्लॉक्स से संख्या चार सौ उनहत्तर बना ली।",
+   "vo_g1_correct": "शाबाश! चार सौ उनहत्तर में से दो सौ पंद्रह घटाने पर दो सौ चौवन बचे।",
+   "vo_g1_correct_late": "चार सौ उनहत्तर में से दो सौ पंद्रह घटाने पर दो सौ चौवन बचे।",
+   "vo_g1_h2": "दो सैकड़े, पाँच दहाइयाँ और चार इकाइयाँ बची हैं।",
+   "vo_g1_prompt": "चार सौ उनहत्तर में से दो सौ पंद्रह घटाइए।",
+   "vo_g1_reveal": "सही उत्तर दो सौ चौवन है।",
+   "vo_g1_rm_h": "अब सैकड़े घटाइए। चार सैकड़ों में से दो सैकड़े हटाइए।",
+   "vo_g1_rm_o": "पहले इकाइयाँ घटाइए। नौ इकाई में से पाँच इकाई हटाइए, एक-एक पर टैप करके।",
+   "vo_g1_rm_t": "अब दहाइयाँ घटाइए। छह दहाई में से एक दहाई हटाइए।",
+   "vo_g1_sub": "और अब दो सौ पंद्रह घटाते हैं। दो सौ पंद्रह में दो सैकड़े, एक दहाई और पाँच इकाई हैं।",
+   "vo_g2_build": "सबसे पहले ब्लॉक्स की सहायता से तीन सौ पैंतालीस बनाइए।",
+   "vo_g2_correct": "शाबाश! तीन सौ पैंतालीस में से सैंतीस घटाने पर तीन सौ आठ बचे।",
+   "vo_g2_correct_late": "तीन सौ पैंतालीस में से सैंतीस घटाने पर तीन सौ आठ बचे।",
+   "vo_g2_h2": "तीन सैकड़े, शून्य दहाइयाँ और आठ इकाइयाँ बची हैं।",
+   "vo_g2_now_o": "अब यहाँ पंद्रह इकाइयाँ हो गईं।",
+   "vo_g2_opened_o": "अब ये एक दहाई, दस इकाइयों में बदल गई।",
+   "vo_g2_prompt": "तीन सौ पैंतालीस में से सैंतीस घटाइए।",
+   "vo_g2_regroup_o": "पहले इकाइयाँ घटाइए। पाँच इकाई में से सात इकाई नहीं घटाई जा सकतीं। तो आप एक दहाई को यहाँ लाइए।",
+   "vo_g2_reveal": "सही उत्तर तीन सौ आठ है।",
+   "vo_g2_rm_o": "अब इनमें से सात इकाई हटाइए, एक-एक पर टैप करके।",
+   "vo_g2_rm_t": "अब दहाइयाँ घटाइए। तीन दहाई में से तीन दहाई हटाइए।",
+   "vo_g2_sub": "और अब सैंतीस घटाते हैं। सैंतीस में तीन दहाई और सात इकाई हैं।",
+   "vo_g2_zero_h": "सैकड़ों में से शून्य सैकड़ा घटाना है। शून्य यानी कुछ नहीं।",
+   "vo_g3_correct": "शाबाश! चार सौ सैंतीस में से एक सौ चौरासी घटाने पर दो सौ तिरपन बचे।",
+   "vo_g3_correct_late": "चार सौ सैंतीस में से एक सौ चौरासी घटाने पर दो सौ तिरपन बचे।",
+   "vo_g3_h2": "दो सैकड़े, पाँच दहाइयाँ और तीन इकाइयाँ बची हैं।",
+   "vo_g3_prompt": "चार सौ सैंतीस में से एक सौ चौरासी घटाइए।",
+   "vo_g3_regroup_t": "अब दहाइयाँ। तीन दहाइयों में से आठ दहाइयाँ नहीं घटाई जा सकतीं। तो सैकड़ों में से एक सैकड़ा यहाँ लाएँगे।",
+   "vo_g3_reveal": "सही उत्तर दो सौ तिरपन है।",
+   "vo_g3_rm_h": "अब सैकड़े घटाइए। तीन सैकड़ों में से एक सैकड़ा हटाइए।",
+   "vo_g3_rm_o": "पहले इकाइयाँ घटाइए।",
+   "vo_g3_rm_t": "तेरह दहाइयों में से आठ दहाइयाँ घटाइए।",
+   "vo_g3_sub": "इसमें से एक सौ चौरासी घटाइए। एक सौ चौरासी में एक सैकड़ा, आठ दहाई और चार इकाई हैं।",
+   "vo_g4_ask": "ब्लॉक्स सही हैं। उत्तर का जो अंक ब्लॉक से नहीं मिलता, उस पर टैप कीजिए।",
+   "vo_g4_end": "अब उत्तर सही है — दो सौ चौदह! इकाई में एक दहाई तोड़नी थी, इसलिए दहाई में एक कम हुआ।",
+   "vo_g4_fix_chk": "उस खाने में बचे हुए ब्लॉक्स गिनिए।",
+   "vo_g4_found_o": "हाँ! इकाई में दो में से आठ नहीं घटते, तो उल्टा आठ में से दो घटा दिया — यह गलत है। ब्लॉक गिनकर सही अंक लिखिए।",
+   "vo_g4_found_t": "हाँ! एक दहाई तोड़कर इकाई में लाई गई थी, इसलिए दहाई में तीन ही बचे थे। ब्लॉक गिनकर सही अंक लिखिए।",
+   "vo_g4_intro": "यह सवाल किसी ने हल किया है, पर उत्तर में गलती है।",
+   "vo_g4_more": "शाबाश! एक और अंक ब्लॉक से नहीं मिलता। उसे ढूँढिए।",
+   "vo_g4_wr2": "सही उत्तर के लिए दो सैकड़े, एक दहाई और चार इकाइयाँ बची हैं।",
+   "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी! आज हम तीन अंकों की संख्याएँ ऊपर-नीचे लिखकर घटाना सीखेंगे।",
+   "vo_num_1": "एक",
+   "vo_num_2": "दो",
+   "vo_num_3": "तीन",
+   "vo_num_4": "चार",
+   "vo_num_5": "पाँच",
+   "vo_num_6": "छह",
+   "vo_num_7": "सात",
+   "vo_num_8": "आठ",
+   "vo_num_9": "नौ",
+   "vo_p1_correct": "शाबाश! चार सौ इकसठ में से दो सौ अट्ठाईस घटाने पर बचे दो सौ तैंतीस।",
+   "vo_p1_correct_late": "चार सौ इकसठ में से दो सौ अट्ठाईस घटाने पर बचे दो सौ तैंतीस।",
+   "vo_p1_intro": "चार सौ इकसठ में से दो सौ अट्ठाईस घटाइए।",
+   "vo_p1_need_o": "एक दहाई के बंडल को इधर लाइए।",
+   "vo_p1_order": "पहले इकाई घटाइए, फिर दहाई, और फिर सैकड़ा।",
+   "vo_p1_wr2_h": "यहाँ दो सैकड़े बचे हैं।",
+   "vo_p1_wr2_o": "यहाँ तीन इकाइयाँ बची हैं।",
+   "vo_p1_wr2_t": "यहाँ तीन दहाइयाँ बची हैं।",
+   "vo_p2_correct": "शाबाश! पाँच सौ इक्कीस ब्लॉक्स बचे।",
+   "vo_p2_correct_late": "पाँच सौ इक्कीस ब्लॉक्स बचे।",
+   "vo_p2_go_o": "पहले इकाइयाँ घटाइए। तीन इकाइयों में से दो इकाइयाँ हटाइए।",
+   "vo_p2_go_t": "अब दहाइयाँ घटाइए। छह दहाइयों में से चार दहाइयाँ हटाइए।",
+   "vo_p2_intro": "पाँच सौ तिरसठ में से बयालीस घटाइए। पहले इकाई, फिर दहाई और फिर सैकड़ा घटाइए।",
+   "vo_p2_wr2_h": "यहाँ पाँच सैकड़े बचे हैं।",
+   "vo_p2_wr2_o": "यहाँ एक इकाई बची है।",
+   "vo_p2_wr2_t": "यहाँ दो दहाइयाँ बची हैं।",
+   "vo_p2_zero_h": "अब सैकड़े देखिए। नीचे कोई सैकड़ा नहीं है, इसलिए एक भी सैकड़ा नहीं हटाना है।",
+   "vo_p3_correct": "शाबाश! दो सौ पचपन ब्लॉक्स बचे।",
+   "vo_p3_correct_late": "दो सौ पचपन ब्लॉक्स बचे।",
+   "vo_p3_go_h": "अब सैकड़े घटाइए। चार सैकड़ों में से दो सैकड़े हटाइए।",
+   "vo_p3_go_o": "पहले इकाइयाँ घटाइए। आठ इकाइयों में से तीन इकाइयाँ हटाइए।",
+   "vo_p3_intro": "स्टोर में पाँच सौ अठारह ब्लॉक हैं। तीसरे रोबोट को दो सौ तिरसठ चाहिए। पाँच सौ अठारह में से दो सौ तिरसठ घटाइए। पहले इकाई, फिर दहाई और फिर सैकड़ा घटाइए।",
+   "vo_p3_now_t": "अब ग्यारह दहाइयाँ हैं। इनमें से छह दहाइयाँ हटाइए।",
+   "vo_p3_regroup_t": "अब दहाइयाँ घटाइए। एक दहाई में से छह दहाइयाँ नहीं घटा सकते। एक सैकड़े की चटाई को यहाँ लाकर दस दहाइयों में बदलिए।",
+   "vo_p3_wr2_h": "यहाँ दो सैकड़े बचे हैं।",
+   "vo_p3_wr2_o": "यहाँ पाँच इकाइयाँ बची हैं।",
+   "vo_p3_wr2_t": "यहाँ पाँच दहाइयाँ बची हैं।",
+   "vo_p4_correct": "शाबाश! आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।",
+   "vo_p4_correct_late": "आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।",
+   "vo_p4_h2": "इसमें चार सैकड़े, छह दहाइयाँ और एक इकाई बचती है।",
+   "vo_p4_prompt": "आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाइए और सही संख्या चुनिए।",
+   "vo_p4_reveal": "सही उत्तर चार सौ इकसठ है।",
+   "vo_p5_correct_late": "आठ सौ सत्तानवे में से दो सौ तीस घटाने पर बचे छह सौ सड़सठ।",
+   "vo_p5_end": "ऑर्डर चला गया! स्टोर में छह सौ सड़सठ ब्लॉक बचे।",
+   "vo_p5_h2": "इसमें छह सैकड़े, छह दहाइयाँ और सात इकाइयाँ बचती हैं।",
+   "vo_p5_prompt": "आठ सौ सत्तानवे में से दो सौ तीस घटाइए और सही संख्या चुनिए।",
+   "vo_p5_reveal": "सही उत्तर छह सौ सड़सठ है।",
+   "vo_p6_correct": "शाबाश! सात सौ तेईस में से चार सौ अट्ठावन घटाने पर बचे दो सौ पैंसठ।",
+   "vo_p6_correct_late": "सात सौ तेईस में से चार सौ अट्ठावन घटाने पर बचे दो सौ पैंसठ।",
+   "vo_p6_h2": "इसमें दो सैकड़े, छह दहाइयाँ और पाँच इकाइयाँ बचती हैं।",
+   "vo_p6_prompt": "सात सौ तेईस में से चार सौ अट्ठावन घटाइए और सही संख्या चुनिए।",
+   "vo_p6_reveal": "सही उत्तर दो सौ पैंसठ है।",
+   "vo_pt_guided": "बहुत बढ़िया! अब हम साथ मिलकर शुरू करते हैं। चलिए, साथ में करें!",
+   "vo_pt_practice": "वाह! अब आपकी बारी।",
+   "vo_pt_tutorial": "ध्यान से देखिए और मेरे साथ जानिए। चलिए, शुरू करें!",
+   "vo_t1_build_h": "यहाँ तीन सैकड़े रखते हैं।",
+   "vo_t1_build_o": "और छह इकाई के लिए छह घन रखते हैं।",
+   "vo_t1_build_t": "आठ दहाई के लिए आठ डंडे रखते हैं।",
+   "vo_t1_built": "यह हमने ब्लॉक्स से संख्या तीन सौ छियासी बना ली।",
+   "vo_t1_digits": "तीन सौ छियासी में तीन सैकड़े, आठ दहाइयाँ और छह इकाइयाँ हैं।",
+   "vo_t1_intro": "पहले ब्लॉक्स की सहायता से तीन सौ छियासी बनाते हैं।",
+   "vo_t1_left_o": "छह इकाइयों में से दो इकाइयाँ हटाने पर बचीं, चार इकाइयाँ।",
+   "vo_t1_rm_h": "तीन सैकड़ों में से एक सैकड़ा हटाइए।",
+   "vo_t1_rm_o": "पहले इकाइयाँ घटाते हैं।",
+   "vo_t1_rm_t": "अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ हटाइए।",
+   "vo_t1_sub": "अब तीन सौ छियासी में से एक सौ बावन घटाते हैं। एक सौ बावन में, एक सैकड़ा, पाँच दहाइयाँ और दो इकाइयाँ होती हैं।",
+   "vo_t1_total": "तीन सौ छियासी में से एक सौ बावन घटाने पर हमें मिले, दो सैकड़े, तीन दहाई और चार इकाई, यानी दो सौ चौंतीस।",
+   "vo_t2_built": "यह हमने ब्लॉक्स से संख्या तीन सौ बावन बना ली।",
+   "vo_t2_cant_o": "पहले इकाइयाँ घटाते हैं। दो इकाई में से छह इकाई नहीं घटाई जा सकतीं, चूँकि छह बड़ी संख्या है और दो छोटी।",
+   "vo_t2_intro": "पहले ब्लॉक्स की सहायता से तीन सौ बावन बनाते हैं।",
+   "vo_t2_left_o": "बचीं छह इकाइयाँ।",
+   "vo_t2_now_o": "अब यहाँ बारह इकाइयाँ हो गईं।",
+   "vo_t2_open_o": "तो हम एक दहाई को यहाँ लाएँगे और इसको इकाइयों में तोड़ेंगे। अब ये एक दहाई, दस इकाई में बदल गई।",
+   "vo_t2_rm_h": "तीन सैकड़ों में से दो सैकड़े हटाइए।",
+   "vo_t2_rm_o": "अब इनमें से छह इकाइयाँ हटाते हैं।",
+   "vo_t2_rm_t": "अब आप चार दहाइयों में से दो दहाइयाँ हटाइए।",
+   "vo_t2_rule": "जब ऊपर कम हों, तो बगल वाले बड़े खाने से एक लाकर तोड़ते हैं — इसे पुनः समूहन कहते हैं।",
+   "vo_t2_sub": "अब तीन सौ बावन में से दो सौ छब्बीस घटाते हैं। दो सौ छब्बीस में दो सैकड़े, दो दहाई और छह इकाई हैं।",
+   "vo_t2_total": "तीन सौ बावन में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, दो दहाई और छह इकाई, यानी एक सौ छब्बीस।",
+   "vo_t3_build": "पहले चार सैकड़े, फिर दो दहाइयाँ और छह इकाइयाँ रखिए।",
+   "vo_t3_built": "बहुत बढ़िया! आपने ब्लॉक्स से चार सौ छब्बीस बना लिया।",
+   "vo_t3_cant_t": "अब दहाइयाँ घटाते हैं। दो दहाइयों में से पाँच दहाइयाँ नहीं घटा सकते।",
+   "vo_t3_intro": "अब आप ब्लॉक्स की सहायता से चार सौ छब्बीस बनाइए।",
+   "vo_t3_left_h": "दो सैकड़े बचे।",
+   "vo_t3_left_o": "अब तीन इकाइयाँ बचीं।",
+   "vo_t3_left_t": "सात दहाइयाँ बचीं।",
+   "vo_t3_now_t": "अब बारह दहाइयाँ हो गईं।",
+   "vo_t3_open_t": "इसलिए एक सैकड़ा लेकर उसे दस दहाइयों में बदलते हैं।",
+   "vo_t3_rm_h": "फिर तीन सैकड़ों में से एक सैकड़ा हटाइए।",
+   "vo_t3_rm_o": "पहले इकाइयाँ घटाइए। छह इकाइयों में से तीन इकाइयाँ हटाइए।",
+   "vo_t3_rm_t": "अब आप बारह दहाइयों में से पाँच दहाइयाँ हटाइए।",
+   "vo_t3_sub": "अब चार सौ छब्बीस में से एक सौ तिरपन घटाते हैं। एक सौ तिरपन में एक सैकड़ा, पाँच दहाइयाँ और तीन इकाइयाँ हैं।",
+   "vo_t3_total": "चार सौ छब्बीस में से एक सौ तिरपन घटाने पर दो सैकड़े, सात दहाइयाँ और तीन इकाइयाँ बचीं। यानी दो सौ तिहत्तर।",
+   "vo_vs_ask": "अब कितने बचे? सही संख्या चुनिए।",
+   "vo_vs_ask_box": "कितने बचे? इस डिब्बे में सही अंक लिखिए।",
+   "vo_vs_correct_m": "शाबाश! आपने सही संख्या चुन ली।",
+   "vo_vs_go_h": "अब सैकड़े घटाइए।",
+   "vo_vs_go_t": "अब दहाइयाँ घटाइए।",
+   "vo_vs_nope": "अभी इसकी ज़रूरत नहीं — यहाँ पहले से काफ़ी ब्लॉक हैं।",
+   "vo_vs_think": "फिर से सोचिए।",
+   "vo_vs_wr1": "बचे हुए ब्लॉक्स दोबारा गिनिए।",
+   "vo_vs_wr3_digit": "सही अंक यह है।"
+  }
+ },
+ "slides": [
+  {
+   "id": "T1",
+   "phase": "tutorial",
+   "eis": "enactive",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए",
+   "audio": {
+    "intro": "vo_t1_intro",
+    "digits": "vo_t1_digits",
+    "build_h": "vo_t1_build_h",
+    "build_t": "vo_t1_build_t",
+    "build_o": "vo_t1_build_o",
+    "built": "vo_t1_built",
+    "sub": "vo_t1_sub",
+    "rm_o": "vo_t1_rm_o",
+    "left_o": "vo_t1_left_o",
+    "rm_t": "vo_t1_rm_t",
+    "rm_h": "vo_t1_rm_h",
+    "total": "vo_t1_total"
+   },
+   "data": {
+    "a": 386,
+    "b": 152,
+    "mode": "tut",
+    "build": "hand",
+    "hand": [
+     "o"
+    ],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "digits": [
+      0.311,
+      0.5,
+      0.704
+     ],
+     "sub": [
+      0.046,
+      0.3204
+     ],
+     "subPlaces": [
+      0.586,
+      0.679,
+      0.803
+     ],
+     "total": [
+      0.491,
+      0.596,
+      0.701,
+      0.796
+     ]
+    }
+   }
+  },
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "enactive",
+   "type": "HTO_VSUB",
+   "prompt_hi": "दहाई तोड़कर घटाइए",
+   "audio": {
+    "intro": "vo_t2_intro",
+    "built": "vo_t2_built",
+    "sub": "vo_t2_sub",
+    "cant_o": "vo_t2_cant_o",
+    "open_o": "vo_t2_open_o",
+    "now_o": "vo_t2_now_o",
+    "rm_o": "vo_t2_rm_o",
+    "left_o": "vo_t2_left_o",
+    "rm_t": "vo_t2_rm_t",
+    "rm_h": "vo_t2_rm_h",
+    "total": "vo_t2_total",
+    "rule": "vo_t2_rule"
+   },
+   "data": {
+    "a": 352,
+    "b": 226,
+    "mode": "tut",
+    "build": "hand",
+    "hand": [
+     "o"
+    ],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "sub": [
+      0.049,
+      0.3438
+     ],
+     "subPlaces": [
+      0.64,
+      0.748,
+      0.846
+     ],
+     "total": [
+      0.501,
+      0.608,
+      0.706,
+      0.796
+     ]
+    }
+   }
+  },
+  {
+   "id": "T3",
+   "phase": "tutorial",
+   "eis": "enactive",
+   "type": "HTO_VSUB",
+   "prompt_hi": "सैकड़ा तोड़कर घटाइए",
+   "audio": {
+    "intro": "vo_t3_intro",
+    "build": "vo_t3_build",
+    "built": "vo_t3_built",
+    "sub": "vo_t3_sub",
+    "rm_o": "vo_t3_rm_o",
+    "left_o": "vo_t3_left_o",
+    "cant_t": "vo_t3_cant_t",
+    "open_t": "vo_t3_open_t",
+    "now_t": "vo_t3_now_t",
+    "rm_t": "vo_t3_rm_t",
+    "left_t": "vo_t3_left_t",
+    "rm_h": "vo_t3_rm_h",
+    "left_h": "vo_t3_left_h",
+    "total": "vo_t3_total"
+   },
+   "data": {
+    "a": 426,
+    "b": 153,
+    "mode": "tut",
+    "build": "child",
+    "hand": [],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "sub": [
+      0.048,
+      0.34740000000000004
+     ],
+     "subPlaces": [
+      0.614,
+      0.707,
+      0.832
+     ],
+     "total": [
+      0.363,
+      0.459,
+      0.579,
+      0.808
+     ]
+    }
+   }
+  },
+  {
+   "id": "G1",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए।",
+   "audio": {
+    "prompt": "vo_g1_prompt",
+    "build": "vo_g1_build",
+    "built": "vo_g1_built",
+    "sub": "vo_g1_sub",
+    "rm_o": "vo_g1_rm_o",
+    "rm_t": "vo_g1_rm_t",
+    "rm_h": "vo_g1_rm_h",
+    "h2": "vo_g1_h2",
+    "reveal": "vo_g1_reveal",
+    "correct": "vo_g1_correct",
+    "ask": "vo_vs_ask",
+    "wr1": "vo_vs_wr1",
+    "correct_late": "vo_g1_correct_late"
+   },
+   "data": {
+    "a": 469,
+    "b": 215,
+    "mode": "guided",
+    "build": "child",
+    "answer": "mcq",
+    "options": [
+     254,
+     244,
+     684
+    ],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "sub": [
+      0.054000000000000006,
+      0.2295
+     ],
+     "subPlaces": [
+      0.57,
+      0.692,
+      0.803
+     ],
+     "h2": [
+      0.059,
+      0.271,
+      0.553
+     ]
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए।",
+   "audio": {
+    "prompt": "vo_g2_prompt",
+    "build": "vo_g2_build",
+    "sub": "vo_g2_sub",
+    "regroup_o": "vo_g2_regroup_o",
+    "opened_o": "vo_g2_opened_o",
+    "now_o": "vo_g2_now_o",
+    "rm_o": "vo_g2_rm_o",
+    "rm_t": "vo_g2_rm_t",
+    "zero_h": "vo_g2_zero_h",
+    "h2": "vo_g2_h2",
+    "reveal": "vo_g2_reveal",
+    "correct": "vo_g2_correct",
+    "ask": "vo_vs_ask",
+    "wr1": "vo_vs_wr1",
+    "correct_late": "vo_g2_correct_late"
+   },
+   "data": {
+    "a": 345,
+    "b": 37,
+    "mode": "guided",
+    "build": "child",
+    "answer": "mcq",
+    "options": [
+     308,
+     312,
+     318
+    ],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "sub": [
+      0.063,
+      0.23850000000000002
+     ],
+     "subPlaces": [
+      null,
+      0.605,
+      0.762
+     ],
+     "h2": [
+      0.059,
+      0.284,
+      0.578
+     ]
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए।",
+   "audio": {
+    "prompt": "vo_g3_prompt",
+    "sub": "vo_g3_sub",
+    "rm_o": "vo_g3_rm_o",
+    "regroup_t": "vo_g3_regroup_t",
+    "rm_t": "vo_g3_rm_t",
+    "rm_h": "vo_g3_rm_h",
+    "h2": "vo_g3_h2",
+    "reveal": "vo_g3_reveal",
+    "correct": "vo_g3_correct",
+    "ask": "vo_vs_ask",
+    "wr1": "vo_vs_wr1",
+    "correct_late": "vo_g3_correct_late"
+   },
+   "data": {
+    "a": 437,
+    "b": 184,
+    "mode": "guided",
+    "build": false,
+    "answer": "mcq",
+    "options": [
+     253,
+     353,
+     243
+    ],
+    "count": true,
+    "count_clips": [
+     "vo_num_1",
+     "vo_num_2",
+     "vo_num_3",
+     "vo_num_4",
+     "vo_num_5",
+     "vo_num_6",
+     "vo_num_7",
+     "vo_num_8",
+     "vo_num_9"
+    ],
+    "cues": {
+     "sub": [
+      0.054000000000000006,
+      0.24120000000000003
+     ],
+     "subPlaces": [
+      0.573,
+      0.697,
+      0.811
+     ],
+     "h2": [
+      0.06,
+      0.271,
+      0.553
+     ]
+    }
+   }
+  },
+  {
+   "id": "G4",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "HTO_VFIX",
+   "prompt_hi": "गलत अंक पर टैप कीजिए और सही कीजिए।",
+   "audio": {
+    "intro": "vo_g4_intro",
+    "ask": "vo_g4_ask",
+    "found_o": "vo_g4_found_o",
+    "found_t": "vo_g4_found_t",
+    "more": "vo_g4_more",
+    "fix_chk": "vo_g4_fix_chk",
+    "wr1": "vo_vs_wr1",
+    "wr2": "vo_g4_wr2",
+    "wr3": "vo_vs_wr3_digit",
+    "end": "vo_g4_end"
+   },
+   "data": {
+    "a": 342,
+    "b": 128,
+    "wrong": 226,
+    "cues": {
+     "wr2": [
+      0.296,
+      0.471,
+      0.632
+     ]
+    }
+   }
+  },
+  {
+   "id": "P1",
+   "phase": "practice",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+   "audio": {
+    "intro": "vo_p1_intro",
+    "order": "vo_p1_order",
+    "need_o": "vo_p1_need_o",
+    "go_t": "vo_vs_go_t",
+    "go_h": "vo_vs_go_h",
+    "correct": "vo_p1_correct",
+    "ask_box": "vo_vs_ask_box",
+    "wr1": "vo_vs_wr1",
+    "wr3": "vo_vs_wr3_digit",
+    "nope": "vo_vs_nope",
+    "wr2_h": "vo_p1_wr2_h",
+    "wr2_t": "vo_p1_wr2_t",
+    "wr2_o": "vo_p1_wr2_o",
+    "correct_late": "vo_p1_correct_late"
+   },
+   "data": {
+    "a": 461,
+    "b": 228,
+    "mode": "practice",
+    "build": false,
+    "answer": "type",
+    "story": true,
+    "bg": "lab",
+    "tint": "#7C5CFF",
+    "cues": {
+     "wr2_h": [
+      0.27,
+      null,
+      null
+     ],
+     "wr2_t": [
+      null,
+      0.254,
+      null
+     ],
+     "wr2_o": [
+      null,
+      null,
+      0.254
+     ]
+    }
+   }
+  },
+  {
+   "id": "P2",
+   "phase": "practice",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+   "audio": {
+    "intro": "vo_p2_intro",
+    "go_o": "vo_p2_go_o",
+    "go_t": "vo_p2_go_t",
+    "zero_h": "vo_p2_zero_h",
+    "correct": "vo_p2_correct",
+    "ask_box": "vo_vs_ask_box",
+    "wr1": "vo_vs_wr1",
+    "wr3": "vo_vs_wr3_digit",
+    "nope": "vo_vs_nope",
+    "wr2_h": "vo_p2_wr2_h",
+    "wr2_t": "vo_p2_wr2_t",
+    "wr2_o": "vo_p2_wr2_o",
+    "correct_late": "vo_p2_correct_late"
+   },
+   "data": {
+    "a": 563,
+    "b": 42,
+    "mode": "practice",
+    "build": false,
+    "answer": "type",
+    "story": true,
+    "bg": "lab",
+    "tint": "#FF7A59",
+    "cues": {
+     "wr2_h": [
+      0.253,
+      null,
+      null
+     ],
+     "wr2_t": [
+      null,
+      0.263,
+      null
+     ],
+     "wr2_o": [
+      null,
+      null,
+      0.291
+     ]
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "phase": "practice",
+   "eis": "iconic",
+   "type": "HTO_VSUB",
+   "prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+   "audio": {
+    "intro": "vo_p3_intro",
+    "go_o": "vo_p3_go_o",
+    "regroup_t": "vo_p3_regroup_t",
+    "now_t": "vo_p3_now_t",
+    "go_h": "vo_p3_go_h",
+    "correct": "vo_p3_correct",
+    "ask_box": "vo_vs_ask_box",
+    "wr1": "vo_vs_wr1",
+    "wr3": "vo_vs_wr3_digit",
+    "nope": "vo_vs_nope",
+    "wr2_h": "vo_p3_wr2_h",
+    "wr2_t": "vo_p3_wr2_t",
+    "wr2_o": "vo_p3_wr2_o",
+    "correct_late": "vo_p3_correct_late"
+   },
+   "data": {
+    "a": 518,
+    "b": 263,
+    "mode": "practice",
+    "build": false,
+    "answer": "type",
+    "story": true,
+    "bg": "lab",
+    "tint": "#00B8A9",
+    "cues": {
+     "wr2_h": [
+      0.27,
+      null,
+      null
+     ],
+     "wr2_t": [
+      null,
+      0.247,
+      null
+     ],
+     "wr2_o": [
+      null,
+      null,
+      0.247
+     ]
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "HTO_VMENTAL",
+   "prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+   "audio": {
+    "prompt": "vo_p4_prompt",
+    "h2": "vo_p4_h2",
+    "reveal": "vo_p4_reveal",
+    "correct": "vo_p4_correct",
+    "wr1": "vo_vs_think",
+    "correct_late": "vo_p4_correct_late"
+   },
+   "data": {
+    "a": 832,
+    "b": 371,
+    "options": [
+     461,
+     541,
+     561
+    ],
+    "story": true,
+    "bg": "lab",
+    "tint": "#F6B93B",
+    "cues": {
+     "h2": [
+      0.162,
+      0.388,
+      0.63
+     ]
+    }
+   }
+  },
+  {
+   "id": "P5",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "HTO_VMENTAL",
+   "prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+   "audio": {
+    "prompt": "vo_p5_prompt",
+    "h2": "vo_p5_h2",
+    "reveal": "vo_p5_reveal",
+    "correct": "vo_vs_correct_m",
+    "end": "vo_p5_end",
+    "correct_late": "vo_p5_correct_late",
+    "wr1": "vo_vs_think"
+   },
+   "data": {
+    "a": 897,
+    "b": 230,
+    "options": [
+     667,
+     677,
+     567
+    ],
+    "story": true,
+    "bg": "lab",
+    "tint": "#E056A0",
+    "cues": {
+     "h2": [
+      0.153,
+      0.347,
+      0.573
+     ]
+    }
+   }
+  },
+  {
+   "id": "P6",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "HTO_VMENTAL",
+   "prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+   "audio": {
+    "prompt": "vo_p6_prompt",
+    "h2": "vo_p6_h2",
+    "reveal": "vo_p6_reveal",
+    "correct": "vo_p6_correct",
+    "wr1": "vo_vs_think",
+    "correct_late": "vo_p6_correct_late"
+   },
+   "data": {
+    "a": 723,
+    "b": 458,
+    "options": [
+     265,
+     335,
+     375
+    ],
+    "story": true,
+    "bg": "lab",
+    "tint": "#3DA5F4",
+    "cues": {
+     "h2": [
+      0.151,
+      0.341,
+      0.563
+     ]
+    }
+   }
+  },
+  {
+   "id": "CEL",
+   "phase": "practice",
+   "eis": "enactive",
+   "type": "CELEBRATION",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_cel"
+   },
+   "data": {
+    "cues": {}
+   }
+  }
+ ],
+ "end_anim": {
+  "base": "assets/celebration/",
+  "vo": "vo_cel",
+  "meta": {
+   "cols": 6,
+   "frames": 36,
+   "fw": 329,
+   "fh": 440,
+   "shabaash": {
+    "src": "cel_shabaash.webp",
+    "pre": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "word": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "post": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   "talk": {
+    "src": "cel_talk.webp",
+    "open": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     15,
+     16,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "idle": {
+    "src": "cel_idle.webp",
+    "loop": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  },
+  "track": {
+   "bits": "000000000000000000011110000000000111111110000000000000000000000110000000011100000001111000011000000111111000000000000000000000000",
+   "step_ms": 25,
+   "ms": 3240
+  }
+ }
+}

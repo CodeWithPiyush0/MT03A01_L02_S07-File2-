@@ -1,0 +1,604 @@
+version "0.2"
+skill_code "MT03A01_L02_S07"
+lo_code "MT03A01_L02"
+grade "G3"
+attribute "A01"
+skill_type "CORE"
+part_label ""
+theme "toybox"
+title {"hi": "3-अंकीय संख्याओं का घटाव", "en": "Regroup & subtract 3-digit numbers vertically"}
+landing_hero {"kind": "image", "src": "assets/hto_hero.webp"}
+skill_description_hi "3-अंकीय संख्याओं को ऊपर-नीचे लिखकर घटाता है — पुनः समूहन (दहाई या सैकड़ा तोड़कर) के साथ और उसके बिना।"
+phase_distribution {"tutorial": 3, "guided": 4, "practice": 7}
+scaffold_rules {"nudge_timeout_ms": {"tutorial": 12000, "guided": 12000, "practice": 12000, "independent": 12000}, "max_attempts": 3}
+signals_expected ["slide_entered", "slide_completed", "hto_sub_built", "hto_sub_demo_done", "hto_regroup", "mcq_correct", "hto_sub_solved", "hto_sub_fixed", "mastery_score", "lesson_completed"]
+end_anim {"base": "assets/celebration/", "vo": "vo_cel", "meta": {"cols": 6, "frames": 36, "fw": 329, "fh": 440, "shabaash": {"src": "cel_shabaash.webp", "pre": [0, 1, 2, 3, 4, 5], "word": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29], "post": [30, 31, 32, 33, 3
+ASSETS keys ['audio_ext', 'img_ext', 'audio', 'audio_text']
+===== 0 T1 HTO_VSUB tutorial
+{
+"id": "T1",
+"phase": "tutorial",
+"eis": "enactive",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए",
+"audio": {
+"intro": "vo_t1_intro",
+"digits": "vo_t1_digits",
+"build_h": "vo_t1_build_h",
+"build_t": "vo_t1_build_t",
+"build_o": "vo_t1_build_o",
+"built": "vo_t1_built",
+"sub": "vo_t1_sub",
+"rm_o": "vo_t1_rm_o",
+"left_o": "vo_t1_left_o",
+"rm_t": "vo_t1_rm_t",
+"left_t": "vo_t1_left_t",
+"rm_h": "vo_t1_rm_h",
+"left_h": "vo_t1_left_h",
+"total": "vo_t1_total",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 386,
+"b": 152,
+"mode": "tut",
+"build": "hand",
+"hand": [
+"o"
+],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 1 T2 HTO_VSUB tutorial
+{
+"id": "T2",
+"phase": "tutorial",
+"eis": "enactive",
+"type": "HTO_VSUB",
+"prompt_hi": "दहाई तोड़कर घटाइए",
+"audio": {
+"intro": "vo_t2_intro",
+"digits": "vo_t2_digits",
+"build_h": "vo_t2_build_h",
+"build_t": "vo_t2_build_t",
+"build_o": "vo_t2_build_o",
+"built": "vo_t2_built",
+"sub": "vo_t2_sub",
+"cant_o": "vo_t2_cant_o",
+"open_o": "vo_t2_open_o",
+"now_o": "vo_t2_now_o",
+"rm_o": "vo_t2_rm_o",
+"left_o": "vo_t2_left_o",
+"rm_t": "vo_t2_rm_t",
+"left_t": "vo_t2_left_t",
+"rm_h": "vo_t2_rm_h",
+"left_h": "vo_t2_left_h",
+"total": "vo_t2_total",
+"rule": "vo_t2_rule",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 352,
+"b": 126,
+"mode": "tut",
+"build": "hand",
+"hand": [
+"o"
+],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 2 T3 HTO_VSUB tutorial
+{
+"id": "T3",
+"phase": "tutorial",
+"eis": "enactive",
+"type": "HTO_VSUB",
+"prompt_hi": "सैकड़ा तोड़कर घटाइए",
+"audio": {
+"intro": "vo_t3_intro",
+"digits": "vo_t3_digits",
+"build_h": "vo_t3_build_h",
+"build_t": "vo_t3_build_t",
+"build_o": "vo_t3_build_o",
+"built": "vo_t3_built",
+"sub": "vo_t3_sub",
+"rm_o": "vo_t3_rm_o",
+"left_o": "vo_t3_left_o",
+"cant_t": "vo_t3_cant_t",
+"open_t": "vo_t3_open_t",
+"now_t": "vo_t3_now_t",
+"rm_t": "vo_t3_rm_t",
+"left_t": "vo_t3_left_t",
+"rm_h": "vo_t3_rm_h",
+"left_h": "vo_t3_left_h",
+"total": "vo_t3_total",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 426,
+"b": 153,
+"mode": "tut",
+"build": "child",
+"hand": [],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 3 G1 HTO_VSUB guided
+{
+"id": "G1",
+"phase": "guided",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए।",
+"audio": {
+"prompt": "vo_g1_prompt",
+"build": "vo_g1_build",
+"built": "vo_g1_built",
+"sub": "vo_g1_sub",
+"rm_o": "vo_g1_rm_o",
+"rm_t": "vo_g1_rm_t",
+"rm_h": "vo_g1_rm_h",
+"h2": "vo_g1_h2",
+"reveal": "vo_g1_reveal",
+"correct": "vo_g1_correct",
+"correct_late": "vo_g1_correct_late",
+"ask": "vo_vs_ask",
+"recount": "vo_vs_recount",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h",
+"idle_open_o": "vo_vs_idle_open_o",
+"idle_open_t": "vo_vs_idle_open_t"
+},
+"data": {
+"a": 469,
+"b": 215,
+"mode": "guided",
+"build": "child",
+"answer": "mcq",
+"options": [
+254,
+244,
+684
+],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 4 G2 HTO_VSUB guided
+{
+"id": "G2",
+"phase": "guided",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए।",
+"audio": {
+"prompt": "vo_g2_prompt",
+"build": "vo_g2_build",
+"sub": "vo_g2_sub",
+"regroup_o": "vo_g2_regroup_o",
+"opened_o": "vo_g2_opened_o",
+"now_o": "vo_g2_now_o",
+"rm_o": "vo_g2_rm_o",
+"rm_t": "vo_g2_rm_t",
+"zero_h": "vo_g2_zero_h",
+"h2": "vo_g2_h2",
+"reveal": "vo_g2_reveal",
+"correct": "vo_g2_correct",
+"correct_late": "vo_g2_correct_late",
+"ask": "vo_vs_ask",
+"recount": "vo_vs_recount",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h",
+"idle_open_o": "vo_vs_idle_open_o",
+"idle_open_t": "vo_vs_idle_open_t"
+},
+"data": {
+"a": 345,
+"b": 37,
+"mode": "guided",
+"build": "child",
+"answer": "mcq",
+"options": [
+308,
+312,
+318
+],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 5 G3 HTO_VSUB guided
+{
+"id": "G3",
+"phase": "guided",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए।",
+"audio": {
+"prompt": "vo_g3_prompt",
+"sub": "vo_g3_sub",
+"rm_o": "vo_g3_rm_o",
+"regroup_t": "vo_g3_regroup_t",
+"opened_t": "vo_g3_opened_t",
+"now_t": "vo_g3_now_t",
+"rm_t": "vo_g3_rm_t",
+"rm_h": "vo_g3_rm_h",
+"h2": "vo_g3_h2",
+"reveal": "vo_g3_reveal",
+"correct": "vo_g3_correct",
+"correct_late": "vo_g3_correct_late",
+"ask": "vo_vs_ask",
+"recount": "vo_vs_recount",
+"idle_build_h": "vo_vs_idle_build_h",
+"idle_build_t": "vo_vs_idle_build_t",
+"idle_build_o": "vo_vs_idle_build_o",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h",
+"idle_open_o": "vo_vs_idle_open_o",
+"idle_open_t": "vo_vs_idle_open_t"
+},
+"data": {
+"a": 437,
+"b": 184,
+"mode": "guided",
+"build": false,
+"answer": "mcq",
+"options": [
+253,
+353,
+243
+],
+"count": true,
+"count_clips": [
+"vo_num_1",
+"vo_num_2",
+"vo_num_3",
+"vo_num_4",
+"vo_num_5",
+"vo_num_6",
+"vo_num_7",
+"vo_num_8",
+"vo_num_9"
+]
+}
+}
+
+===== 6 G4 HTO_VFIX guided
+{
+"id": "G4",
+"phase": "guided",
+"eis": "symbolic",
+"type": "HTO_VFIX",
+"prompt_hi": "गलत अंक पर टैप कीजिए और सही कीजिए।",
+"audio": {
+"intro": "vo_g4_intro",
+"ask": "vo_g4_ask",
+"found_o": "vo_g4_found_o",
+"found_t": "vo_g4_found_t",
+"more": "vo_g4_more",
+"not_this": "vo_g4_not_this",
+"find_hint": "vo_g4_find_hint",
+"fix_chk": "vo_g4_fix_chk",
+"fix_hint": "vo_g4_fix_hint",
+"end": "vo_g4_end",
+"keys": "vo_vs_keys"
+},
+"data": {
+"a": 342,
+"b": 128,
+"wrong": 226
+}
+}
+
+===== 7 P1 HTO_VSUB practice
+{
+"id": "P1",
+"phase": "practice",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+"audio": {
+"intro": "vo_p1_intro",
+"end": "vo_p1_end",
+"h2": "vo_p1_h2",
+"order": "vo_vs_order",
+"go_o": "vo_vs_go_o",
+"go_t": "vo_vs_go_t",
+"go_h": "vo_vs_go_h",
+"need_o": "vo_vs_need_o",
+"need_t": "vo_vs_need_t",
+"lent_o": "vo_vs_lent_o",
+"lent_t": "vo_vs_lent_t",
+"nope": "vo_vs_nope",
+"none": "vo_vs_none",
+"ask_type": "vo_vs_ask_type",
+"recount": "vo_vs_recount",
+"keys": "vo_vs_keys",
+"great": "vo_vs_great",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 461,
+"b": 228,
+"mode": "practice",
+"build": false,
+"answer": "type",
+"story": true,
+"bg": "lab",
+"tint": "#7C5CFF"
+}
+}
+
+===== 8 P2 HTO_VSUB practice
+{
+"id": "P2",
+"phase": "practice",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+"audio": {
+"intro": "vo_p2_intro",
+"end": "vo_p2_end",
+"h2": "vo_p2_h2",
+"order": "vo_vs_order",
+"go_o": "vo_vs_go_o",
+"go_t": "vo_vs_go_t",
+"go_h": "vo_vs_go_h",
+"need_o": "vo_vs_need_o",
+"need_t": "vo_vs_need_t",
+"lent_o": "vo_vs_lent_o",
+"lent_t": "vo_vs_lent_t",
+"nope": "vo_vs_nope",
+"none": "vo_vs_none",
+"ask_type": "vo_vs_ask_type",
+"recount": "vo_vs_recount",
+"keys": "vo_vs_keys",
+"great": "vo_vs_great",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 563,
+"b": 42,
+"mode": "practice",
+"build": false,
+"answer": "type",
+"story": true,
+"bg": "lab",
+"tint": "#FF7A59"
+}
+}
+
+===== 9 P3 HTO_VSUB practice
+{
+"id": "P3",
+"phase": "practice",
+"eis": "iconic",
+"type": "HTO_VSUB",
+"prompt_hi": "ब्लॉक हटाकर घटाइए और उत्तर लिखिए।",
+"audio": {
+"intro": "vo_p3_intro",
+"end": "vo_p3_end",
+"h2": "vo_p3_h2",
+"order": "vo_vs_order",
+"go_o": "vo_vs_go_o",
+"go_t": "vo_vs_go_t",
+"go_h": "vo_vs_go_h",
+"need_o": "vo_vs_need_o",
+"need_t": "vo_vs_need_t",
+"lent_o": "vo_vs_lent_o",
+"lent_t": "vo_vs_lent_t",
+"nope": "vo_vs_nope",
+"none": "vo_vs_none",
+"ask_type": "vo_vs_ask_type",
+"recount": "vo_vs_recount",
+"keys": "vo_vs_keys",
+"great": "vo_vs_great",
+"idle_rm_o": "vo_vs_idle_rm_o",
+"idle_rm_t": "vo_vs_idle_rm_t",
+"idle_rm_h": "vo_vs_idle_rm_h"
+},
+"data": {
+"a": 518,
+"b": 263,
+"mode": "practice",
+"build": false,
+"answer": "type",
+"story": true,
+"bg": "lab",
+"tint": "#00B8A9"
+}
+}
+
+===== 10 P4 HTO_VMENTAL practice
+{
+"id": "P4",
+"phase": "practice",
+"eis": "symbolic",
+"type": "HTO_VMENTAL",
+"prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+"audio": {
+"intro": "vo_p4_intro",
+"prompt": "vo_p4_prompt",
+"end": "vo_p4_end",
+"h2": "vo_p4_h2",
+"reveal": "vo_p4_reveal",
+"order": "vo_vs_order",
+"correct": "vo_vs_correct_m",
+"correct_late": "vo_vs_correct_m_late"
+},
+"data": {
+"a": 832,
+"b": 371,
+"options": [
+461,
+541,
+561
+],
+"story": true,
+"bg": "lab",
+"tint": "#F6B93B"
+}
+}
+
+===== 11 P5 HTO_VMENTAL practice
+{
+"id": "P5",
+"phase": "practice",
+"eis": "symbolic",
+"type": "HTO_VMENTAL",
+"prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+"audio": {
+"intro": "vo_p5_intro",
+"prompt": "vo_p5_prompt",
+"end": "vo_p5_end",
+"h2": "vo_p5_h2",
+"reveal": "vo_p5_reveal",
+"order": "vo_vs_order",
+"correct": "vo_vs_correct_m",
+"correct_late": "vo_vs_correct_m_late"
+},
+"data": {
+"a": 897,
+"b": 230,
+"options": [
+667,
+677,
+567
+],
+"story": true,
+"bg": "lab",
+"tint": "#E056A0"
+}
+}
+
+===== 12 P6 HTO_VMENTAL practice
+{
+"id": "P6",
+"phase": "practice",
+"eis": "symbolic",
+"type": "HTO_VMENTAL",
+"prompt_hi": "संख्याएँ घटाइए और सही संख्या चुनिए।",
+"audio": {
+"intro": "vo_p6_intro",
+"prompt": "vo_p6_prompt",
+"end": "vo_p6_end",
+"h2": "vo_p6_h2",
+"reveal": "vo_p6_reveal",
+"order": "vo_vs_order",
+"correct": "vo_vs_correct_m",
+"correct_late": "vo_vs_correct_m_late"
+},
+"data": {
+"a": 723,
+"b": 458,
+"options": [
+265,
+335,
+375
+],
+"story": true,
+"bg": "lab",
+"tint": "#3DA5F4"
+}
+}
+
+===== 13 CEL CELEBRATION practice
+{
+"id": "CEL",
+"phase": "practice",
+"eis": "enactive",
+"type": "CELEBRATION",
+"prompt_hi": "",
+"audio": {
+"prompt": "vo_cel"
+},
+"data": {}
+}
+

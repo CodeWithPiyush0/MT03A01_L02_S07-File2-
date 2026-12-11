@@ -1,0 +1,469 @@
+SLIDES: 16
+
+==================================================================
+SLIDE 1
+==================================================================
+  [body] MT03A01_L02_S07
+  [body] Regroup & subtract 3-digit numbers vertically (3-अंकीय संख्याओं का घटाव)
+  [body] Grade 3  ·  Feedback PPT  ·  LXD: Saifur
+
+==================================================================
+SLIDE 2
+==================================================================
+  [body] Title Screen
+  [body] Recommendations
+  [body] Visual: Title “3-अंकीय संख्याओं का घटाव” over the hundred-flat, ten-rod and cube hero (the S05 art, blue / green / orange). Swiftee on the left with the speaker button.
+  [body] Animation if any: Swiftee waves while the greeting plays. The Play button appears and pulsates only after the VO ends; the speaker button is disabled while the VO plays.
+  [body] VO: नमस्ते दोस्त! मैं हूँ स्विफ्टी! आज हम तीन अंकों की संख्याएँ ऊपर-नीचे लिखकर घटाना सीखेंगे।
+
+==================================================================
+SLIDE 3
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] 1
+  [body] पहले ब्लॉक्स की सहायता से तीन सौ छियासी बनाते हैं। तीन सौ छियासी में तीन सैकड़े, आठ दहाइयाँ और छह इकाइयाँ हैं।
+  [body] ONE table, ONE row (सैकड़ा | दहाई | इकाई), the written sum beside it; three + buttons (सैकड़ा / दहाई / इकाई) under it. 3 8 6 light place by place.
+  [body] 2
+  [body] यहाँ तीन सैकड़ें रखते हैं। … यह हमने ब्लॉक्स से संख्या तीन सौ छियासी बना ली।
+  [body] Swiftee's hand presses each + : 3 flats, 8 rods, 6 cubes fly into the row, in sync with the lines. The + buttons fade.
+  [body] 3
+  [body] अब तीन सौ छियासी में से एक सौ बावन घटाते हैं। एक सौ बावन मे, 1 सैकड़ा, 5 दहाइयाँ और 2 इकाइयाँ होती हैं।
+  [body] 152 is written under 386 (−, line, three ? boxes); its digits light place by place. No blocks for 152.
+  [body] 4
+  [body] पहले इकाइयाँ घटाते हैं। छह इकाइयों में से दो इकाइयाँ हटाने पर बचीं, चार इकाइयाँ।
+  [body] The hand takes the top cubes one by one (counted aloud: एक, दो); taken cubes turn grey. The 4 coloured cubes left pulse; 4 is written.
+  [body] 5
+  [body] अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ हटाइए।
+  [body] The child's turn: the दहाई rods pulse — take 5 (3 left, 3 written); After removing the required blocks, i.e., 5, the + button should deactivate.
+  [body] 6
+  [body] तीन सैकड़ों में से एक सैकड़ा हटाइए।
+  [body] The child's turn: the सैकड़ा flat pulse — take 1 (2 left, 2 written);. After removing the required blocks, i.e., 1, the + button should deactivate.
+  [body] 7
+  [body] तीन सौ छियासी में से एक सौ बावन घटाने पर हमें मिले, दो सैकड़े, …
+  [body] The coloured blocks left pulse as named; 234 in green boxes. Next enables after the VO.
+  [body] Tutorial 1 — 386 − 152 (no regrouping)
+
+==================================================================
+SLIDE 4
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] 1
+  [body] पहले ब्लॉक्स की सहायता से तीन सौ इकतालीस बनाते हैं। यह हमने ब्लॉक्स से संख्या तीन सौ इकतालीस बना ली।
+  [body] Swiftee builds 352 with the + buttons (3 flats, 5 rods, 2 cubes).
+  [body] 2
+  [body] अब तीन सौ इकतालीस में से दो सौ छब्बीस घटाते हैं। …
+  [body] 226 is written underneath (no blocks for it).
+  [body] 3
+  [body] पहले इकाइयाँ घटाते हैं। …
+  [body] The इकाई column flashes amber; its 2 cubes wiggle.
+  [body] 4
+  [body] तो हम एक दहाई को यहाँ लाएँगे और इसको इकाइयों मे तोड़ेंगे। … अब यहाँ बारह इकाइयाँ हो गईं।
+  [body] The hand taps a rod: it slides into इकाई and breaks into 10 ringed cubes (12). Written: 5̸ → 4, 2̸ → 12
+  [body] 5
+  [body] अब इनमें से छह इकाइयाँ हटाते हैं।
+  [body] बची 6 इकाइयाँ।
+  [body] The hand takes 6 cubes (counted aloud); 6 coloured left. Sync with VO
+  [body] 6
+  [body] अब आप चार दहाइयों मे से दो दहाइयाँ हटाइए।
+  [body] The child's turn: the दहाई rods pulse — take 2 (2  left, 2 written); After removing the required blocks, i.e., 2, the + button should deactivate.
+  [body] 7
+  [body] तीन सैकड़ों में से दो सैकड़ें हटाइए।
+  [body] The child's turn: the सैकड़ा flat pulse — take 2 (1 left, 1 written);. After removing the required blocks, i.e., 2, the + button should deactivate.
+  [body] 8
+  [body] तीन सौ बावन में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, दो … जब ऊपर कम हों, तो बगल वाले बड़े खाने से एक लाकर तोड़ते हैं — इसे …
+  [body] 126 in green boxes; the regrouping rule; Next enables.
+  [body] Tutorial 2 — 341 − 226 (break a दहाई)
+
+==================================================================
+SLIDE 5
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] 1
+  [body] अब आप ब्लॉक्स की सहायता से चार सौ छब्बीस बनाइए। पहले 4 सैकड़े, फिर 2 दहाइयाँ और 6 इकाइयाँ रखिए। बहुत बढ़िया! आपने ब्लॉक्स से चार सौ छब्बीस बना लिया।
+  [body] CHILD builds 426 in the same सैकड़ा | दहाई | इकाई table. First the सैकड़ा + pulses (4 blue flats); then दहाई + (2 green rods); then इकाई + (6 orange cubes). Each tap adds exactly one block. A completed column’s + deactivates. After 12s idle, nudge the next + target.
+  [body] 2
+  [body] अब चार सौ छब्बीस में से एक सौ तिरपन घटाते हैं। एक सौ तिरपन में 1 सैकड़ा, 5 दहाइयाँ और 3 इकाइयाँ हैं।
+  [body] Write 153 directly under 426 in aligned vertical columns, with − sign, underline and three ? answer boxes. Digits of 153 highlight place by place; do not add separate blocks for 153.
+  [body] 3
+  [body] पहले इकाइयाँ घटाइए। छह इकाइयों में से तीन इकाइयाँ हटाइए। अब 3 इकाइयाँ बचीं।
+  [body] CHILD taps 3 orange unit cubes one by one; each removed cube turns grey. Exactly 3 coloured cubes remain and pulse. Write 3 in the इकाई answer box; after 3 removals, deactivate the removal target.
+  [body] 4
+  [body] अब दहाइयाँ घटाते हैं। दो दहाइयों में से पाँच दहाइयाँ नहीं घटा सकते। इसलिए एक सैकड़ा लेकर उसे 10 दहाइयों में बदलते हैं। अब 12 दहाइयाँ हो गईं।
+  [body] दहाई column flashes amber. Swiftee’s hand demonstrates tapping ONE blue hundred flat. The flat moves into the tens column and transforms into exactly 10 green tens rods; 4 hundreds → 3 hundreds, 2 tens → 12 tens. Show regrouping marks (4 crossed out → 3; 2 crossed out → 12), and a dashed outline around the 10 exchanged rods.
+  [body] 5
+  [body] अब आप 12 दहाइयों में से 5 दहाइयाँ हटाइए। 7 दहाइयाँ बचीं। फिर 3 सैकड़ों में से 1 सैकड़ा हटाइए। 2 सैकड़े बचे।
+  [body] CHILD first taps exactly 5 tens rods; each turns grey, leaving 7 green rods. Write 7 in the tens answer box and deactivate that removal target. Then child taps 1 hundred flat; it turns grey, leaving 2 blue flats. Write 2 in the hundreds answer box and deactivate that target.
+  [body] 6
+  [body] चार सौ छब्बीस में से एक सौ तिरपन घटाने पर 2 सैकड़े, 7 दहाइयाँ और 3 इकाइयाँ बचीं। यानी दो सौ तिहत्तर।
+  [body] Remaining 2 hundred flats, 7 tens rods and 3 unit cubes pulse in sequence. Show 273 in green answer boxes; Next button enables only after VO ends.
+  [body] Tutorial 3 — 426 − 153 (break a सैकड़ा)
+
+==================================================================
+SLIDE 6
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] चार सौ उनहत्तर में से दो सौ पंद्रह घटाइए। सबसे पहले ब्लॉक्स की सहायता से चार सौ उनहत्तर बनाइए, जिसमें चार …
+  [body] Empty table and the three + buttons; the सैकड़ा + pulses first.
+  [body] Build
+  [body] बहुत बढ़िया! आपने ब्लॉक्स से संख्या चार सौ उनहत्तर बना ली।
+  [body] Each tap adds one block; when a column is full the next + pulses. The buttons fade at 469.
+  [body] Take away
+  [body] और अब दो सौ पंद्रह घटाते हैं। … पहले इकाइयाँ घटाइए। … …
+  [body] 215 written underneath. Column by column from इकाई the child takes blocks one by one (each turns grey, counted aloud); the coloured ones left pulse.
+  [body] CR
+  [body] अब कितने बचे? सही संख्या चुनिए। → शाबाश! चार सौ उनहत्तर में से दो सौ पंद्रह घटाने पर दो सौ चौवन बचे।
+  [body] Cards 254 / 244 / 684 under the table; right → green, the answer is filled.
+  [body] WR1 / WR2 / Reveal
+  [body] पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।” दूसरा गलत प्रयास: “दो सैकड़े, पाँच दहाइयाँ और चार इकाइयाँ बची हैं।” तीसरा गलत प्रयास: “सही उत्तर 254 है।”
+  [body] 1st incorrect: chosen wrong option wiggles amber; keep ALL options active. 2nd incorrect: highlight remaining coloured hundreds, tens and ones in order with VO; keep ALL options active. 3rd incorrect: automatically reveal the correct answer, turn its card green, fill the vertical answer boxes and DISABLE both distractors. No fourth attempt.
+  [body] Idle (12s)
+  [body] Last VO will be play.
+  [body] If required Hand nudge will show, otherwise, only last VO will be play.
+  [body] *Que Explan - Question explanation
+  [body] *CR - Correct Response
+  [body] *WR - Wrong attempt
+  [body] *Idle - no tap for 12 s (QA checklist: 12-14 s)
+  [body] Guided Practice 1 — 469 − 215
+  • Recommendations
+  • Step
+  • Voice-over
+  • Visual / Animation
+  • Que Explan
+  • अब स्टोर में पाँच सौ तिरसठ ब्लॉक हैं। दूसरे रोबोट को बयालीस चाहिए।
+  • Order 2; a new robot colour. 42 has no सैकड़ा digit.
+  • Steps
+  • नीचे वाली संख्या में यहाँ कुछ नहीं है, तो कुछ नहीं हटाना। शून्य यानी कुछ नहीं।
+  • No regrouping; nothing below in सैकड़ा, so the 5 flats stay. Type 521.
+  • Extra tap
+  • अभी इसकी ज़रूरत नहीं — यहाँ पहले से काफ़ी ब्लॉक हैं।
+  • If the child tries to bring a block when the top has enough: only this line.
+  • WR1 / WR2 / Reveal
+  • पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।” दूसरा गलत प्रयास: “पाँच सैकड़े, दो दहाइयाँ और एक इकाई बची है।” तीसरा गलत प्रयास: “सही उत्तर 521 है।”
+  • 1st: amber wiggle; retry. 2nd: pulse remaining 5 blue flats, 2 green rods and 1 orange cube; retry. 3rd: auto-fill 521 green, disable incorrect keypad choices/distractors; continue to the unchanged End sequence.
+  • End
+  • शाबाश! (first try only) → ऑर्डर चला गया! स्टोर में पाँच सौ इक्कीस ब्लॉक बचे।
+  • Answer row turns green; confetti; the taken blocks fly to the robot; it flies off.
+  • Idle (12s)
+  • Last VO will play.
+
+==================================================================
+SLIDE 7
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] तीन सौ पैंतालीस में से सैंतीस घटाइए। सबसे पहले ब्लॉक्स की सहायता से तीन सौ पैंतालीस बनाइए।
+  [body] The child builds 345 with the + buttons.
+  [body] Build
+  [body] और अब सैंतीस घटाते हैं। … पहले इकाइयाँ घटाइए। …
+  [body] 37 under 345 (its hundreds box left empty, as CBSE writes it). The इकाई top is short: the दहाई rods pulse.
+  [body] Break 10
+  [body] अब ये एक दहाई, दस इकाइयों में बदल गई। अब यहाँ पंद्रह इकाइयाँ हो गईं।
+  [body] The child taps a rod: it slides into इकाई and breaks into 10 cubes, ringed (15 now). Written 4̸ → 3, 5̸ → 15.
+  [body] Take away
+  [body] अब इनमें से सात इकाइयाँ हटाइए। … सैकड़ों में से शून्य सैकड़ा घटाना है। …
+  [body] Take 7 cubes (8 left), then 3 rods (0 left). Nothing below in सैकड़ा: the 3 flats stay.
+  [body] WR1 / WR2 / Reveal
+  [body] Answer cards: 308 / 312 / 318. पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।” दूसरा गलत प्रयास: “तीन सैकड़े, शून्य दहाइयाँ और आठ इकाइयाँ बची हैं।” तीसरा गलत प्रयास: “सही उत्तर 308 है।”
+  [body] 1st incorrect: chosen wrong option wiggles amber; keep ALL options active. 2nd incorrect: highlight remaining coloured hundreds, tens and ones in order with VO; keep ALL options active. 3rd incorrect: automatically reveal the correct answer, turn its card green, fill the vertical answer boxes and DISABLE both distractors. No fourth attempt.
+  [body] Idle (12s)
+  [body] Last VO will play
+  [body] *Que Explan - Question explanation
+  [body] *CR - Correct Response
+  [body] *WR - Wrong attempt
+  [body] *Idle - no tap for 12 s (QA checklist: 12-14 s)
+  [body] Guided Practice 2 — 345 − 37
+
+==================================================================
+SLIDE 8
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] चार सौ सैंतीस में से एक सौ चौरासी घटाइए।
+  [body] 437 is already built (no build step); 184 written underneath.
+  [body] Take away
+  [body] पहले इकाइयाँ घटाइए।
+  [body] Take 4 cubes (3 left).
+  [body] Break 100
+  [body] अब दहाइयाँ। तीन दहाइयों में से आठ दहाइयाँ नहीं घटाई जा सकतीं। तो सैकड़ें मे से एक सैकड़ा यहाँ लाएंगे।
+  [body] तेरह दहाइयों मे से आठ दहाइयाँ घटाइए।
+  [body] अब सैकड़े घटाइए। …
+  [body] A flat breaks into 10 rods, ringed (13); written 4̸ → 3, 3̸ → 13; take 8 rods, then 1 flat.
+  [body] WR1 / WR2 / Reveal
+  [body] Answer cards: 253 / 353 / 243. पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।” दूसरा गलत प्रयास: “दो सैकड़े, पाँच दहाइयाँ और तीन इकाइयाँ बची हैं।” तीसरा गलत प्रयास: “सही उत्तर 253 है।”
+  [body] 1st incorrect: chosen wrong option wiggles amber; keep ALL options active. 2nd incorrect: highlight remaining coloured hundreds, tens and ones in order with VO; keep ALL options active. 3rd incorrect: automatically reveal the correct answer, turn its card green, fill the vertical answer boxes and DISABLE both distractors. No fourth attempt.
+  [body] Idle (12s)
+  [body] Last VO will play.
+  [body] *Que Explan - Question explanation
+  [body] *CR - Correct Response
+  [body] *WR - Wrong attempt
+  [body] *Idle - no tap for 12 s (QA checklist: 12-14 s)
+  [body] Guided Practice 3 — 437 − 184
+
+==================================================================
+SLIDE 9
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] यह सवाल किसी ने हल किया है, पर उत्तर में गलती है। ब्लॉकस सही हैं। …
+  [body] 342 − 128 with its blocks finished (a rod broken into 12 cubes, 8 grey) beside a written answer 226 in purple. The answer digits are the tap targets.
+  [body] WR1 / WR2 / Reveal
+  [body] पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।” दूसरा गलत प्रयास: “सही उत्तर के लिए दो सैकड़े, एक दहाई और चार इकाइयाँ बची हैं।” तीसरा गलत प्रयास: “सही अंक हैं।”
+  [body] At each wrong digit-selection or keypad-entry: 1st → wrong digit wiggles amber; retry enabled. 2nd → relevant remaining coloured blocks highlight and correct place value is spoken; retry enabled. 3rd → correct digit is automatically revealed/filled; invalid keypad alternatives deactivate. Repeat the same two-attempt rule for the other wrong digit.
+  [body] Found
+  [body] हाँ! इकाई में दो में से आठ नहीं घटते, तो उल्टा आठ में से दो घटा … हाँ! एक दहाई तोड़कर इकाई में लाई गई थी, इसलिए दहाई में तीन ही बचे थे। …
+  [body] The wrong digit flashes amber and its box opens; keypad.
+  [body] Fix
+  [body] उस खाने में बचे हुए ब्लॉकस गिनिए। … यह बटन दबाइए।
+  [body] On a correct keypad choice the edited digit turns green. After the third incorrect choice for that digit, auto-fill the correct digit and disable its distractor keys. Preserve the existing next-wrong-digit flow.
+  [body] End
+  [body] शाबाश! एक और अंक ब्लॉक से नहीं मिलता। … अब उत्तर सही है — दो सौ चौदह! …
+  [body] After the first fix → when both are fixed the missing exchange appears (4̸ 3, 2̸ 12); 214 turns green; confetti.
+  [body] Idle (12s)
+  [body] Last VO will play
+  [body] Guided Practice 4 — Find & fix
+
+==================================================================
+SLIDE 10
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] चार सौ इकसठ मे से दो सौ अट्ठाईस घटाइए → पहले इकाई घटाइए, फिर दहाई, और फिर सैकड़ा।
+  [body] 461 − 228 ready; no step-by-step lines, the child works from इकाई.
+  [body] Break 10
+  [body] एक दहाई के बंडल को इधर लाइये।
+  [body] A cube tapped before bringing a rod: amber + this line; the दहाई rods pulse. Tap one: it breaks into 10 cubes (11 now).
+  [body] Type
+  [body] कितने बचे? इस डिब्बे मे सही अंक लिखिए।
+  [body] Answer boxes, इकाई first;
+  [body] Auto tap on the ones box by hand nudge and keypad appear. Child will enter the correct ones digit.
+  [body] Tens
+  [body] अब दहाइयाँ घटाइए।
+  [body] Child will tap on rod to remove the required number of tens rod.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे मे सही अंक लिखिए.
+  [body] Answer boxes, दहाई;
+  [body] Auto tap on the tens box by hand nudge and keypad appear. Child will enter the correct tens digit.
+  [body] Hund
+  [body] अब सैकड़ें घटाइए।
+  [body] Child will tap on flat to remove the required number of hundreds.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे मे सही अंक लिखिए.
+  [body] Answer boxes, सैकड़ा;
+  [body] Auto tap on the hund box by hand nudge and keypad appear. Child will enter the correct hund digit.
+  [body] WR1 / WR2 / Reveal
+  [body] पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।”
+  [body] दूसरा गलत प्रयास: “यहाँ दो सैकड़े बचे हैं।/  यहाँ तीन दहाइयाँ बची हैं। / यहाँ तीन इकाइयाँ बची हैं।”
+  [body] तीसरा गलत प्रयास: “सही उत्तर 233 है।”
+  [body] 1st wrong answer: amber wiggle, keypad stays active. 2nd: highlight remaining coloured groups in order (2 hundreds, 3 tens, 3 ones), keypad stays active. 3rd: automatically fill 233 in the answer boxes, display it in green and disable all incorrect input choices for the completed question. No fourth attempt.
+  [body] End
+  [body] शाबाश! चार सौ इकसठ मे से दो सौ अट्ठाईस घटाने पर बचे दो सौ तैतीस।
+  [body] Answer row turns green; confetti; the taken blocks fly to the robot; it flies off.
+  [body] Idle (12s)
+  [body] Last VO will play.
+  [body] *Que Explan - Question explanation
+  [body] *CR - Correct Response
+  [body] *WR - Wrong attempt
+  [body] *Idle - no tap for 12 s (QA checklist: 12-14 s)
+  [body] Independent Practice 1 — 461 − 228 (blocks)
+
+==================================================================
+SLIDE 11
+==================================================================
+  [body] *Que Explan - Question explanation
+  [body] *CR - Correct Response
+  [body] *WR - Wrong attempt
+  [body] *Idle - no tap for 12 s (QA checklist: 12-14 s)
+  [body] Independent Practice 2 — 563 − 42 (blocks)
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] पाँच सौ तिरसठ में से बयालीस घटाइए। पहले इकाई, फिर दहाई और फिर सैकड़ा घटाइए।
+  [body] 563 − 42 ready in the same सैकड़ा | दहाई | इकाई table as Slide 10; 42 aligned under 63; no hundreds digit below.
+  [body] Ones
+  [body] पहले इकाइयाँ घटाइए। तीन इकाइयों में से दो इकाइयाँ हटाइए।
+  [body] Child taps exactly 2 orange cubes; both turn grey; 1 coloured unit cube remains. Once 2 are removed, the removal target deactivates.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on the ones answer box; it activates and the keypad appears. Child enters ones digit 1.
+  [body] Tens
+  [body] अब दहाइयाँ घटाइए। छह दहाइयों में से चार दहाइयाँ हटाइए।
+  [body] Child taps exactly 4 green rods; each removed rod turns grey. 2 green rods remain; removal target deactivates.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on the tens answer box; keypad appears. Child enters tens digit 2.
+  [body] Hund
+  [body] अब सैकड़े देखिए। नीचे कोई सैकड़ा नहीं है, इसलिए एक भी सैकड़ा नहीं हटाना है।
+  [body] All 5 blue hundred flats remain coloured; no hundreds are removed because 42 has no hundreds digit. Brief highlight on the hundreds column.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on the hundreds answer box; keypad appears. Child enters hundreds digit 5.
+  [body] WR1 / WR2 / Reveal
+  [body] पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।”
+दूसरा गलत प्रयास (संबंधित खाने में): “यहाँ पाँच सैकड़े बचे हैं।” / “यहाँ दो दहाइयाँ बची हैं।” / “यहाँ एक इकाई बची है।”
+तीसरा गलत प्रयास: “सही अंक यह है।”
+  [body] Per active answer digit: 1st wrong keypad entry → amber wiggle, retry enabled. 2nd → relevant remaining blue/green/orange block(s) pulse with place-specific VO; retry enabled. 3rd → reveal and auto-fill the correct digit (सैकड़ा 5 / दहाई 2 / इकाई 1) in green; only the correct digit/key lights; incorrect keypad choices deactivate for that answer box. No fourth attempt.
+  [body] End
+  [body] शाबाश! पाँच सौ इक्कीस ब्लॉकस बचे।
+  [body] When all answer digits are complete, the answer row turns green; confetti;
+
+==================================================================
+SLIDE 12
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] स्टोर में पाँच सौ अठारह ब्लॉक हैं। तीसरे रोबोट को दो सौ तिरसठ चाहिए। पाँच सौ अठारह में से दो सौ तिरसठ घटाइए। पहले इकाई, फिर दहाई और फिर सैकड़ा घटाइए।
+  [body] 518 − 263 ready in the existing table; the third robot is unchanged. Child works column by column as in Slide 10.
+  [body] Ones
+  [body] पहले इकाइयाँ घटाइए। आठ इकाइयों में से तीन इकाइयाँ हटाइए।
+  [body] Child removes 3 unit cubes one by one, turning them grey. 5 orange cubes remain; ones removal target deactivates.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on ones answer box; keypad appears. Child enters ones digit 5.
+  [body] Break 100 / Tens
+  [body] अब दहाइयाँ घटाइए। एक दहाई में से छह दहाइयाँ नहीं घटा सकते। एक सैकड़े की चटाई को यहाँ लाकर 10 दहाइयों में बदलिए। अब 11 दहाइयाँ हैं। इनमें से 6 दहाइयाँ हटाइए।
+  [body] Tens column highlights amber. Child taps a hundred flat; it becomes exactly 10 green tens rods: 5 hundreds → 4 hundreds, 1 ten → 11 tens. Show exchange marks above digits. Child removes exactly 6 rods, leaving 5; removal target deactivates.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on tens answer box; keypad appears. Child enters tens digit 5.
+  [body] Hund
+  [body] अब सैकड़े घटाइए। चार सैकड़ों में से दो सैकड़े हटाइए।
+  [body] Child taps exactly 2 hundred flats; they turn grey, leaving 2 blue hundred flats. Removal target deactivates.
+  [body] Type
+  [body] कितने बचे? इस डिब्बे में सही अंक लिखिए।
+  [body] Hand nudge on hundreds answer box; keypad appears. Child enters hundreds digit 2.
+  [body] WR1 / WR2 / Reveal
+  [body] पहला गलत प्रयास: “बचे हुए ब्लॉक्स दोबारा गिनिए।”
+दूसरा गलत प्रयास (संबंधित खाने में): “यहाँ दो सैकड़े बचे हैं।” / “यहाँ पाँच दहाइयाँ बची हैं।” / “यहाँ पाँच इकाइयाँ बची हैं।”
+तीसरा गलत प्रयास: “सही अंक यह है।”
+  [body] Per active answer digit: 1st incorrect → amber wiggle; keypad stays active. 2nd → highlight the relevant remaining coloured block group (2 hundreds / 5 tens / 5 ones) and play place-specific VO. 3rd → auto-fill correct digit 2 / 5 / 5 in green; only correct keypad digit glows; incorrect keypad choices deactivate for that box. No fourth attempt.
+  [body] End
+  [body] शाबाश! दो सौ पचपन ब्लॉकस  बचे।
+  [body] Answer row turns green; confetti;
+  [body] Independent Practice 3 — 518 − 263 (blocks)
+
+==================================================================
+SLIDE 13
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाइए और सही संख्या चुनिए।
+  [body] ABSTRACT — no blocks: only the written sum, सैकड़ा | दहाई | इकाई over it; the robot on the left.
+  [body] Cards
+  [body] —
+  [body] Three answer cards stacked on the right: 461 / 541 / 561.
+  [body] WR1
+  [body] “फिर से सोचिए।”
+  [body] Wrong option wiggles amber. All three answer options remain available.
+  [body] WR2
+  [body] “इसमें चार सैकड़े, छह दहाइयाँ और एक इकाई बचती है।”
+  [body] Incorrect selected card wiggles amber again; highlight the answer positions 4, 6 and 1 in the written number/place-value columns one by one. Display regrouping marks only if already part of the number-only subtraction interaction. Retry remains available.
+  [body] Reveal (3rd wrong)
+  [body] “सही उत्तर 461 है।”
+  [body] Automatically reveal/select 461, light its card green, fill answer row and DISABLE the 541 and 561 distractor cards. No fourth attempt.
+  [body] End
+  [body] शाबाश! आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।
+  [body] Answer row turns green; confetti;
+  [body] End
+  [body] आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।
+  [body] When child choose correct answer after any wrong attempt. Answer row turns green; confetti;
+  [body] Independent Practice 4 — 832 − 371 (numbers only)
+
+==================================================================
+SLIDE 14
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] आठ सौ सत्तानवे में से दो सौ तीस घटाइए और सही संख्या चुनिए।
+  [body] Numbers only (CBSE worksheet Q3); no regrouping.
+  [body] WR1
+  [body] “फिर से सोचिए।”
+  [body] Wrong option wiggles amber. All three answer options remain available.
+  [body] WR2
+  [body] “इसमें छह सैकड़े, छह दहाइयाँ और सात इकाइयाँ बचती हैं।”
+  [body] Wrong selected card wiggles amber. Numerals/answer positions 6 hundreds, 6 tens and 7 ones highlight sequentially in the written subtraction. Keep options active for one more try.
+  [body] Reveal (3rd wrong)
+  [body] “सही उत्तर 667 है।”
+  [body] Wrong card wiggles amber; then highlight/select only the 667 correct answer card green. Deactivate distractors 677 and 567 and fill final answer. No fourth attempt.
+  [body] End
+  [body] शाबाश! आपने सही संख्या चुन ली। → ऑर्डर चला गया! स्टोर में छह सौ सड़सठ ब्लॉक बचे।
+  [body] Answer row turns green; confetti;
+  [body] End
+  [body] आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।
+  [body] When child choose correct answer after any wrong attempt.
+  [body] Independent Practice 5 — 897 − 230 (numbers only)
+
+==================================================================
+SLIDE 15
+==================================================================
+  [body] Recommendations
+  [body] Step
+  [body] Voice-over
+  [body] Visual / Animation
+  [body] Que Explan
+  [body] सात सौ तेईस में से चार सौ अट्ठावन घटाइए और सही संख्या चुनिए।
+  [body] Keep original written subtraction, last robot and number-only setting. No new block/table visuals.
+  [body] Cards
+  [body] —
+  [body] Keep answer cards 265 / 335 / 375 unchanged.
+  [body] WR1
+  [body] “फिर से सोचिए।”
+  [body] Wrong option wiggles amber. All three answer options remain available.
+  [body] WR2
+  [body] “इसमें दो सैकड़े, छह दहाइयाँ और पाँच इकाइयाँ बचती हैं।”
+  [body] Wrong card wiggles amber. In the numerical subtraction, highlight 2 hundreds, 6 tens and 5 ones. Show existing regrouping annotations for the two exchanges, if available; no blocks/table. Retry enabled.
+  [body] Reveal (3rd wrong)
+  [body] “सही उत्तर 265 है।”
+  [body] Wrong card wiggles amber; correct card 265 becomes the ONLY green highlighted/selectable card. Disable distractors 335 and 375 and fill the final answer. No fourth attempt.
+  [body] End
+  [body] शाबाश! सात सौ तेईस में से चार सौ अट्ठावन घटाने पर बचे दो सौ पैंसठ।
+  [body] Answer row turns green; confetti;
+  [body] End
+  [body] सात सौ तेईस में से चार सौ अट्ठावन घटाने पर बचे दो सौ पैंसठ।
+  [body] When child choose correct answer after any wrong attempt.
+  [body] Independent Practice 6 — 723 − 458 (numbers only)
+
+==================================================================
+SLIDE 16
+==================================================================
+  [body] Recommendations:
+  [body] VO used in this game (one of the four standard end-screen dialogues, in the polite form used throughout):
+  [body] शाबाश! आपने कर दिखाया।
+  [body] Visual: the standard Swiftee end animation (the live games' celebration sprite) with confetti.
+  [body] The VO plays as soon as the end screen loads; no score or timer is shown.
+  [body] End Screen
