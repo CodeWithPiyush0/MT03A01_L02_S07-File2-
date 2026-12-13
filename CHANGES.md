@@ -1,3 +1,14 @@
+# MT03A01_L02_S07 — Swiftie stays inside her blue circle (2026-12-13)
+
+User: "In celebration the swifty is getting out the circle please fix it asap" (File8 and File2, same sprite sheets).
+
+- The avatar mask let everything above the circle's middle show, so in the cheer mood her raised hands and the stars went
+  past the white border (top and both sides), and in the hint mood the light bulb did. The mask is now the circle alone:
+  every mood (cheer, hint, try again, idle) is clipped to the blue disc; the white border still sits on top.
+- Checked every 5th frame of cheer / hint / try again in the circle: nothing outside it; tools/qa_avatar_circle.cjs PASS (File8).
+
+How: style.css .mascot-circle .mascot-img --avatar-mask (the top-half rectangle removed). Cache style.css ?v=20261213d (was 20261213c).
+
 # MT03A01_L02_S07 — round 17: the bot is drawn in CSS again (2026-12-13)
 
 Source: the user's message of 2026-12-13 ("yes go ahead, keep it CSS and delete bot's asset"), answering my recommendation to drop the bot pictures. File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

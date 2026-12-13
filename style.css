@@ -502,7 +502,7 @@ body.is-start .start-bg{display:block;}
 .mascot-img{width:100%;height:100%;display:block;object-fit:cover;}
 .mascot-wrap.anim .mascot-circle{overflow:visible;background:var(--avatar-blue);border:4px solid #FFFFFF;box-shadow:0 6px 14px rgba(0,47,118,.20);}
 .mascot-circle .mascot-img,.mascot-wrap.anim .mascot-circle .mascot-img{position:absolute !important;inset:auto !important;left:-40% !important;top:-26% !important;width:180% !important;height:180% !important;object-fit:contain !important;transform:none !important;z-index:1;}
-.mascot-circle .mascot-img{--avatar-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='169' fill='white'/%3E%3Ccircle cx='200' cy='169' r='111' fill='white'/%3E%3C/svg%3E");-webkit-mask-image:var(--avatar-mask);mask-image:var(--avatar-mask);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
+.mascot-circle .mascot-img{--avatar-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='169' r='111' fill='white'/%3E%3C/svg%3E");-webkit-mask-image:var(--avatar-mask);mask-image:var(--avatar-mask);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
 .stage.gating .mascot-wrap{visibility:hidden;}            /* one-Swiftie: the peeking Swiftie is the only one during a gate */
 .stage.tut .mascot-wrap{display:none;}          /* header avatar off — the tut-mascot is the only Swiftie */
 /* KEPT FROM MTG, not from HI01: MTG's setSwMood() pops the avatar on every
