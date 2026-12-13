@@ -1,0 +1,66 @@
+[
+  {
+    "name": "vb_jet",
+    "size": [
+      76,
+      60
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas aspect76:60. Jet boot thruster seen from front. Rounded broad pale-metal housing, blue-grey rim, top meets body. Short nozzle bottom middle x16?60; nozzle bottom edge exactly on canvas bottom y60. Match guide LEFT diagram silhouette (shown3x), no orange guide box. Symmetric, no tilt, no extra margins. No flame."
+  },
+  {
+    "name": "vb_arm",
+    "size": [
+      32,
+      128
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas aspect32:128. A single short straight rounded robot arm hanging vertically. Long capsule fills canvas, symmetric left/right with rounded shoulder at top centered16,16 pivot and rounded bottom. Blue-grey rim, pale metal interior, lighting FROM TOP so same image works both sides without mirroring. No elbow, hand, fingers, joint lines, marks or circles. Inner4px tuck behind body. Match LEFT guide diagram shown3x."
+  },
+  {
+    "name": "vb_antenna",
+    "size": [
+      32,
+      72
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas aspect32:72. Antenna OFF: round GREY bulb at top centered16,16 radius16 including blue-grey rim, thin blue-grey stem down middle to bottom y72. Bottom4px enters head. Reproduce LEFT off diagram only, no second antenna or yellow bulb, no glow. Bulb interior opaque neutral soft grey, no glass reflections. Centered, full canvas geometry, no added margins."
+  },
+  {
+    "name": "vb_slot",
+    "size": [
+      240,
+      28
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas aspect240:28. Bot head power-cell socket: dark blue-grey inset horizontal groove, blue-grey rim, rounded ends. Shape fills canvas x0?240 y0?28, no extra margins. Scalable 3-slice x28 and212: ends rounded, middle uniform straight dark groove and uniform rim, no bolts or marks or varying highlights along length. Reference shows3x diagram. No guide lines."
+  },
+  {
+    "name": "vb_screen",
+    "size": [
+      160,
+      160
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas square160:160. Bot front screen switched OFF: soft grey #E3E9F0 OPAQUE face inside softly rounded pale blue-grey rim. Tile fills whole canvas with corner radius40. Nine-slice cuts40,120 both axes: four rounded corners fixed, straight edges uniform and middle perfectly even solid soft grey. CRITICAL no reflection, gradients or texture in center, no icons or digits. Transparency ONLY outside rounded corners; face fully solid, not transparent. Use LEFT off screen only, not second on screen or guide grid. No outside glow."
+  },
+  {
+    "name": "vb_meter",
+    "size": [
+      112,
+      52
+    ],
+    "prompt": "Use case: illustration-story. A single production robot-part sprite for a friendly children's math game. Match reference2 existing body shell: light blue-white metal #EEF4FC to #DCE7F6, blue-grey rim #6E8DB8, clean flat-vector shapes, soft gradients and light inner shadow, no black outlines. Reference1 is a POSITION GUIDE with enlarged diagrams and annotations; reproduce ONLY the requested part, discard all annotation text, cut lines, markers, guide rectangles and checkerboard. True transparent background outside solid part. No letters, numbers, symbols, logos, face, eyes, flame, smoke or ground shadow. Simple bold shape readable at tiny size. Canvas aspect112:52. Bot small battery-meter FRAME ONLY, rounded rectangle x0?104 y0?52, with small nub at RIGHT x104?112 y16?36. Three empty pale solid cell spots inside x12?34,40?62,68?90 each y12?40. Blue-grey rim and pale interior, three evenly spaced empty light-gray wells. Use LEFT off guide diagram only. No filled green cells or colored lights: page overlays these. No extra margins. Keep zones light and plain."
+  },
+  {
+    "name": "vb_antenna correction",
+    "prompt": "Edit the antenna image: REMOVE the entire rounded square tile at the bottom. Keep ONLY the top round gray bulb and its thin vertical stem extending down. One single antenna sprite only, no base, no head, no shell, no body tile, no second object. Transparent canvas aspect32:72. Bulb centered(16,16) radius16 with blue-grey rim #6E8DB8; solid gray bulb center. Thin centered stem x12?20 from y30 to72, reaches bottom edge. Fill canvas according to these positions. No text or guides, no glow. Clean flat children's-game art. Transparency only outside bulb and stem."
+  },
+  {
+    "name": "vb_screen correction",
+    "prompt": "Edit the screen tile: remove all reflections, inner shadows, recessed interior panels, textures and dark shading. Keep ONLY rounded outer blue-grey rim and perfectly EVEN SOLID grey face #E3E9F0. This is a flat screen for numbers added in code. Radius40 on canvas160x160, uniform thin rim. Same outline and placement. No icons, text, digits, inset border, glare or glow. Render on solid opaque magenta #FF00FF backdrop for intermediate export. The entire face inside rim must be FULLY OPAQUE solid grey. No transparency in intermediate rendering."
+  },
+  {
+    "name": "vb_antenna_on",
+    "prompt": "Precise color edit of attached single antenna. Change ONLY the solid GREY BULB INTERIOR to warm luminous YELLOW #FFDC50. Preserve rim blue-grey, stem, shape, position, dimensions, alpha and all other pixels exactly. No added glow, rays, highlights outside bulb, base or tile. No text. Same antenna, only bulb yellow."
+  },
+  {
+    "name": "vb_screen_on",
+    "prompt": "Precise color edit of attached screen tile. Change ONLY the GREY face to perfectly SOLID WHITE #FFFFFF and outer rim to LIGHT BLUE #82D6FF. Keep exact geometry, shape, rounded corners, uniform rim width, canvas and position. Keep opaque MAGENTA #FF00FF background unchanged for intermediate export. No glow, reflection, texture, icons, text or digits. Whole middle must be fully opaque, perfectly even pure white. This is the ON state of the same screen."
+  }
+]

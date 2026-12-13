@@ -4967,7 +4967,6 @@ const ASSET_SIZES = {
   "assets/codex/rk_skydock.webp": 21218,
   "assets/codex/rk_station.webp": 31638,
   "assets/codex/rk_tower.webp": 13346,
-  "assets/codex/vb_body.webp": 6694,
   "assets/codex/vb_cell.webp": 13610,
   "assets/codex/vb_cell_ok.webp": 13392,
   "assets/cover25/boy.webp": 88560,
@@ -5290,7 +5289,9 @@ const Assets = (function(){
       ["cel_jump","cel_talk","cel_idle","rest","laugh"].forEach(k=>out.push("assets/swifty/"+k+".webp")); out.push("assets/sfx/sfx_swifty_giggle.ogg"); }
     /* (round 13) Codex's rocket and can (P4-P6), the bot's shell and power cells (its pages) - only those that exist */
     if(s.type === "HTO_ROCKET") ["rk_rocket", "rk_rocket_lit", "rk_can", "rk_can_ok"].forEach(n =>{ const f = codexArt(n); if(f) out.push(f); });
-    if(d.bot) ["vb_body", "vb_cell", "vb_cell_ok"].forEach(n =>{ const f = codexArt(n); if(f) out.push(f); });
+    if(d.bot || s.type === "HTO_VFIX")   // (round 15: + the bot's parts; G4's bot too)
+      ["vb_body", "vb_cell", "vb_cell_ok", "vb_jet", "vb_arm", "vb_antenna", "vb_antenna_on", "vb_slot", "vb_screen", "vb_screen_on", "vb_meter"]
+        .forEach(n =>{ const f = codexArt(n); if(f) out.push(f); });
     if(s.phase === "tutorial" && s.type !== "CELEBRATION") img("start_mascot");      // the tutorial card's Swiftie
     if(/^HTO_/.test(s.type)) img("pv_flat_matched");                                        // the hundreds (build 4: the softer-edged flat)
     if(s.type === "HTO_PICK" && ["expand","sentence"].includes(d.mode))
@@ -9315,7 +9316,13 @@ const HTOS = (function(){
   const botBox = S =>{ const sw = S.lead + S.dw + .25 * S.F + 2 * BOT_K.padX, sh = BOT_K.padT + S.H + BOT_K.padB;
     return { w: sw + 2 * BOT_K.side, h: BOT_K.top + sh + BOT_K.bot, sw, sh, sx: BOT_K.side + BOT_K.padX + 1.18 * S.F, sy: BOT_K.top + BOT_K.padT + S.up }; };
   function bot(par, B, cells){
-    const el = add(par, "div", "vb-bot vb-off pv-hide" + (codexArt("vb_body") ? " vb-art" : ""), "width:" + px(B.w) + ";height:" + px(B.h));   // (round 12, point 1: Codex's shell, CSS .vb-art)
+    /* (round 12, point 1) Codex's shell: .vb-art. (round 15: "Why didn't you added instruction to generate bot assets?") and its
+       parts, each only when its picture ships (codex.md): jet boots, arms, antenna (+ lit), head slot, screen (+ lit), and the
+       battery meter (drawn for 3 cells, so only then). Eyes, flames, shadow and the meter's cells stay drawn: they move */
+    const PARTS = [["vb_body", "vb-art"], ["vb_jet", "vb-art-jet"], ["vb_arm", "vb-art-arm"], ["vb_antenna", "vb-art-ant"], ["vb_antenna_on", "vb-art-anton"],
+                   ["vb_slot", "vb-art-slot"], ["vb_screen", "vb-art-scr"], ["vb_screen_on", "vb-art-scron"]];
+    const artCls = PARTS.filter(([n])=> codexArt(n)).map(([, c])=> " " + c).join("") + (cells === 3 && codexArt("vb_meter") ? " vb-art-meter" : "");
+    const el = add(par, "div", "vb-bot vb-off pv-hide" + artCls, "width:" + px(B.w) + ";height:" + px(B.h));
     /* (round 5, point 4: "the bot should have jet (something that iron man has in his leg) so that it look like its floating")
        two jet boots under it with flickering flames and a soft shadow on the floor far below; a slot on its head takes the
        battery (feed) */

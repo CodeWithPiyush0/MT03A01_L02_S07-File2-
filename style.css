@@ -3741,6 +3741,30 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .vb-cards.vb-art .vb-cnum{left:0;}
 .vb-bot.vb-art.vb-zing .vb-body{animation:vbZingArt .5s ease-out 1;}
 @keyframes vbZingArt{0%{box-shadow:0 0 0 0 rgba(43,203,90,.6);}60%{box-shadow:0 0 0 14px rgba(43,203,90,0);}}
+/* (round 15) Codex's pictures for the bot's parts (app.js bot(): one class per picture that ships). Same boxes as the drawn parts,
+   so nothing moves: jets 38 x 30 (with the nozzle), arms 16 x 64, antenna 16 x 36, slot 3-slice, screen 9-slice, meter 56 x 26 */
+.vb-bot.vb-art-jet .vb-jet{background:none;border:0;}
+.vb-bot.vb-art-jet .vb-jet::before{left:0;top:0;bottom:auto;width:100%;height:30px;margin:0;border-radius:0;background:url("assets/codex/vb_jet.webp") 0 0 / 100% 100% no-repeat;}
+.vb-bot.vb-art-jet .vb-flame{margin-top:3px;}
+.vb-bot.vb-art-arm .vb-arm{background:url("assets/codex/vb_arm.webp") 0 0 / 100% 100% no-repeat;border:0;border-radius:0;}
+.vb-bot.vb-art-ant .vb-ant{top:-34px;width:16px;height:36px;margin-left:-8px;border-radius:0;background:url("assets/codex/vb_antenna.webp") 0 0 / 100% 100% no-repeat;}
+.vb-bot.vb-art-ant .vb-ant b{display:none;}
+.vb-bot.vb-on.vb-art-ant .vb-ant{animation:vbGlowArt 1.6s ease-in-out infinite;}
+.vb-bot.vb-on.vb-art-anton .vb-ant{background-image:url("assets/codex/vb_antenna_on.webp");}
+@keyframes vbGlowArt{0%,100%{filter:drop-shadow(0 0 2px rgba(255,213,74,.6));}50%{filter:drop-shadow(0 0 9px rgba(255,213,74,.95));}}
+.vb-bot.vb-err.vb-art-ant .vb-ant,.vb-bot.vb-ouch.vb-art-ant .vb-ant{animation:none;filter:drop-shadow(0 0 6px rgba(245,165,36,.95));}
+.vb-bot.vb-art-slot .vb-slot{background:none;box-shadow:none;border-radius:0;border-style:solid;border-color:transparent;border-width:0 14px;
+  border-image:url("assets/codex/vb_slot.webp") 0 28 fill / 0 14px stretch;}
+.vb-bot.vb-art-scr .vb-screen,.vb-bot.vb-on.vb-art-scr .vb-screen{background:none;border-color:transparent;box-shadow:none;}
+.vb-bot.vb-art-scr .vb-screen::before{content:"";position:absolute;inset:-3px;box-sizing:border-box;border:20px solid transparent;pointer-events:none;
+  border-image:url("assets/codex/vb_screen.webp") 40 fill / 20px stretch;}
+.vb-bot.vb-on.vb-art-scron .vb-screen::before{border-image-source:url("assets/codex/vb_screen_on.webp");}
+.vb-bot.vb-on.vb-art-scr .vb-screen{box-shadow:0 0 22px rgba(80,190,255,.45);}
+.vb-bot.vb-gulp.vb-art-scr .vb-screen{box-shadow:0 0 26px rgba(80,190,255,.6);}
+.vb-bot.vb-err.vb-art-scr .vb-screen,.vb-bot.vb-ouch.vb-art-scr .vb-screen{border-color:transparent;box-shadow:0 0 0 4px rgba(245,165,36,.8);}
+.vb-bot.vb-art-meter .vb-batt{background:none;border-color:transparent;isolation:isolate;}
+.vb-bot.vb-art-meter .vb-batt::after{left:-3px;top:-3px;right:auto;translate:none;width:56px;height:26px;border-radius:0;z-index:-1;
+  background:url("assets/codex/vb_meter.webp") 0 0 / 100% 100% no-repeat;box-shadow:none;}
 .vb-bot.vb-art .vb-body{background:none;border-color:transparent;box-shadow:none;}
 .vb-bot.vb-art .vb-body::before{content:"";position:absolute;inset:-4px;box-sizing:border-box;border:30px solid transparent;
   border-image:url("assets/codex/vb_body.webp") 60 fill / 30px stretch;filter:drop-shadow(0 10px 12px rgba(30,60,110,.2));}

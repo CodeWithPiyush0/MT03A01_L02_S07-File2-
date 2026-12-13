@@ -1,9 +1,17 @@
 # codex.md: art for MT03A01_L02_S07
 
 This is the brief for Codex, or any image model, to paint the art for this lesson.
-It matches the build of 2026-12-11 (round 13).
+It matches the build of 2026-12-13 (round 17).
 
-**Status (round 13): all 8 round-12 pictures below are delivered and in use.** Nothing more is needed. They matched their guides, so the page needed no adjustment for any of them. Since round 13, the page also stands a boy (`assets/cover25/boy.webp`, from the round-9 cover) at the right edge of the cover, so **keep that file**.
+## The bot stays drawn in code (round 17)
+
+**Don't make any picture for the bot.** In rounds 13 to 16 its body shell and 8 parts were made as pictures. They matched the drawing so closely that a child would see no difference, and their stretched joins showed faintly, so round 17 removed them and their guides: `vb_body`, `vb_jet`, `vb_arm`, `vb_antenna`, `vb_antenna_on`, `vb_slot`, `vb_screen`, `vb_screen_on` and `vb_meter`. The whole bot (shell, screen, eyes, antenna, arms, jet boots and flames, head slot, battery meter and floor shadow) is drawn in CSS again.
+
+The page would still use any of those files if one were added back, so don't make them.
+
+The power cells the child taps (`vb_cell`, `vb_cell_ok`) are not part of the bot. They stay in use.
+
+**Status (round 17): all 8 round-12 pictures below were delivered; 7 are in use.** `vb_body` was removed in round 17, because the bot is drawn in code again (see above). Nothing more is needed. The pictures matched their guides, so the page needed no adjustment for any of them. Since round 13, the page also stands a boy (`assets/cover25/boy.webp`, from the round-9 cover) at the right edge of the cover, so **keep that file**.
 
 ## Round 12: the 8 pictures (delivered)
 
@@ -16,7 +24,7 @@ It matches the build of 2026-12-11 (round 13).
 | 5 | `assets/codex/rk_can_ok.webp` | the same can, green (the right answer) | the same guide |
 | 6 | `assets/codex/vb_cell.webp` | the power-cell answer card (G1–G3) | `codex_guides/vb_cell_guide.png` |
 | 7 | `assets/codex/vb_cell_ok.webp` | the same cell, green (the right answer) | the same guide |
-| 8 | `assets/codex/vb_body.webp` | the bot's body shell (G1–G3, P1–P3) | `codex_guides/vb_body_guide.png` |
+| 8 | `assets/codex/vb_body.webp` | **removed in round 17**: the bot is drawn in code again | (guide removed) |
 
 Each guide picture in `codex_guides/` is the shape the page draws now, at the exact file size, with the areas the page needs marked. Give it to the image model with the text below. Paint the same outline, but nicer. The guides are only for making the art; the lesson never loads them.
 
@@ -112,7 +120,7 @@ Rules for the can (see `codex_guides/rk_can_guide.png`):
 - Keep the can's outline like the stand-in: the cap at x about 80–160 and y 8–48, the body at x about 20–220 and y 56–288.
 - A soft highlight on the left edge is fine.
 
-### The bot and its power cells (G1–G3 and P1–P3)
+### The power cells (G1–G3)
 
 All of these have a transparent background.
 
@@ -120,7 +128,6 @@ All of these have a transparent background.
 |---|---|---|---|
 | `assets/codex/vb_cell.webp` | 432 × 192 | 216 × 96 | A power cell (battery) lying on its side: a rounded rectangle body with a small terminal nub on its right end. Light body, blue-grey edge. |
 | `assets/codex/vb_cell_ok.webp` | 432 × 192 | 216 × 96 | **The same cell** in green: a pale green body and a green edge (`#00B132`). It shows on the right answer. |
-| `assets/codex/vb_body.webp` | 240 × 240 | stretched to the bot's size, about 350 × 390 | The bot's body shell as a rounded square tile: a pale blue-white metal panel with a blue-grey rim. |
 
 Rules for the cell (see `codex_guides/vb_cell_guide.png`):
 
@@ -128,23 +135,7 @@ Rules for the cell (see `codex_guides/vb_cell_guide.png`):
 - **The number zone:** centre (200, 96), about 240 × 96. The page writes the answer in dark blue (`#1F3B66`) there, so keep it light and plain.
 - Don't paint a lightning bolt, plus/minus signs or any text.
 
-Rules for the bot shell (see `codex_guides/vb_body_guide.png`):
-
-- The page cuts this tile along x 60, x 180, y 60 and y 180.
-- **The four corners** keep their shape. **The edges and the middle** are stretched to the bot's size.
-- So paint:
-  - rounded corners with a radius of about 60;
-  - a rim on every side, made the same all the way along each edge;
-  - an even, plain middle.
-
-  No screws or details in the middle or along the straight edges, because they would stretch.
-- The colours stay light and calm, close to `#EEF4FC` to `#DCE7F6` with a `#6E8DB8` rim, so the screen, the eyes and the blocks stand out.
-- The page draws on top of the shell, so don't paint any of these:
-  - the screen with the sum;
-  - the eyes;
-  - the battery meter;
-  - the antenna, the arms and the jet boots with their flames;
-  - the slot on the head.
+The bot itself is drawn in code (see the top). Don't make a picture for it.
 
 ### The workshop (G1–G4 and P1–P3: the bot pages)
 
@@ -188,7 +179,7 @@ Delivered in round 11 and in use. All of these have a transparent background.
 - Bright, friendly colours for 8-year-olds:
   - daytime sky colours for the ground, tower, pad and clouds;
   - deep-space colours for the Earth, planets, nebula and station;
-  - the quietest colours of all for the workshop and the bot shell.
+  - the quietest colours of all for the workshop.
 - **No red as a warning colour**: the lesson never uses red for "wrong". The rocket's red nose and fins and the tower's red lattice are fine.
 - **The background must be really transparent** (alpha) in every file except two: no white, checkerboard or coloured backdrop. The workshop and the cover are the only opaque files.
 - No text, letters, numbers, logos, flags or brand marks anywhere.
@@ -202,7 +193,7 @@ Delivered in round 11 and in use. All of these have a transparent background.
 These stay drawn in code because they move or change:
 
 - **Bot pages:**
-  - on the bot: its eyes, screen, battery meter, antenna, arms, jet boots with their flames, and the slot on its head;
+  - the whole bot: its shell, screen, eyes, antenna, arms, jet boots and flames, head slot, battery meter and floor shadow (round 17);
   - the numbers on the power cells, and the shards a wrong cell breaks into;
   - the blocks, the table, the keypad and the sparkles.
 - **Cover:** everything written on the board (the digit boxes, the minus sign, the line, the column bands, the borrow marks and the answer), plus Swiftie, the boy and the sparkles.
@@ -228,8 +219,7 @@ Then bump the `?v=` on `app.js` and `style.css` in `index.html` and in `MT03A01_
   - the power cells show the picture, with the number in the middle of the body;
   - the right one turns to the green picture.
 - **G1–G4, P1–P3:**
-  - the bot's shell has smooth corners and no stretched details;
-  - its screen, eyes and battery meter show on top;
+  - the bot is drawn in code, with no picture on any part of it;
   - the workshop wall shows behind the table and the bot, and nothing in it competes with the blocks;
   - on a tall window, the floor below the stage matches the picture's floor.
 - **P4:**

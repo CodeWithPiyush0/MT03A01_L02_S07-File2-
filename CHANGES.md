@@ -1,3 +1,111 @@
+# MT03A01_L02_S07 — round 17: the bot is drawn in CSS again (2026-12-13)
+
+Source: the user's message of 2026-12-13 ("yes go ahead, keep it CSS and delete bot's asset"), answering my recommendation to drop the bot pictures. File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| K1 | "keep it CSS and delete bot's asset" | ✅ | Deleted the bot's 9 pictures from `assets/codex/`: `vb_body` (round 13), plus `vb_jet`, `vb_arm`, `vb_antenna`, `vb_antenna_on`, `vb_slot`, `vb_screen`, `vb_screen_on` and `vb_meter` (round 16). Also deleted their 7 guides from `codex_guides/`, which existed only to make those pictures. `ASSET_SIZES` was regenerated (244 files), so the page no longer asks for any of them. The bot now carries only `vb-bot` + its state classes (no `vb-art*`) on G1 and G4, and every part is the CSS drawing again: shell, screen, eyes, antenna, arms, jet boots and flames, head slot, battery meter and shadow. codex.md now opens with "The bot stays drawn in code (round 17)", which tells Codex not to make these pictures. `_review_shots/r17/a_*` (G4, and off, on and hurt), `b_*`, `c_*` (G1 powering up) |
+
+## Decisions (round 17)
+- **Kept:** the power-cell pictures (`vb_cell`, `vb_cell_ok`) and their guide. They are the answer cards the child taps, not part of the bot. The rocket, cover and workshop pictures are not affected.
+- **Kept the picture hooks in the code** (`bot()` in app.js, and the `.vb-art*` rules in style.css). With no files, they add nothing and request nothing. A future redesign would only need new files. codex.md warns that a file added back would be used.
+- **Why the bot pictures went:** they were near-exact copies of the CSS drawing, so a child saw no difference. Their 9-slice joins showed faintly, and the CSS drawing is crisp at any screen size.
+
+## Card diff (round 17)
+None: `card.json` and `tools/lessons.py` are unchanged.
+- app.js: `ASSET_SIZES` (−9). No logic change.
+- index.html = MT03A01_L02_S07.html: `?v=` → `20261213c`.
+- codex.md: the round-15 section is replaced by "The bot stays drawn in code"; the `vb_body` row and the shell rules are removed; the style, "Don't make these" and checklist lines are updated.
+- assets/codex/: −9. codex_guides/: −7 (`vb_body_guide.png` was committed earlier; the 6 round-15 guides never were).
+
+## EAR-CHECK (round 17)
+No new sounds or VO.
+
+## Verification (round 17)
+- **Bot states** (off, on, hurt, hop) and **G4's bot:** only the CSS drawing, 0 console errors (no missing-file requests).
+- **G1 autoplay** (one wrong pick and a wrong key): done, 0 errors. The bot powers up cell by cell.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Dev-menu navigation test:** 17 clips, 0 from the wrong page, 0 errors.
+- Clicked by script (Selenium), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- `output/imagegen/round15-preview.jpg` and `round15-prompts.json` are Codex's logs for the deleted pictures. I left them alone; delete them if you don't want them.
+- The deleted files are also backed up in my scratchpad for this session (`r17/removed/`), in case you want them back soon. That folder is temporary.
+
+# MT03A01_L02_S07 — round 16: Codex's bot-part pictures in (2026-12-13)
+
+Source: the user's message of 2026-12-13 ("codex generated the bot parts, use them"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| D1 | "codex generated the bot parts, use them" | ✅ | All 8 files are the exact sizes codex.md asked for, with transparent backgrounds: `vb_jet` 76×60, `vb_arm` 32×128, `vb_antenna` + `vb_antenna_on` 32×72, `vb_slot` 240×28, `vb_screen` + `vb_screen_on` 160×160, `vb_meter` 112×52. Each matches its guide: the jet's nozzle is at the bottom middle with no flame painted; the arm is symmetric; the bulb is at the top (grey, and yellow when on); the slot and screen middles are plain; the meter's three cell spots are where the page draws the cells. `ASSET_SIZES` was regenerated (253 files) and normalised to CRLF. The round-15 slots now show them on every bot page: **G1–G3, G4, P1–P3**. The bot gets all its part classes (`vb-art-jet`, `-arm`, `-ant`, `-anton`, `-slot`, `-scr`, `-scron`, `-meter`), and the pictures are preloaded with those pages. `_review_shots/r16/a_*` (pictures vs guides), `b_*` (off, on, hurt, hop: drawn left, Codex right), `c_*` (head and feet at 2×), `d_*`, `e_*` (G1, G4, P1 pages) |
+
+## Decisions (round 16)
+- **No change to the page or to Codex's pictures** was needed: each picture fits its slot as delivered.
+- **The slot's two joins were left as they are.** The slot is a 9-slice picture. At real size each join is a 2 px band about 3% brighter inside the dark groove, and you can't see it at a glance. Hiding it would mean squashing the rounded ends.
+
+## Card diff (round 16)
+None: `card.json` and `tools/lessons.py` are unchanged.
+- app.js: `ASSET_SIZES` (+8). No logic change.
+- index.html = MT03A01_L02_S07.html: `?v=` → `20261213b`.
+- codex.md: the round-15 list is marked "delivered and in use"; build date line → round 16.
+- assets/codex/: +8 (Codex's files).
+
+## EAR-CHECK (round 16)
+No new sounds or VO.
+
+## Verification (round 16)
+- **States** (off, on, hurt, hop): every part sits where its drawing was, and the eyes, flames and meter cells show over the pictures. 0 console errors.
+- **Autoplays** G1 (one wrong pick), G4 (one wrong pick and a wrong key), P1 (wrong keys): all done, 0 errors.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Dev-menu navigation test:** 17 clips, 0 from the wrong page, 0 errors.
+- Clicked by script (Selenium), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- The pictures are so close to the old drawings that the bot looks nearly the same; the gain is cleaner, smoother parts. That fits how the guides were made (from today's parts).
+- The bot's body shell (`vb_body`, round 13) has its own faint 9-slice joins, visible only when zoomed in. They were there before this round.
+- `output/imagegen/round15-preview.jpg` and `round15-prompts.json` are Codex's files. I left them alone; they are not part of the lesson.
+
+# MT03A01_L02_S07 — round 15: instructions for the bot's part pictures (2026-12-13)
+
+Source: the user's message of 2026-12-13 ("Why didn't you added instruction to generate bot assets?"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| B1 | "Why didn't you added instruction to generate bot assets?" | ✅ | **Why they were missing:** round 12 asked Codex only for the bot's body shell (`vb_body`) and its power cells. I kept the other parts drawn in code because they move or change: the arms swing, the antenna bulb lights, the screen switches on, the meter fills. That was too strict. As with the rocket, each part can be a picture while the page keeps moving and lighting it. **Now:** codex.md opens with "Round 15: 8 bot-part pictures to make": `vb_jet`, `vb_arm`, `vb_antenna` + `vb_antenna_on`, `vb_slot`, `vb_screen` + `vb_screen_on`, `vb_meter`. Each entry gives the exact file size, the size it is shown at, the zones that must stay plain, and the style that matches the delivered shell. `codex_guides/` has a new guide for each part (6 files), drawn from today's parts at the exact file size. **Slots:** the page already uses each picture once its file exists, and a missing file keeps today's drawing. Tested with placeholder pictures in a scratch copy, in the off, on, hurt and hop states: every part sits where its drawing was, with 0 console errors (`_review_shots/r15/placeholder_*.png`, `new_guides_sheet.png`). |
+
+## Decisions (round 15)
+- **These stay in code**, and codex.md says not to paint them: the eyes (they blink, go flat when off, and turn to ✕ when hurt), the jet flames, the floor shadow, and the three lights inside the meter.
+- **The `_on` pictures are optional.** Without `vb_antenna_on` or `vb_screen_on`, the page lights the off picture with a glow.
+- **The meter picture is used only when the bot has 3 cells.** It has three cell spots, and this lesson always uses 3.
+- **One arm picture for both sides, not mirrored**, so codex.md asks for a symmetric arm.
+- **The slot and the screen are 9-slice pictures** (cut at 28/212 and at 40/120): their ends and corners keep their shape at any size. The screen's middle must stay plain because the sum's digits are drawn on it.
+
+## Card diff (round 15)
+None: `card.json` and `tools/lessons.py` are unchanged.
+- app.js: in `bot()`, one class per part picture that exists (`vb-art-jet`, `-arm`, `-ant`, `-anton`, `-slot`, `-scr`, `-scron`, `-meter`); the bot pages preload the 8 new names when present.
+- style.css: the `.vb-art-*` rules, each one active only with its class.
+- index.html = MT03A01_L02_S07.html: `?v=` → `20261213a`.
+- codex.md: the new round-15 section, plus updates to the shell note, the "Don't make these" line and the after-adding checklist.
+- codex_guides/: +6 (`vb_jet`, `vb_arm`, `vb_antenna`, `vb_slot`, `vb_screen`, `vb_meter` guides).
+
+## EAR-CHECK (round 15)
+No new sounds or VO.
+
+## Verification (round 15)
+- **The real build looks unchanged:** none of the 8 files exist yet, so no new class is added. The bot has the same classes before and after (`vb-bot vb-off vb-art`) and looks the same. The only pixel changes come from the hover bob and the low-battery blink, which depend on when the screenshot was taken. `_review_shots/r15/real_build_before_vs_after.png`
+- **Placeholder test** (scratch copy only): off, on, hurt and hop states, 0 console errors.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Dev-menu navigation test:** 17 clips, 0 from the wrong page, 0 errors.
+- Clicked by script (Selenium), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- The placeholders only prove where each picture goes. How Codex's real pictures look in the page can only be checked once they arrive; send them and I will check each one against its guide, as in round 13.
+- The rocket's flame and Swiftie in its window stay drawn in code, as round 12 decided. codex.md does not ask for them.
+
 # MT03A01_L02_S07 — round 14 (hotfix): the live site played the old VOs (2026-12-11)
 
 Source: the user's message of 2026-12-11 ("in live version its playing the old generic VOs please fix it asap"). File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
