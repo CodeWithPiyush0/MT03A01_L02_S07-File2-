@@ -3288,15 +3288,10 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .cw-duster{position:absolute;right:60px;top:-17px;width:76px;height:23px;border-radius:6px;background:linear-gradient(180deg,#7A5A3A 0 44%,#EAE5DC 44%);box-shadow:0 2px 3px rgba(0,0,0,.2);}
 .cw-sum{left:0;top:0;width:1213px;height:630px;z-index:3;}
 .cw-sum > *{pointer-events:none !important;}
-.cw-col{position:absolute;border-radius:14px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.6);box-sizing:border-box;pointer-events:none;}
 .cw-scene .pvs-minus{color:#FFFFFF;text-shadow:0 2px 0 rgba(0,0,0,.18);}
 .cw-scene .pvs-wline{background:#FFFFFF;box-shadow:0 2px 0 rgba(0,0,0,.15);}
 .cw-scene .pv-vc .pv-d.pv-qd{background:rgba(255,255,255,.92);}
 .cw-scene .cb-glint{z-index:61;}
-/* (round 13) the boy at the board's right, cut by the card's foot (app.js [cover hto_write]); a slow breath while he waits */
-.cw-kid{position:absolute;left:905px;top:340px;width:300px;height:auto;z-index:2;pointer-events:none;user-select:none;animation:cwKidBreath 3.4s ease-in-out 1s infinite;}
-@keyframes cwKidBreath{0%,100%{translate:0 0;}50%{translate:0 -4px;}}
-@media (prefers-reduced-motion:reduce){ .cw-kid{animation:none;} }
 
 /* (SME 2026-12-09, point 12) a page being built takes no transition - what it hides at mount is hidden at once (app.js mountSlide) */
 #slideHost.pv-mounting, #slideHost.pv-mounting *{transition:none !important;}
@@ -3479,6 +3474,15 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .pvs-ex b{display:inline-flex;align-items:center;justify-content:center;min-width:1.25em;height:1.3em;padding:0 .18em;box-sizing:border-box;border-radius:.4em;
   background:#FFF4D6;border:.09em solid #F5A524;color:#9A4A00;box-shadow:0 2px 4px rgba(0,47,118,.16);}
 .pvs-ex b.pvs-x{background:#F3F5F8;border-color:#C9D2DE;box-shadow:none;font-size:.82em;}
+/* (round 20, point 6: "Borrowing numbers at the top in place colours: Ones Orange, Tens Green, Hundreds Blue") a new value over a
+   digit in its place's colour (the place words' tints); a struck one stays grey, a lit one yellow */
+.pvs-dh .pvs-ex b:not(.pvs-x):not(.pvs-lit){background:#E3EEFF;border-color:#1E56B8;color:#1E56B8;}
+.pvs-dt .pvs-ex b:not(.pvs-x):not(.pvs-lit){background:#E7F6DC;border-color:#2E7D0F;color:#2E7D0F;}
+.pvs-do .pvs-ex b:not(.pvs-x):not(.pvs-lit){background:#FFF1D8;border-color:#C46A00;color:#B35A00;}
+/* (round 20, point 9, G1: "fade 215 when the child needs to create the required blocks") */
+.pvs-vc.pvs-b{transition:opacity .4s;}
+.pvs-vc.pvs-b.pvs-dim{opacity:.3;}
+/* (round 20, point 12) the rocket pages' 3rd-try table: over the opened panel */
 .pvs-minus{z-index:6;pointer-events:none !important;color:#012F76;}
 .pvs-wline{z-index:6;}
 /* the column being worked, an amber column, the caret, a wrong digit (amber), a digit said */
@@ -3488,7 +3492,6 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .pvs-vc .pv-d.pvs-cur:not(.pv-df){border:3px solid #1987FC;background:#fff;animation:pvSlot 1s ease-in-out infinite;}
 .pvs-vc .pv-d.pvs-wr{border:3px solid #F5A524 !important;background:#FFF1C9 !important;color:#A85F00 !important;}
 .pvs-vc .pv-d.pvs-say{animation:pvSay .75s ease-in-out 1;}
-.pvs-q.pvs-done .pv-d{border:4px solid #00B132;background:#EFFBF2;color:#012F76;box-shadow:0 4px 0 #A8E3B9,0 0 6px #00B132;}
 /* find & fix: the given answer (purple); its digits are the tap targets */
 .pvs-vc .pv-d.pvs-given{border:3px solid #B9A2EE;background:#F6F1FF;color:#3A2370;box-shadow:0 4px 0 #D8CBF6;}
 .pvs-vc .pv-d.pvs-tap{cursor:pointer;}
@@ -3742,7 +3745,7 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
   background:url("assets/codex/vb_cell.webp") 0 0 / 100% 100% no-repeat;filter:drop-shadow(0 5px 0 rgba(79,110,153,.55));}
 .mq-opts.in.pvs-mqrow.vb-cards.vb-art.vb-art-ok .mq-opt.correct::before,.mq-opts.in.pvs-mqrow.vb-cards.vb-art.vb-art-ok .mq-opt.pvs-reveal::before{background-image:url("assets/codex/vb_cell_ok.webp");}
 .vb-cards.vb-art .vb-cbolt{display:none;}
-.vb-cards.vb-art .vb-cnum{left:0;}
+.vb-cards.vb-art .vb-cnum{left:-3px;font-size:72px;}   /* (round 20, point 9, G1: "Increase the font size of the option numbers" - was 56 px) */
 .vb-bot.vb-art.vb-zing .vb-body{animation:vbZingArt .5s ease-out 1;}
 @keyframes vbZingArt{0%{box-shadow:0 0 0 0 rgba(43,203,90,.6);}60%{box-shadow:0 0 0 14px rgba(43,203,90,0);}}
 /* (round 15) Codex's pictures for the bot's parts (app.js bot(): one class per picture that ships). Same boxes as the drawn parts,

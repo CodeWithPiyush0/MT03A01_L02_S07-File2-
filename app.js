@@ -4967,9 +4967,8 @@ const ASSET_SIZES = {
   "assets/codex/rk_skydock.webp": 21218,
   "assets/codex/rk_station.webp": 31638,
   "assets/codex/rk_tower.webp": 13346,
-  "assets/codex/vb_cell.webp": 13610,
-  "assets/codex/vb_cell_ok.webp": 13392,
-  "assets/cover25/boy.webp": 88560,
+  "assets/codex/vb_cell.webp": 10998,
+  "assets/codex/vb_cell_ok.webp": 10736,
   "assets/cover25/girl.webp": 89030,
   "assets/cover25/room.webp": 69282,
   "assets/end_screen.webp": 33634,
@@ -5056,7 +5055,7 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_g2_now_o.ogg": 11204,
   "assets/voiceover/vo_g2_opened_o.ogg": 15807,
   "assets/voiceover/vo_g2_prompt.ogg": 13586,
-  "assets/voiceover/vo_g2_regroup_o.ogg": 36242,
+  "assets/voiceover/vo_g2_regroup_o.ogg": 28720,
   "assets/voiceover/vo_g2_reveal.ogg": 10493,
   "assets/voiceover/vo_g2_rm_o.ogg": 17354,
   "assets/voiceover/vo_g2_rm_t.ogg": 20702,
@@ -5066,7 +5065,7 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_g3_correct_late.ogg": 22571,
   "assets/voiceover/vo_g3_h2.ogg": 18534,
   "assets/voiceover/vo_g3_prompt.ogg": 16198,
-  "assets/voiceover/vo_g3_regroup_t.ogg": 37152,
+  "assets/voiceover/vo_g3_regroup_t.ogg": 27123,
   "assets/voiceover/vo_g3_reveal.ogg": 10662,
   "assets/voiceover/vo_g3_rm_h.ogg": 19937,
   "assets/voiceover/vo_g3_rm_o.ogg": 8322,
@@ -5121,60 +5120,66 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_p4_correct.ogg": 27281,
   "assets/voiceover/vo_p4_correct_late.ogg": 22178,
   "assets/voiceover/vo_p4_game.ogg": 38766,
-  "assets/voiceover/vo_p4_h2.ogg": 18410,
+  "assets/voiceover/vo_p4_h2.ogg": 55271,
   "assets/voiceover/vo_p4_prompt.ogg": 22981,
   "assets/voiceover/vo_p4_reveal.ogg": 11116,
   "assets/voiceover/vo_p5_correct_late.ogg": 22547,
-  "assets/voiceover/vo_p5_h2.ogg": 19138,
+  "assets/voiceover/vo_p5_h2.ogg": 54079,
   "assets/voiceover/vo_p5_prompt.ogg": 22670,
   "assets/voiceover/vo_p5_reveal.ogg": 11175,
   "assets/voiceover/vo_p6_correct.ogg": 27966,
   "assets/voiceover/vo_p6_correct_late.ogg": 23024,
-  "assets/voiceover/vo_p6_h2.ogg": 19046,
+  "assets/voiceover/vo_p6_h2.ogg": 53507,
   "assets/voiceover/vo_p6_launch.ogg": 12085,
   "assets/voiceover/vo_p6_prompt.ogg": 23571,
   "assets/voiceover/vo_p6_reveal.ogg": 10922,
   "assets/voiceover/vo_pt_guided.ogg": 21018,
   "assets/voiceover/vo_pt_practice.ogg": 9534,
   "assets/voiceover/vo_pt_tutorial.ogg": 18083,
-  "assets/voiceover/vo_t1_build_h.ogg": 9445,
+  "assets/voiceover/vo_t1_build_h.ogg": 8948,
   "assets/voiceover/vo_t1_build_o.ogg": 13025,
   "assets/voiceover/vo_t1_build_t.ogg": 13235,
-  "assets/voiceover/vo_t1_built.ogg": 18380,
-  "assets/voiceover/vo_t1_digits.ogg": 21929,
-  "assets/voiceover/vo_t1_intro.ogg": 19697,
+  "assets/voiceover/vo_t1_built.ogg": 18266,
+  "assets/voiceover/vo_t1_digits.ogg": 21579,
+  "assets/voiceover/vo_t1_intro.ogg": 19840,
+  "assets/voiceover/vo_t1_left_h.ogg": 18720,
   "assets/voiceover/vo_t1_left_o.ogg": 19880,
-  "assets/voiceover/vo_t1_rm_h.ogg": 12428,
-  "assets/voiceover/vo_t1_rm_o.ogg": 8939,
+  "assets/voiceover/vo_t1_left_t.ogg": 18104,
+  "assets/voiceover/vo_t1_rm_h.ogg": 13388,
+  "assets/voiceover/vo_t1_rm_o.ogg": 24571,
   "assets/voiceover/vo_t1_rm_t.ogg": 22864,
-  "assets/voiceover/vo_t1_sub.ogg": 40395,
-  "assets/voiceover/vo_t1_total.ogg": 40582,
-  "assets/voiceover/vo_t2_built.ogg": 16788,
+  "assets/voiceover/vo_t1_sub.ogg": 42393,
+  "assets/voiceover/vo_t1_task.ogg": 26053,
+  "assets/voiceover/vo_t1_total.ogg": 41740,
+  "assets/voiceover/vo_t2_build.ogg": 20504,
+  "assets/voiceover/vo_t2_built.ogg": 20196,
   "assets/voiceover/vo_t2_cant_o.ogg": 39531,
-  "assets/voiceover/vo_t2_intro.ogg": 17233,
+  "assets/voiceover/vo_t2_intro.ogg": 18884,
   "assets/voiceover/vo_t2_left_o.ogg": 7283,
   "assets/voiceover/vo_t2_now_o.ogg": 11561,
   "assets/voiceover/vo_t2_open_o.ogg": 35512,
   "assets/voiceover/vo_t2_rm_h.ogg": 12514,
   "assets/voiceover/vo_t2_rm_o.ogg": 11509,
-  "assets/voiceover/vo_t2_rm_t.ogg": 15424,
+  "assets/voiceover/vo_t2_rm_t.ogg": 14945,
   "assets/voiceover/vo_t2_rule.ogg": 30597,
-  "assets/voiceover/vo_t2_sub.ogg": 37872,
-  "assets/voiceover/vo_t2_total.ogg": 41157,
-  "assets/voiceover/vo_t3_build.ogg": 19857,
-  "assets/voiceover/vo_t3_built.ogg": 21140,
-  "assets/voiceover/vo_t3_cant_t.ogg": 24459,
-  "assets/voiceover/vo_t3_intro.ogg": 18451,
+  "assets/voiceover/vo_t2_sub.ogg": 39216,
+  "assets/voiceover/vo_t2_task.ogg": 23212,
+  "assets/voiceover/vo_t2_total.ogg": 42690,
+  "assets/voiceover/vo_t3_build.ogg": 20472,
+  "assets/voiceover/vo_t3_built.ogg": 21032,
+  "assets/voiceover/vo_t3_cant_t.ogg": 23518,
+  "assets/voiceover/vo_t3_intro.ogg": 19516,
   "assets/voiceover/vo_t3_left_h.ogg": 6748,
   "assets/voiceover/vo_t3_left_o.ogg": 7951,
   "assets/voiceover/vo_t3_left_t.ogg": 7615,
-  "assets/voiceover/vo_t3_now_t.ogg": 8823,
+  "assets/voiceover/vo_t3_now_t.ogg": 8194,
   "assets/voiceover/vo_t3_open_t.ogg": 17348,
   "assets/voiceover/vo_t3_rm_h.ogg": 15311,
-  "assets/voiceover/vo_t3_rm_o.ogg": 20948,
-  "assets/voiceover/vo_t3_rm_t.ogg": 17333,
-  "assets/voiceover/vo_t3_sub.ogg": 38140,
-  "assets/voiceover/vo_t3_total.ogg": 40610,
+  "assets/voiceover/vo_t3_rm_o.ogg": 21433,
+  "assets/voiceover/vo_t3_rm_t.ogg": 16727,
+  "assets/voiceover/vo_t3_sub.ogg": 39872,
+  "assets/voiceover/vo_t3_task.ogg": 22811,
+  "assets/voiceover/vo_t3_total.ogg": 40896,
   "assets/voiceover/vo_vs_ask.ogg": 13616,
   "assets/voiceover/vo_vs_ask_box.ogg": 15525,
   "assets/voiceover/vo_vs_correct_m.ogg": 14292,
@@ -5317,8 +5322,7 @@ const Assets = (function(){
     /* the cover: its room (or, round 9, the Codex scene) and the two children */
     const BRK = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_break");   // (round 9: its own scene once Codex has made it)
     const WRT = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_write");   // (round 12: the chalkboard - no room, no children)
-    const COVER = WRT ? (Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_board.webp") ? ["codex/cover_board.webp"] : []).concat(
-                    Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/cover25/boy.webp") ? ["cover25/boy.webp"] : [])
+    const COVER = WRT ? (Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_board.webp") ? ["codex/cover_board.webp"] : [])   // (round 20, point 3: no boy)
                 : [BRK && Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_scene.webp") ? "codex/cover_scene.webp" : "cover25/room.webp",
                    "cover25/girl.webp", "cover25/boy.webp"];
     [...COVER, "startnew_bg_plain.webp", "start_card.webp", "bg_landing_game.webp", "pv_rod11.webp", "pv_cube4.webp", "pv_cube10.webp", "pv_flat_matched.webp",
@@ -9089,7 +9093,8 @@ const HTOS = (function(){
       return b; };
     /* a column lit: its head's word glows, its coloured blocks pulse (File1's lightCol - the grey ones stay still) */
     T.light = (k, on)=>{ on = on !== false; M._lit[k] = on; const h = M.th(k); if(h) h.classList.toggle("hl", on);
-      M.list[k].forEach(b =>{ const want = on && !b._gone; if(want && !b.classList.contains("pvh-lc")) inStep(b); b.classList.toggle("pvh-lc", want); }); };
+      /* (round 20, point 6) T.only { k, list }: in that column just the blocks to take away pulse */
+      M.list[k].forEach(b =>{ const want = on && !b._gone && (!T.only || T.only.k !== k || T.only.list.includes(b)); if(want && !b.classList.contains("pvh-lc")) inStep(b); b.classList.toggle("pvh-lc", want); }); };
     T.unlit = ()=> KINDS.forEach(k => T.light(k, false));
     /* (round 3, point 3: "when it says «X इकाई/दहाई/सैकड़ा में से …» highlight/pulse the X blocks") ALL the column's blocks -
        the ones already taken (grey) too, when the line counts them */
@@ -9279,7 +9284,12 @@ const HTOS = (function(){
       litOne(d, on); };
     Wr.amber = k =>{ ["a", "b"].forEach(r =>{ const d = box(r, k); if(!d) return; d.classList.remove("pvs-amb"); void d.offsetWidth; d.classList.add("pvs-amb"); setTimeout(()=> d.classList.remove("pvs-amb"), 900); }); };
     Wr.cur = (k, on)=>{ const d = Wr.ans(k); d.classList.toggle("pvs-cur", on !== false); if(d.classList.contains("pv-qd")) d.innerHTML = on !== false ? '<span class="pv-caret">|</span>' : "?"; };
-    Wr.set = (k, v)=>{ const d = Wr.ans(k); d.classList.remove("pv-qd", "pvs-cur", "pvs-wr", "pvs-given", "pvs-typed", "pvs-lit"); d.classList.add("pv-df"); d.textContent = String(v); pop(d); };
+    /* (round 20, point 1: "The answer digit cards remain green throughout. Instead, they should turn green only when the correct
+       digit/number is placed in its correct position, and then revert to their normal color") green as it lands, then the
+       normal box (File1's settleGreen / .pv-settled) */
+    Wr.set = (k, v)=>{ const d = Wr.ans(k); d.classList.remove("pv-qd", "pvs-cur", "pvs-wr", "pvs-given", "pvs-typed", "pvs-lit"); d.classList.add("pv-df"); d.textContent = String(v); pop(d); settleGreen(d); };
+    /* a whole answer just put in (a card's / a can's number, the last digit typed): its digits green once more, then normal */
+    Wr.done = ()=> realD("q").forEach(d =>{ if(d.classList.contains("pv-df")) settleGreen(d, 1300); });
     Wr.show = (k, v, cls)=>{ const d = Wr.ans(k); d.classList.remove("pv-qd"); d.textContent = String(v); if(cls) d.classList.add(cls); };
     /* a wrong digit: shown amber for a moment (File1's keypad box), then the box is back to its caret / "?" */
     Wr.flash = (k, v)=>{ const d = Wr.ans(k); d.textContent = String(v); d.classList.add("pvs-wr"); K.shake(d, 7);
@@ -9482,6 +9492,11 @@ const HTOS = (function(){
     let sS = 0; { let lo = .3, hi = o.sMax || 2.1; const ok = s =>{ const q = geo(best.r, s); return q.W <= Rsw && q.H <= Hs; };
       if(ok(lo)){ for(let i = 0; i < 24; i++){ const m = (lo + hi) / 2; if(ok(m)) lo = m; else hi = m; } sS = lo; } }
     const wK = o.right === "pad" ? 2 : 1, sideScore = best.s + wK * best.s * k2(geo(best.r, best.s)), stack = fitsRight && sS * (1 + wK) > sideScore * 1.05;
+    /* (round 20, point 8: "G1, G2, G3: show the bot from the beginning with both numbers; no number on top of the table") BP, the
+       build phase: the bot (the whole sum on its screen) where it stands, the table in the room right of it, the + box under it */
+    const bpOf = (g, botAt, sum)=>{ const x0 = bx + B.w + 30, w = A.x1 - x0, GT = 22, k = Math.min(1, w / g.W, (A.h - GT - BAR_H) / g.H);
+      const t = A.y0 + Math.max(0, (A.h - g.H * k - GT - BAR_H) / 2), table = { x: x0 + (w - g.W * k) / 2, y: t, k };
+      return { top: Math.min(t, botAt.y), table, bot: botAt, sum, plus: { cx: x0 + w / 2, y: t + g.H * k + GT } }; };
     if(stack){
       const g = geo(best.r, sS), ph = {}, by2 = byS, sum = { x: bx + B.sx, ys: S.ys(by2 + B.sy) }, botAt = { x: bx, y: by2 };
       const table = { x: X0s + (Rsw - g.W) / 2, y: A.y0 + Math.max(0, (Hs - g.H) / 2), k: 1 }, rx = bx + B.w + 30, rw = A.x1 - rx;
@@ -9494,6 +9509,7 @@ const HTOS = (function(){
       const a0 = mid(0, GN), a1 = mid(BAR_H, GN + GT);
       ph.A0 = { top: a0.t, table: a0.table, num: a0.num };
       ph.A = { top: a1.t, table: a1.table, num: a1.num, plus: { cx: A.cx, y: a1.table.y + g.H * a1.table.k + GT } };
+      ph.BP = bpOf(g, botAt, sum);
       return { cap, s: sS, hRow: best.r, tRows, g, F, sum: S, tExtra, ph, A, bot: B, bx, by: by2, stack: true };
     }
     const g = geo(best.r, best.s), ph = {}, cx = R.x0 + R.w / 2;
@@ -9524,6 +9540,7 @@ const HTOS = (function(){
     const a0 = mid(0, GN), a1 = mid(BAR_H, GN + GT);
     ph.A0 = { top: a0.t, table: a0.table, num: a0.num };
     ph.A = { top: a1.t, table: a1.table, num: a1.num, plus: { cx: A.cx, y: a1.table.y + g.H * a1.table.k + GT } };
+    ph.BP = bpOf(g, botAt, sum);
     return { cap, s: best.s, hRow: best.r, tRows, g, F, sum: S, tExtra, ph, A, bot: B, bx, by };
   }
 
@@ -9571,10 +9588,12 @@ const HTOS = (function(){
    again every IDLE_MS of quiet until the child acts - it was put up only once the line had ended */
 function HTOS_idle(C, I){
   let t = 0;
-  I = Object.assign({ on: false, busy: false, line: null, at: null }, I || {});
+  I = Object.assign({ on: false, busy: false, line: null, at: null, now: false }, I || {});
   I.arm = ()=>{ clearTimeout(t); if(!I.on) return;
     t = pvIdleT(()=>{ if(!I.on || !C.alive() || I.busy) return;
-      if(pvIdleVisual()){ const a = I.at && I.at(); if(a) placeNudge(a); }   // (checklist: the 1st reminder is the line only)
+      /* (checklist: the 1st reminder is the line only) - I.now (round 20, point 7, T3: "Add a hand nudge on blocks after 12 seconds
+         of inactivity"): the hand with the 1st reminder too */
+      if(I.now || pvIdleVisual()){ const a = I.at && I.at(); if(a) placeNudge(a); }
       I.busy = true;
       Promise.resolve(typeof I.line === "function" ? I.line() : I.line ? C.say(I.line) : null)
         .then(()=>{ I.busy = false; I.arm(); }, ()=>{}); }, IDLE_MS); };
@@ -9634,6 +9653,7 @@ PVModules.HTO_VSUB = {
     const phases = mode === "practice" ? ["B"] : build ? ["A0", "A", "B"] : ["A0", "B"];
     const BOT = !!d.bot && !tut, right = answer === "mcq" ? "mcq" : answer === "type" ? "pad" : null;   // (round 3, point 6)
     const L = BOT ? HTOS.layoutBot(P, A, { right, closedA: !!build }) : HTOS.layout(P, A, { phases, right, Fmax: tut ? 58 : 60, Fmin: tut ? 56 : 40 }), PH = L.ph;
+    const GB = BOT && mode === "guided";   // (round 20, point 8: G1-G3 - the bot and the whole sum from the start)
     const Wd = HTO.group(sc), TG = HTO.group(Wd); Wd.style.zIndex = "0"; TG.style.transformOrigin = "0 0";
     const T = HTOS.table(TG, P, L, sc), M = T.M;
     const BT = BOT ? HTOS.bot(Wd, L.bot, String(P.a - P.b).length) : null; if(BT) BT.place(L.bx, L.by);
@@ -9653,14 +9673,14 @@ PVModules.HTO_VSUB = {
       mv.push((Q.num ? W.aTo(Q.num.x, Q.num.y, ms) : W.aTo(PH.B.sum.x, PH.B.sum.ys[0], ms)).then(()=>{ W.a.style.zIndex = ""; }));
       if(BT && Q.bot) mv.push(BT.show());
       if(ms){ try{ PVSFX.move(); }catch(e){} } return Promise.all(mv).catch(()=>{}); };
-    const first = phases[0]; go(first, 0);
-    if(S) S.place(PH.A.plus.cx, PH.A.plus.y);
+    const first = GB ? (build ? "BP" : "B") : phases[0]; go(first, 0);
+    if(S){ const pl = (GB ? PH.BP : PH.A).plus; S.place(pl.cx, pl.y); }
     if(pad) pad.place((PH.K || PH.B).right);
     HTOS.intro(Wd, A, PH[first].top);
     const toLocal = el =>{ const c = K.centre(el, sc), k = tgK(); return { x: (c.x - TG._x) / k, y: (c.y - TG._y) / k }; };
     [T.el].concat(W.all()).forEach(e => e.classList.add("pv-hide"));
     const showTable = ()=> K.showTable({ el: T.el });
-    const showWritten = row =>{ K.show(W[row]); if(row === "b") K.show(W.minus); };
+    const showWritten = row =>{ K.show(W[row]); if(row === "b"){ K.show(W.minus); W.b.classList.remove("pvs-dim"); } };
     const showRest = ()=>{ K.show(W.line); K.show(W.q); };
     /* a line that names the three places: each column lights as it is said (File1: its blocks and its head) and its digit in
        the rows named turns yellow (File6); blocks: false - the head only (the second number has no blocks) */
@@ -9681,8 +9701,8 @@ PVModules.HTO_VSUB = {
       regroups: P.steps.filter(s => s.lend).length, latency_ms: Date.now() - state.slideStart });
 
     /* ---------- BUILD (the + box only now - point 4: the table and its number move up for it, back after) ---------- */
-    const plusIn = async ()=>{ await go("A", 480); K.show(S.bar); KINDS.forEach(k => S[k].classList.add("off")); try{ PVSFX.appear(); }catch(e){} await C.wait(320); };
-    const plusOut = async ()=>{ S.bar.classList.add("pv-gone"); stopNudge(); await C.wait(320); await go("A0", 480); };
+    const plusIn = async ()=>{ await go(GB ? "BP" : "A", 480); K.show(S.bar); KINDS.forEach(k => S[k].classList.add("off")); try{ PVSFX.appear(); }catch(e){} await C.wait(320); };
+    const plusOut = async ()=>{ S.bar.classList.add("pv-gone"); stopNudge(); await C.wait(320); await go(GB ? "B" : "A0", GB ? 560 : 480); };
     /* Swiftee's hand presses each + as many times as the digit, in step with its line */
     async function handBuild(){
       const Hd = K.hand(sc);
@@ -9748,19 +9768,37 @@ PVModules.HTO_VSUB = {
         if(d.count) await C.sayNum(j + 1); else await C.wait(380); }
       Hd.off(); setTimeout(()=> Hd.el.remove(), 400); await C.wait(250);
     }
+    /* (round 20, point 5, T1: «पहले इकाइयाँ घटाते हैं, छह में से दो इकाइयाँ हटाते हैं, एक, दो।») the hand takes a block on each
+       counted word of the line itself (data.cues.taps_<k>: when each move starts) - no counting clips */
+    async function handRemoveOn(st){
+      const Hd = K.hand(sc), ts = CU["taps_" + st.k] || []; let chain = Promise.resolve(), n = 0;
+      const one = ()=>{ chain = chain.then(async ()=>{ const b = T.live(st.k).slice(-1)[0]; if(!b || !C.alive() || n >= st.bot) return;
+          await Hd.tap(K.centre(b, sc)); if(!C.alive()) return; T.take(b); n++; if(n >= st.bot) T.calm(st.k);
+          GameBus.emit("pv_block_removed", { slide_id: slide.id, kind: st.k, count: n }); }); };
+      await cue("rm_" + st.k, [], ts.slice(0, st.bot).map(t => [t, one]));
+      await chain; C.guard();
+      while(n < st.bot && C.alive()){ const was = n; one(); await chain; if(n === was) break; }   // (any beat the line did not reach)
+      Hd.off(); setTimeout(()=> Hd.el.remove(), 400); await C.wait(250);
+    }
+    /* the blocks a column gives up: its last st.bot (the hand points at the last) */
+    const targets = st => T.live(st.k).slice(-st.bot).reverse();
     /* the child takes st.bot blocks away - a tap on a block takes THAT block, one per tap (point 12); after the last the column
        takes no more taps. opt.count: each counted aloud. opt.self (practice): a needed exchange is the child's to see - a
        take-away tried first is caught (amber + «एक दहाई के बंडल को इधर लाइए।»), a tap on a block of the next column brings it */
     function removeCol(st, opt){
       return new Promise(res =>{
         const k = st.k; let taken = 0, lent = !(opt.self && st.lend && !st._opened), fin = false, lockT = 0, Z = null, ZL = null;
-        const I = HTOS_idle(C, { line: replay, at: ()=> lent ? T.live(k).slice(-1)[0] : T.live(st.from).slice(-1)[0] });
+        /* (round 20, point 6, T2: "Only the required blocks are tappable") d.only: just the blocks to take away pulse and take taps */
+        T.only = d.only && !opt.self ? { k, list: targets(st) } : null;
+        const next1 = ()=> T.only ? T.only.list.find(b => !b._gone) : T.live(k).slice(-1)[0];
+        /* (round 20, point 7, T3) d.idle1: the hand comes with the 1st reminder */
+        const I = HTOS_idle(C, { line: replay, at: ()=> lent ? next1() : T.live(st.from).slice(-1)[0], now: !!d.idle1 && !opt.self });
         HTO.waiting(C, ()=> !fin, ()=> I.busy);
         T.active = k; T.light(k, true);
         const locked = ()=> lockT > performance.now();
-        const done = ()=>{ fin = true; I.stop(); if(Z) Z.off(); if(ZL) ZL.off(); T.active = null; T.calm(k); if(st.from) T.calm(st.from); res(); };
+        const done = ()=>{ fin = true; I.stop(); if(Z) Z.off(); if(ZL) ZL.off(); T.active = null; T.only = null; T.calm(k); if(st.from) T.calm(st.from); res(); };
         const onBlock = b => safe((async ()=>{
-          if(!C.alive() || fin || I.busy || locked() || !HTO.quiet() || b._gone) return;
+          if(!C.alive() || fin || I.busy || locked() || !HTO.quiet() || b._gone || (T.only && !T.only.list.includes(b))) return;
           lockT = performance.now() + 380; stopNudge();
           if(!lent){                                                     // (practice) too few: bring one over first
             I.busy = true; try{ PVSFX.tap(); }catch(e){} await miss(); T.amber(k); W.amber(k); T.light(st.from, true);
@@ -9851,9 +9889,13 @@ PVModules.HTO_VSUB = {
       if(!st.bot){                                                     // nothing below in this column («शून्य यानी कुछ नहीं»)
         await cue(C.has("zero_" + k) ? "zero_" + k : "none", [[.05, ()=>{ T.light(k, true); W.litD("b", k, true); }], [.985, ()=>{ T.light(k, false); W.litD("b", k, false); }]]);
       } else if(mode === "tut" && hands.includes(k)){
-        await say("rm_" + k); await handRemove(st);
+        if(CU["taps_" + k]) await handRemoveOn(st); else { await say("rm_" + k); await handRemove(st); }
       } else {
-        await sayIf(mode === "practice" ? "go_" + k : "rm_" + k);
+        /* (round 20, point 5, T1: "The hand nudge for removing tens should appear immediately when that step begins, not after 12
+           seconds of inactivity. (Only on this screen.)") d.nudge: the hand on the column's blocks as its line starts - it goes
+           with the first tap */
+        if(mode !== "practice" && (d.nudge || []).includes(k) && C.has("rm_" + k)) await cue("rm_" + k, [], [[.02, ()=>{ const b = targets(st)[0]; if(b) placeNudge(b); }]]);
+        else await sayIf(mode === "practice" ? "go_" + k : "rm_" + k);
         await removeCol(st, { count: !!d.count && mode !== "practice", self: mode === "practice" });
       }
       C.guard(); T.calm(k);
@@ -9880,7 +9922,7 @@ PVModules.HTO_VSUB = {
       await cue("total", [[c[0], ()=>{ T.light("h"); T.beat("h", 120); W.litD("q", "h", true); }], [c[1], ()=>{ T.light("h", false); W.litD("q", "h", false); T.light("t"); T.beat("t", 80); W.litD("q", "t", true); }],
                           [c[2], ()=>{ T.light("t", false); W.litD("q", "t", false); T.light("o"); T.beat("o", 60); W.litD("q", "o", true); }],
                           [c[3], ()=>{ T.light("o", false); W.unlit(); W.lit("q", true); K.pop(W.q); }], [.99, ()=>{ T.unlit(); W.unlit(); }]]);
-      T.unlit(); W.unlit(); W.q.classList.add("pvs-done");
+      T.unlit(); W.unlit();   // (round 20, point 1: no green here - each digit was green as it was put in)
       if(C.has("rule")) await say("rule");
       GameBus.emit("hto_sub_demo_done", { slide_id: slide.id, a: d.a, b: d.b });
       /* (round 4, point 2) the → comes last: the page shrinks above it first */
@@ -9911,9 +9953,9 @@ PVModules.HTO_VSUB = {
           /* (round 4, point 6) the cell breaks and its number flies into the bot's answer boxes */
           /* (round 5, point 4) the battery goes into the bot first and breaks inside; the digits come out of its screen */
           if(BT){ const p = await BT.feed(o, sc), src = K.add(sc, "i", "vb-src", "left:" + K.px(p.x) + ";top:" + K.px(p.y) + ";font-size:56px");
-            await HTOS.flyDigits(sc, src, P.a - P.b, W, (k, v)=> W.set(k, v)); src.remove(); W.q.classList.add("pvs-done"); K.pop(W.q);
+            await HTOS.flyDigits(sc, src, P.a - P.b, W, (k, v)=> W.set(k, v)); src.remove(); W.done(); K.pop(W.q);
             await BT.charge(BT.cells, K.centre(W.q, sc), sc); }
-          else { HTOS.fill(C, W, P); W.q.classList.add("pvs-done"); }
+          else { HTOS.fill(C, W, P); W.done(); }
           solved(!C.late); await C.wait(300); },
         ladder: async (n, Mq)=>{
           if(n === 1){ await wr1(); Mq.reask = wr1; }
@@ -9921,7 +9963,7 @@ PVModules.HTO_VSUB = {
           else { Mq.lock(); Mq.right.classList.add("pvs-reveal"); const rv = ()=> say("reveal"); await rv(); Mq.reask = rv; } } });
     }
     async function finishPractice(){
-      W.q.classList.add("pvs-done"); K.pop(W.q);
+      W.done(); K.pop(W.q);
       const first = wrongs === 0; C.late = !first;
       recordResult(slide, first); solved(first);
       try{ XAPI.send("question_answered", { slide_id: slide.id, type: slide.type, phase: slide.phase }, { is_correct: true, attempt: wrongs + 1, score: first ? 1 : 0, response: String(P.a - P.b) }); }catch(e){}
@@ -9933,10 +9975,56 @@ PVModules.HTO_VSUB = {
     }
 
     /* ---------- the page ---------- */
+    /* (round 20, point 4: "full screen message" - "first show both numbers that need to be subtracted (with the message VO); then the
+       below number is wiped/removed, and the top number remains, for which the blocks are made in the table") the sum big in the
+       middle of the card (a, −, b and the line), the line «… में से … घटाना है।» lighting each number as it is said; then the
+       second number, its minus and the line wipe away and the first shrinks to its place over the table - the page goes on there */
+    async function task(){
+      const F0 = 100, S0 = HTOS.sumOf(F0, false), bh0 = S0.bh, top0 = A.cy - (bh0 / 2 + S0.p1 + S0.p2 / 2) / 2;
+      const ys0 = S0.ys(top0 + bh0 / 2), x0 = A.cx - (S0.dw - 1.05 * F0) / 2;
+      const W0 = HTOS.written(Wd, P, { x: x0, ys: ys0, F: F0 }); W0.q.remove();
+      const parts = [W0.a, W0.minus, W0.b, W0.line]; parts.forEach(e => e.classList.add("pv-hide", "pvs-task"));
+      const ab = CU.ab_task, off = ab ? Math.min(.985, (ab[3] != null ? ab[3] : .6) + .03) : .6;
+      const lights = ab ? [[ab[0], ()=> W0.lit("a", true)], [ab[1], ()=>{ W0.lit("a", false); W0.lit("b", true); }], [off, ()=> W0.lit("b", false)]] : [];
+      await cue("task", lights, [[.02, ()=> parts.forEach(e => K.show(e))]]);
+      parts.forEach(e => K.show(e)); W0.unlit(); C.guard(); await C.wait(300);
+      /* the wipe, left to right: the second number, its minus and the line go */
+      try{ PVSFX.move(); }catch(e){}
+      const wipe = [W0.minus, W0.b, W0.line];
+      if(!K.reduce()) await Promise.all(wipe.map((e, i)=> e.animate([{ clipPath: "inset(0 0 0 0)", opacity: 1 }, { clipPath: "inset(0 0 0 100%)", opacity: .3 }],
+        { duration: 560, delay: i * 70, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" }).finished.catch(()=>{})));
+      wipe.forEach(e => e.remove()); C.guard(); await C.wait(150);
+      /* the first number to its place over the table, where the page's own first number takes over */
+      const Q = PH[first], k = L.F / F0, tx = Q.num ? Q.num.x : W.a._x, ty = Q.num ? Q.num.y - W.bh / 2 : W.a._y;
+      showTable(); try{ PVSFX.move(); }catch(e){}
+      if(!K.reduce()){ W0.a.style.transformOrigin = "0 0";
+        await W0.a.animate([{ translate: "0 0", scale: "1" }, { translate: K.px(tx - W0.a._x) + " " + K.px(ty - W0.a._y), scale: String(k) }],
+          { duration: 680, easing: "cubic-bezier(.45,.05,.35,1)", fill: "forwards" }).finished.catch(()=>{}); }
+      W.a.classList.remove("pv-hide"); W0.a.remove(); C.guard(); await C.wait(200);
+    }
+
     K.run(C, async ()=>{
       await C.wait(200);
+      /* 0 (round 20, point 4) the tutorials open on the whole task */
+      if(mode === "tut" && C.has("task")) await task();
       /* 1 the first number, above the table */
-      if(build){
+      if(GB){
+        /* (round 20, point 8) the bot holds the whole sum from the start; the table beside it (G3: already built), no number over it */
+        const up = ()=>{ showTable(); if(!build && !T.all().length) T.put(d.a); showWritten("a"); showWritten("b"); showRest(); };
+        await cueIf("prompt", [], [[.05, up]]); up(); C.guard();
+        await HTOS.closeBand(C, Wd); C.guard();
+        if(build){
+          /* (round 20, point 9, G1: "Display the subtraction expression (469 − 215) on screen, then fade 215 when the child needs to
+             create the required blocks") - it comes back as «… दो सौ पंद्रह घटाते हैं» is said */
+          const dim = ()=>{ if(d.dimB) W.b.classList.add("pvs-dim"); };
+          await cueIf("build", [], [[.02, dim]]); dim();
+          await plusIn(); C.guard();
+          await childBuild();
+          C.guard(); await plusOut(); C.guard();
+          GameBus.emit("hto_sub_built", { slide_id: slide.id, n: d.a });
+          if(C.has("built")) await cue("built", [[.3, ()=> KINDS.forEach(k => T.beat(k, 40))]]);
+        }
+      } else if(build){
         if(mode === "tut"){
           await cueIf("intro", [], [[.12, ()=>{ showTable(); showWritten("a"); }]]);
           showTable(); showWritten("a");
@@ -10063,7 +10151,7 @@ PVModules.HTO_VFIX = {
     async function finish(){
       fin = true; I.stop();
       for(const st of P.steps) if(st.lend){ W.litD("a", st.k, true); T.amber(st.k); await W.exchange(st, true); await C.wait(250); W.litD("a", st.k, false); }
-      W.q.classList.add("pvs-done"); K.pop(W.q);
+      W.done(); K.pop(W.q);
       recordResult(slide, wrongs === 0);
       GameBus.emit("hto_sub_solved", { slide_id: slide.id, phase: slide.phase, value: wrongs === 0, first_try: wrongs === 0, regroups: P.steps.filter(s => s.lend).length,
         latency_ms: Date.now() - state.slideStart });
@@ -10331,7 +10419,11 @@ PVModules.HTO_ROCKET = {
        band), the place words sit just over the digits; the first exchange lifts them by LIFT and the panel grows up with them */
     /* (round 6, point 5: "in game part the label are touching the number, increase little space") HH is the place word's real
        height (its pill is 1.7em of max(18, .36 F) px - it was taken as 22 and the digits sat on it); 16 px clear under it */
-    const F = 58, SU = HTOS.sumOf(F), PT = 184, HH = Math.ceil(Math.max(18, F * .36) * 1.7), LIFT = 50, HY = PT + 18, y0 = HY + HH + 16 + SU.bh / 2;
+    /* (round 20, point 14, P6: "when the borrow animation shows, the borrowed number is hidden behind the labels (इकाई, दहाई,
+       सैकड़ा)") LIFT is what the highest stack of marks over a digit needs: P6's tens get two (1, then 11) - a mark is 1.3 em of
+       .56 F with a .1 em gap, 16 px were already clear under the words */
+    const MK = Math.max(1, ...KINDS.map(k => P.steps.filter(st => st.lend && (st.k === k || st.from === k)).length));
+    const F = 58, SU = HTOS.sumOf(F), PT = 184, HH = Math.ceil(Math.max(18, F * .36) * 1.7), LIFT = MK > 1 ? Math.ceil(.56 * F * (1.4 * MK + .04) - 16 + 8) : 50, HY = PT + 18, y0 = HY + HH + 16 + SU.bh / 2;
     const panel = K.add(sc, "div", "rk-panel rk2-panel"); K.setXY(panel, 430, PT);
     const W = HTOS.written(sc, P, { x: 660 - SU.dw / 2 + SU.lead / 2, ys: SU.ys(y0), F, heads: true });
     const hx = W.heads._x; K.setXY(W.heads, hx, HY);
@@ -10345,11 +10437,19 @@ PVModules.HTO_ROCKET = {
     W.all().concat([panel]).forEach(e => e.classList.add("pv-hide"));
     let exch = false, Mq = null;
     const think = ()=> V.cue("wr1", [[.1, ()=> K.beat([W.a, W.b], 120)]]);
+    /* the borrowing shown on the sum (the 2nd try) - (round 20, point 13, P5: "no borrow numbers, so there is no need to increase the
+       panel/table size on the 2nd wrong attempt") the panel grows only when there is a borrow to show */
+    const showEx = async ()=>{ if(exch) return; exch = true; if(P.steps.some(st => st.lend)) await room();
+      for(const st of P.steps) if(st.lend){ W.litD("a", st.k, true); W.amber(st.k); await W.exchange(st, true); await C.wait(300); W.litD("a", st.k, false); } };
     const h2 = async ()=>{
-      if(!exch){ exch = true; await room(); for(const st of P.steps) if(st.lend){ W.litD("a", st.k, true); W.amber(st.k); await W.exchange(st, true); await C.wait(300); W.litD("a", st.k, false); } }
-      const c = CU.h2 || [.2, .4, .62];
-      await V.cue("h2", [[c[0], ()=>{ W.unlit(); ["a", "b"].forEach(r => W.litD(r, "h", true)); }], [c[1], ()=>{ W.unlit(); ["a", "b"].forEach(r => W.litD(r, "t", true)); }],
-                         [c[2], ()=>{ W.unlit(); ["a", "b"].forEach(r => W.litD(r, "o", true)); }], [.985, ()=> W.unlit()]]);
+      await showEx();
+      /* (round 20, the user's follow-up: the 2nd try says the take-away column by column - «दो में से एक इकाई घटाने पर एक इकाई
+         बचती है। तेरह में से सात दहाइयाँ … । सात में से तीन सैकड़े …») each sentence lights its column: the top digit (its borrowed
+         value when it has one) as X is said, the lower digit as Y is said. cues.h2 = [[column, X, Y], ...] in the line's order */
+      const c = CU.h2, S = Array.isArray(c) && Array.isArray(c[0]) ? c : null;
+      const at = S ? S.flatMap(([k, x, y]) => [[x, ()=>{ W.unlit(); W.litD("a", k, true); }], [y, ()=> W.litD("b", k, true)]])
+                   : ["h", "t", "o"].map((k, i) => [(c || [.2, .4, .62])[i], ()=>{ W.unlit(); ["a", "b"].forEach(r => W.litD(r, k, true)); }]);
+      await V.cue("h2", at.concat([[.985, ()=> W.unlit()]]));
       W.unlit(); };
     const puffs = (n, y, big)=>{ for(let i = 0; i < n; i++){ const p = K.add(sc, "i", "rk-smoke rk2-smoke");
       K.setXY(p, RX + RW / 2 - 35 + (i - (n - 1) / 2) * (big ? 34 : 18), y + (i % 2) * 10); p.style.animationDelay = (i * .06) + "s"; if(big) p.style.setProperty("--s", "2.8"); setTimeout(()=> p.remove(), 2300); } };
@@ -10401,7 +10501,7 @@ PVModules.HTO_ROCKET = {
                               { rotation: 4, x: 3, duration: .07 }, { rotation: -2, x: -1, duration: .07 }, { rotation: 0, x: 0, duration: .08 }], ease: "sine.inOut" }); };
     /* the right can: its number into the answer (point 5), then the can into the rocket - the fuel goes in, the rocket lights up */
     const fuel = async can =>{
-      await HTOS.flyDigits(sc, can.querySelector(".rk-num") || can, P.a - P.b, W, (k, v)=> W.set(k, v)); W.q.classList.add("pvs-done"); K.pop(W.q);
+      await HTOS.flyDigits(sc, can.querySelector(".rk-num") || can, P.a - P.b, W, (k, v)=> W.set(k, v)); W.done(); K.pop(W.q);
       const a = K.centre(can, sc), b = K.centre(rk.querySelector(".rk2-inlet"), sc), f = can.cloneNode(true);
       f.classList.add("rk-fly"); f.classList.remove("mq-opt", "correct", "pvs-reveal", "hint-on"); sc.appendChild(f);
       const w = can.offsetWidth, h = can.offsetHeight; f.style.width = K.px(w); f.style.height = K.px(h); K.setXY(f, a.x - w / 2, a.y - h / 2);
@@ -10570,9 +10670,8 @@ PVModules.HTO_ROCKET = {
    सीखेंगे). No children, no blocks.
    It restarts with the greeting, plays once, no sounds. Art: assets/codex/cover_board.webp (codex.md) when it exists, else the
    board drawn in style.css (.cw-*).
-   (round 13: "if needed add a character there it feels bit empty (only if it will look good)") the boy (assets/cover25/boy.webp)
-   at the card's right edge, cut by its foot, turned to the board with an open hand: he rises in as the board starts, breathes,
-   and hops once when the answer is done. Swiftie keeps the left corner. */
+   (round 20, point 3: "Remove the dotted vertical rectangles behind the numbers" · "The boy character is not required, as it is not
+   used anywhere else in the HTML") no column bands and no boy (round 13 had added him). Swiftie keeps the left corner. */
 (function(){
   const hero=CARD.landing_hero,gate=$("startGate");
   if(!hero||hero.kind!=="hto_write"||!gate||typeof gsap==="undefined"||typeof HTOS==="undefined")return;
@@ -10587,8 +10686,6 @@ PVModules.HTO_ROCKET = {
     '<path d="M44 296q36-24 72 0M62 280v-4M98 280v-4"/><path d="M612 292h40M612 306h40"/></g></svg>';
   scene.innerHTML=art?'<img class="cb-art" src="'+ART+'" alt="">':'<i class="cw-board">'+DOODLE+'</i><i class="cw-tray"><b class="cw-chalk"></b><b class="cw-chalk cw-chalk2"></b><b class="cw-duster"></b></i>';
   card.insertBefore(scene,card.firstChild);
-  const KID="assets/cover25/boy.webp",kid=has(KID)?K.add(scene,"img","cw-kid"):null;
-  if(kid){kid.src=KID;kid.alt="";kid.draggable=false;}
   /* the sum's own layer: the pages' stage rules (.pv-stage: its children absolutely placed) at the scene's size */
   const stg=K.add(scene,"div","pv-stage cw-sum");
   /* scene px (1213 x 630): the title over y 29-118; the board's face x 270-943, y 136-466; the Play button a circle at
@@ -10598,7 +10695,7 @@ PVModules.HTO_ROCKET = {
   const A=+hero.a||452,B=+hero.b||128,P=HTOS.plan(A,B),F=50,SU=HTOS.sumOf(F),ROWTOP=200;
   const x=606-SU.dw/2+SU.lead/2,ys=SU.ys(ROWTOP+SU.bh/2);
   const KS=["h","t","o"],ans=k=>P.step(k).ans;
-  let W=null,bands=[],tl=null,finished=false;
+  let W=null,tl=null,finished=false;
   const built=()=>{finished=true;if(!window.__sgCoverBuilt){window.__sgCoverBuilt=true;document.dispatchEvent(new Event("sg-cover-built"));}};
   /* the borrowed ten: a "+10" chip from the lender's new value over to the borrower (Wr.carry without its sounds) */
   const carry=(from,to)=>{const at=d=>({x:(d.parentElement._x||0)+d.offsetLeft+d.offsetWidth/2,y:(d.parentElement._y||0)+d.offsetTop});
@@ -10614,10 +10711,7 @@ PVModules.HTO_ROCKET = {
   function build(){
     if(tl)tl.kill();
     if(W)W.all().forEach(e=>e.remove());
-    bands.forEach(b=>b.remove());stg.querySelectorAll(".pvs-ten,.cb-glint").forEach(e=>e.remove());
-    /* the three columns, behind the digits: they light as "तीन अंकों" is said, and stay faintly as the columns */
-    const top=ROWTOP-F-6,bot=ys[2]+SU.bh/2+6;
-    bands=KS.map((k,i)=>K.add(stg,"i","cw-col","left:"+K.px(x+i*(SU.bw+SU.gap)-1)+";top:"+K.px(top)+";width:"+K.px(SU.bw+2)+";height:"+K.px(bot-top)));
+    stg.querySelectorAll(".pvs-ten,.cb-glint").forEach(e=>e.remove());
     W=HTOS.written(stg,P,{x,ys,F,heads:false});
     const da=KS.map(k=>W.box("a",k)),db=KS.map(k=>W.box("b",k)).filter(e=>e&&!e.classList.contains("pvs-blank"));
     /* side by side first: the rows start shifted to one line across the board (HY), and glide to their places in the sum */
@@ -10625,12 +10719,10 @@ PVModules.HTO_ROCKET = {
     const off={a:{x:aL-x,y:HY-ys[0]},b:{x:bL-x,y:HY-ys[1]},m:{x:mL-(x-F*1.02),y:HY-ys[1]}};
     gsap.set(W.a,off.a);gsap.set(W.b,off.b);gsap.set(W.minus,off.m);
     gsap.set(da,{opacity:0,y:-46});gsap.set(db,{opacity:0,scale:.4});gsap.set([W.minus,W.q],{opacity:0});
-    gsap.set(W.line,{scaleX:0,transformOrigin:"0% 50%"});gsap.set(bands,{opacity:0});
-    if(kid)gsap.set(kid,{y:90,opacity:0});
+    gsap.set(W.line,{scaleX:0,transformOrigin:"0% 50%"});
     finished=false;
     tl=gsap.timeline({paused:true,onComplete:built});scene._coverTimeline=tl;
     /* "नमस्ते दोस्तों": 452; "मैं हूँ स्विफ्टी": − 128 beside it */
-    if(kid)tl.to(kid,{y:0,opacity:1,duration:.7,ease:"back.out(1.5)"},.1);
     da.forEach((d,i)=>tl.to(d,{opacity:1,y:0,duration:.55,ease:"bounce.out"},.45+i*.16));
     tl.to(W.minus,{opacity:1,duration:.3},2.1);
     db.forEach((d,i)=>tl.to(d,{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},2.3+i*.14));
@@ -10639,11 +10731,10 @@ PVModules.HTO_ROCKET = {
       if(e&&!e.classList.contains("pvs-blank"))tl.to(e,{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t+.1);});
     /* "घटाव" (5.23 s): the minus nods */
     tl.to(W.minus,{scale:1.35,duration:.16,yoyo:true,repeat:1,ease:"power1.out"},5.25);
-    /* "ऊपर-नीचे लिखकर" (7.16 s): the first number up, the second UNDER it - digit under digit - and the columns appear */
+    /* "ऊपर-नीचे लिखकर" (7.16 s): the first number up, the second UNDER it - digit under digit */
     tl.to(W.a,{x:0,y:0,duration:.55,ease:"power2.inOut"},7.05)
       .to(W.b,{keyframes:[{y:off.b.y*.4+40,duration:.3,ease:"power1.out"},{x:0,y:0,duration:.45,ease:"power2.inOut"}]},7.15)
       .to(W.minus,{x:0,y:0,duration:.6,ease:"power2.inOut"},7.2);
-    bands.forEach((b,i)=>tl.to(b,{opacity:1,duration:.2},7.6+i*.12).to(b,{opacity:.5,duration:.45},8.0+i*.12));
     tl.to(W.line,{scaleX:1,duration:.35,ease:"power2.out"},7.9).to(W.q,{opacity:1,duration:.3},8.1);
     /* "घटाना" (8.25 s): a column that cannot subtract borrows a ten - cut, "+10" across, cut - then the answer, ones first */
     let t=8.3;
@@ -10651,14 +10742,12 @@ PVModules.HTO_ROCKET = {
       tl.call(()=>W.amber(st.k),null,t).call(()=>W.mark(st.from,st.fromTop,true),null,t+.15)
         .call(()=>carry(st.from,st.k),null,t+.6).call(()=>W.mark(st.k,st.top,true),null,t+1.05);t+=1.35;});
     ["o","t","h"].forEach((k,i)=>tl.call(()=>W.set(k,ans(k)),null,t+i*.27));
-    tl.call(()=>{W.q.classList.add("pvs-done");K.pop(W.q);burst();},null,t+.95).to({},{duration:.35},t+.95);
-    if(kid)tl.to(kid,{keyframes:[{y:-18,duration:.2,ease:"power2.out"},{y:0,duration:.45,ease:"bounce.out"}]},t+1.0);
+    tl.call(()=>{W.done();K.pop(W.q);burst();},null,t+.95).to({},{duration:.35},t+.95);
   }
   /* reduced motion: the finished board at once */
-  const final=()=>{if(tl)tl.kill();gsap.set([W.a,W.b,W.minus],{x:0,y:0});gsap.set(bands.concat([W.minus,W.q],KS.map(k=>W.box("a",k)),KS.map(k=>W.box("b",k)).filter(e=>e&&!e.classList.contains("pvs-blank"))),{opacity:1,y:0,scale:1});
-    gsap.set(bands,{opacity:.5});gsap.set(W.line,{scaleX:1});
-    if(kid)gsap.set(kid,{y:0,opacity:1});
-    P.steps.filter(st=>st.lend).forEach(st=>{W.mark(st.from,st.fromTop);W.mark(st.k,st.top);});KS.forEach(k=>W.set(k,ans(k)));W.q.classList.add("pvs-done");built();};
+  const final=()=>{if(tl)tl.kill();gsap.set([W.a,W.b,W.minus],{x:0,y:0});gsap.set([W.minus,W.q].concat(KS.map(k=>W.box("a",k)),KS.map(k=>W.box("b",k)).filter(e=>e&&!e.classList.contains("pvs-blank"))),{opacity:1,y:0,scale:1});
+    gsap.set(W.line,{scaleX:1});
+    P.steps.filter(st=>st.lend).forEach(st=>{W.mark(st.from,st.fromTop);W.mark(st.k,st.top);});KS.forEach(k=>W.set(k,ans(k)));W.done();built();};
   build();
   let restart=false;
   document.addEventListener("sg-greeting-start",()=>{if(!finished)restart=true;});

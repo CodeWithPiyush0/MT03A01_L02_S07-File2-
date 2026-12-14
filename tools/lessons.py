@@ -60,75 +60,92 @@ NOPE = vo("vo_vs_nope", "अभी इसकी ज़रूरत नहीं 
 
 slides = []
 
-# ======== deck page 3 - Tutorial 1: 386 - 152 (no regrouping) ========
+# ======== deck page 3 - Tutorial 1: 286 - 152 (no regrouping) - round 20, point 5: 386 -> 286 ========
 slides.append({
     "id": "T1", "phase": "tutorial", "eis": "enactive", "type": "HTO_VSUB", "prompt_hi": "",
     "audio": {
-        "intro": vo("vo_t1_intro", "पहले ब्लॉक्स की सहायता से तीन सौ छियासी बनाते हैं।"),
-        "digits": vo("vo_t1_digits", "तीन सौ छियासी में तीन सैकड़े, आठ दहाइयाँ और छह इकाइयाँ हैं।"),
-        "build_h": vo("vo_t1_build_h", "यहाँ तीन सैकड़े रखते हैं।"),
+        # (round 20, point 4: "full screen message" - the sum first, with this line; then the lower number is wiped away)
+        "task": vo("vo_t1_task", "दो सौ छियासी में से एक सौ बावन घटाना है। इसे घटाना सीखते हैं।"),
+        "intro": vo("vo_t1_intro", "पहले ब्लॉक्स की सहायता से दो सौ छियासी बनाते हैं।"),
+        "digits": vo("vo_t1_digits", "दो सौ छियासी में दो सैकड़े, आठ दहाइयाँ और छह इकाइयाँ हैं।"),
+        "build_h": vo("vo_t1_build_h", "यहाँ दो सैकड़े रखते हैं।"),
         "build_t": vo("vo_t1_build_t", "आठ दहाई के लिए आठ डंडे रखते हैं।"),
         "build_o": vo("vo_t1_build_o", "और छह इकाई के लिए छह घन रखते हैं।"),
-        "built": vo("vo_t1_built", "यह हमने ब्लॉक्स से संख्या तीन सौ छियासी बना ली।"),
-        "sub": vo("vo_t1_sub", "अब तीन सौ छियासी में से एक सौ बावन घटाते हैं। एक सौ बावन में, एक सैकड़ा, पाँच दहाइयाँ और दो इकाइयाँ होती हैं।"),
-        "rm_o": vo("vo_t1_rm_o", "पहले इकाइयाँ घटाते हैं।"),
+        "built": vo("vo_t1_built", "यह हमने ब्लॉक्स से संख्या दो सौ छियासी बना ली।"),
+        "sub": vo("vo_t1_sub", "अब दो सौ छियासी में से एक सौ बावन घटाते हैं। एक सौ बावन में, एक सैकड़ा, पाँच दहाइयाँ और दो इकाइयाँ होती हैं।"),
+        # (round 20, point 5: "Add the highlighted text") Swiftie's hand takes the two ones away on «एक» and «दो» (data.tapw)
+        "rm_o": vo("vo_t1_rm_o", "पहले इकाइयाँ घटाते हैं, छह में से दो इकाइयाँ हटाते हैं, एक, दो।"),
         "left_o": vo("vo_t1_left_o", "छह इकाइयों में से दो इकाइयाँ हटाने पर बचीं, चार इकाइयाँ।"),
         "rm_t": vo("vo_t1_rm_t", "अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ हटाइए।"),
-        "rm_h": vo("vo_t1_rm_h", "तीन सैकड़ों में से एक सैकड़ा हटाइए।"),
-        "total": vo("vo_t1_total", "तीन सौ छियासी में से एक सौ बावन घटाने पर हमें मिले, दो सैकड़े, तीन दहाई और चार इकाई, यानी दो सौ चौंतीस।")},
-    "lit": {"intro": [["तीन सौ छियासी", "a"]], "built": [["तीन सौ छियासी", "a"]]},
-    "data": {"a": 386, "b": 152, "mode": "tut", "build": "hand", "hand": ["o"], "count": True, "count_clips": COUNT}})
+        "left_t": vo("vo_t1_left_t", "आठ में से पाँच दहाइयाँ हटाने पर बचीं, तीन दहाइयाँ।"),    # (round 20, point 5 - CHANGES.md R1: after the tens)
+        "rm_h": vo("vo_t1_rm_h", "दो सैकड़ों में से एक सैकड़ा हटाइए।"),
+        "left_h": vo("vo_t1_left_h", "दो में से एक सैकड़ा हटाने पर बचा, एक सैकड़ा।"),            # (round 20, point 5 - R1: after the hundreds)
+        "total": vo("vo_t1_total", "दो सौ छियासी में से एक सौ बावन घटाने पर हमें मिले, एक सैकड़ा, तीन दहाई और चार इकाई, यानी एक सौ चौंतीस।")},
+    "lit": {"intro": [["दो सौ छियासी", "a"]], "built": [["दो सौ छियासी", "a"]]},
+    # nudge: (round 20, point 5: "The hand nudge for removing tens should appear immediately when that step begins ... Only on
+    # this screen") the hand on the tens as their step starts; tapw: the words the hand takes each block on
+    "data": {"a": 286, "b": 152, "mode": "tut", "build": "hand", "hand": ["o"], "count": True, "count_clips": COUNT,
+             "nudge": ["t"], "tapw": {"o": ["एक, दो", "दो।"]}}})
 
-# ======== deck page 4 - Tutorial 2: 352 - 226 (break a दहाई) - D1 ========
+# ======== deck page 4 - Tutorial 2: 372 - 226 (break a दहाई) - D1; round 20, point 6: 352 -> 372 ========
 slides.append({
     "id": "T2", "phase": "tutorial", "eis": "enactive", "type": "HTO_VSUB", "prompt_hi": "",
     "audio": {
-        "intro": vo("vo_t2_intro", "पहले ब्लॉक्स की सहायता से तीन सौ बावन बनाते हैं।"),
-        "built": vo("vo_t2_built", "यह हमने ब्लॉक्स से संख्या तीन सौ बावन बना ली।"),
-        "sub": vo("vo_t2_sub", "अब तीन सौ बावन में से दो सौ छब्बीस घटाते हैं। दो सौ छब्बीस में दो सैकड़े, दो दहाई और छह इकाई हैं।"),
+        "task": vo("vo_t2_task", "तीन सौ बहत्तर में से दो सौ छब्बीस घटाना है। इसे घटाते हैं।"),
+        # (round 20, point 6: "The child adds the numbers (no auto-build)") T3's lines, with T2's number
+        "intro": vo("vo_t2_intro", "अब आप ब्लॉक्स की सहायता से तीन सौ बहत्तर बनाइए।"),
+        "build": vo("vo_t2_build", "पहले तीन सैकड़े, फिर सात दहाइयाँ और दो इकाइयाँ रखिए।"),
+        "built": vo("vo_t2_built", "बहुत बढ़िया! आपने ब्लॉक्स से तीन सौ बहत्तर बना लिया।"),
+        "sub": vo("vo_t2_sub", "अब तीन सौ बहत्तर में से दो सौ छब्बीस घटाते हैं। दो सौ छब्बीस में दो सैकड़े, दो दहाई और छह इकाई हैं।"),
         "cant_o": vo("vo_t2_cant_o", "पहले इकाइयाँ घटाते हैं। दो इकाई में से छह इकाई नहीं घटाई जा सकतीं, चूँकि छह बड़ी संख्या है और दो छोटी।"),
         "open_o": vo("vo_t2_open_o", "तो हम एक दहाई को यहाँ लाएँगे और इसको इकाइयों में तोड़ेंगे। अब ये एक दहाई, दस इकाई में बदल गई।"),
         "now_o": vo("vo_t2_now_o", "अब यहाँ बारह इकाइयाँ हो गईं।"),
         "rm_o": vo("vo_t2_rm_o", "अब इनमें से छह इकाइयाँ हटाते हैं।"),
         "left_o": vo("vo_t2_left_o", "बचीं छह इकाइयाँ।"),
-        "rm_t": vo("vo_t2_rm_t", "अब आप चार दहाइयों में से दो दहाइयाँ हटाइए।"),
+        "rm_t": vo("vo_t2_rm_t", "अब आप छह दहाइयों में से दो दहाइयाँ हटाइए।"),      # (round 20, point 6 - CHANGES.md R2: 7 - 1 = 6 tens)
         "rm_h": vo("vo_t2_rm_h", "तीन सैकड़ों में से दो सैकड़े हटाइए।"),
-        "total": vo("vo_t2_total", "तीन सौ बावन में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, दो दहाई और छह इकाई, यानी एक सौ छब्बीस।"),
+        "total": vo("vo_t2_total", "तीन सौ बहत्तर में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, चार दहाई और छह इकाई, यानी एक सौ छियालीस।"),
         "rule": vo("vo_t2_rule", "जब ऊपर कम हों, तो बगल वाले बड़े खाने से एक लाकर तोड़ते हैं — इसे पुनः समूहन कहते हैं।")},
     # (round 3, point 2: "when it says jab upper kam ho … highlight the number") ऊपर 2 < नीचे 6 (amber); the दहाई that gave one
-    # (5 -> 4) and its column; the ones it became (12) and their column
-    "lit": {"intro": [["तीन सौ बावन", "a"]], "built": [["तीन सौ बावन", "a"]],
+    # (7 -> 6) and its column; the ones it became (12) and their column
+    "lit": {"intro": [["तीन सौ बहत्तर", "a"]], "built": [["तीन सौ बहत्तर", "a"]],
             "rule": [["जब ऊपर कम हों", "a.o.old!"], ["जब ऊपर कम हों", "b.o!"], ["बगल वाले बड़े खाने से एक लाकर", "a.t"],
                      ["बगल वाले बड़े खाने से एक लाकर", "col.t"], ["तोड़ते हैं", "a.o"], ["तोड़ते हैं", "col.o"]]},
-    "data": {"a": 352, "b": 226, "mode": "tut", "build": "hand", "hand": ["o"], "count": True, "count_clips": COUNT}})
+    # (round 20, point 6: "Remove the counting VO while subtracting" · "Only the required blocks are tappable")
+    "data": {"a": 372, "b": 226, "mode": "tut", "build": "child", "hand": ["o"], "count": False, "only": True}})
 
-# ======== deck page 5 - Tutorial 3: 426 - 153 (break a सैकड़ा) ========
+# ======== deck page 5 - Tutorial 3: 439 - 166 (break a सैकड़ा) - round 20, point 7: 426 -> 439, 153 -> 166 ========
 slides.append({
     "id": "T3", "phase": "tutorial", "eis": "enactive", "type": "HTO_VSUB", "prompt_hi": "",
     "audio": {
-        "intro": vo("vo_t3_intro", "अब आप ब्लॉक्स की सहायता से चार सौ छब्बीस बनाइए।"),
-        "build": vo("vo_t3_build", "पहले चार सैकड़े, फिर दो दहाइयाँ और छह इकाइयाँ रखिए।"),
-        "built": vo("vo_t3_built", "बहुत बढ़िया! आपने ब्लॉक्स से चार सौ छब्बीस बना लिया।"),
-        "sub": vo("vo_t3_sub", "अब चार सौ छब्बीस में से एक सौ तिरपन घटाते हैं। एक सौ तिरपन में एक सैकड़ा, पाँच दहाइयाँ और तीन इकाइयाँ हैं।"),
-        "rm_o": vo("vo_t3_rm_o", "पहले इकाइयाँ घटाइए। छह इकाइयों में से तीन इकाइयाँ हटाइए।"),
+        "task": vo("vo_t3_task", "चार सौ उनतालीस में से एक सौ छियासठ घटाना है। इसे घटाते हैं।"),
+        "intro": vo("vo_t3_intro", "अब आप ब्लॉक्स की सहायता से चार सौ उनतालीस बनाइए।"),
+        "build": vo("vo_t3_build", "पहले चार सैकड़े, फिर तीन दहाइयाँ और नौ इकाइयाँ रखिए।"),
+        "built": vo("vo_t3_built", "बहुत बढ़िया! आपने ब्लॉक्स से चार सौ उनतालीस बना लिया।"),
+        "sub": vo("vo_t3_sub", "अब चार सौ उनतालीस में से एक सौ छियासठ घटाते हैं। एक सौ छियासठ में एक सैकड़ा, छह दहाइयाँ और छह इकाइयाँ हैं।"),
+        "rm_o": vo("vo_t3_rm_o", "पहले इकाइयाँ घटाइए। नौ इकाइयों में से छह इकाइयाँ हटाइए।"),
         "left_o": vo("vo_t3_left_o", "अब तीन इकाइयाँ बचीं।"),
-        "cant_t": vo("vo_t3_cant_t", "अब दहाइयाँ घटाते हैं। दो दहाइयों में से पाँच दहाइयाँ नहीं घटा सकते।"),
+        "cant_t": vo("vo_t3_cant_t", "अब दहाइयाँ घटाते हैं। तीन दहाइयों में से छह दहाइयाँ नहीं घटा सकते।"),
         "open_t": vo("vo_t3_open_t", "इसलिए एक सैकड़ा लेकर उसे दस दहाइयों में बदलते हैं।"),
-        "now_t": vo("vo_t3_now_t", "अब बारह दहाइयाँ हो गईं।"),
-        "rm_t": vo("vo_t3_rm_t", "अब आप बारह दहाइयों में से पाँच दहाइयाँ हटाइए।"),
+        "now_t": vo("vo_t3_now_t", "अब तेरह दहाइयाँ हो गईं।"),
+        "rm_t": vo("vo_t3_rm_t", "अब आप तेरह दहाइयों में से छह दहाइयाँ हटाइए।"),
         "left_t": vo("vo_t3_left_t", "सात दहाइयाँ बचीं।"),
         "rm_h": vo("vo_t3_rm_h", "फिर तीन सैकड़ों में से एक सैकड़ा हटाइए।"),
         "left_h": vo("vo_t3_left_h", "दो सैकड़े बचे।"),
-        "total": vo("vo_t3_total", "चार सौ छब्बीस में से एक सौ तिरपन घटाने पर दो सैकड़े, सात दहाइयाँ और तीन इकाइयाँ बचीं। यानी दो सौ तिहत्तर।")},
-    "lit": {"intro": [["चार सौ छब्बीस", "a"]], "built": [["चार सौ छब्बीस", "a"]]},
-    "data": {"a": 426, "b": 153, "mode": "tut", "build": "child", "hand": [], "count": True, "count_clips": COUNT}})
+        "total": vo("vo_t3_total", "चार सौ उनतालीस में से एक सौ छियासठ घटाने पर दो सैकड़े, सात दहाइयाँ और तीन इकाइयाँ बचीं। यानी दो सौ तिहत्तर।")},
+    "lit": {"intro": [["चार सौ उनतालीस", "a"]], "built": [["चार सौ उनतालीस", "a"]]},
+    # (round 20, point 7: "remove the counting VO while blocks are being removed" · "Add a hand nudge on blocks after 12 seconds
+    # of inactivity") idle1: the hand with the 1st reminder while the child takes blocks away
+    "data": {"a": 439, "b": 166, "mode": "tut", "build": "child", "hand": [], "count": False, "idle1": True}})
 
 # ======== deck pages 6-8 - Guided 1-3: build (or not), take away, pick the number ========
-def guided(sid, a, b, opts, au, build, lit=None):
+def guided(sid, a, b, opts, au, build, lit=None, extra=None):
     s = {"id": sid, "phase": "guided", "eis": "iconic", "type": "HTO_VSUB", "prompt_hi": "ब्लॉक हटाकर घटाइए।",
          "audio": dict(au, ask=ASK, wr1=WR1), "lit": lit or {},
-         "data": {"a": a, "b": b, "mode": "guided", "build": build, "answer": "mcq", "options": opts, "count": True, "count_clips": COUNT,
+         "data": {"a": a, "b": b, "mode": "guided", "build": build, "answer": "mcq", "options": opts, "count": False,
                   "bot": True, "bg": "workshop"}}   # (round 3, point 6: the bot holding the sum; round 4, point 6: its workshop)
+    # (round 20, points 9-11: "Remove counting VO while subtracting" on G1, G2, G3)
+    s["data"].update(extra or {})
     late(s["audio"]["correct"]); s["audio"]["correct_late"] = s["audio"]["correct"] + "_late"
     return s
 
@@ -146,13 +163,14 @@ slides.append(guided("G1", 469, 215, [254, 244, 684], {
     # (round 4, point 4: "jisme X saikre, Y dahai or Z ikai - highlight the number") / point 8: as on T1-T3
     {"build": [["चार सौ उनहत्तर", "a"], ["चार सैकड़े", "a.h"], ["चार सैकड़े", "col.h"], ["छह दहाई", "a.t"], ["छह दहाई", "col.t"],
                ["नौ इकाई", "a.o"], ["नौ इकाई", "col.o"]],
-     "built": [["चार सौ उनहत्तर", "a"]], "sub": [["दो सौ पंद्रह घटाते", "b"]]}))
+     "built": [["चार सौ उनहत्तर", "a"]], "sub": [["दो सौ पंद्रह घटाते", "b"]]},
+    {"dimB": True}))   # (round 20, point 9: "Display the subtraction expression (469 − 215) on screen, then fade 215 when the child needs to create the required blocks")
 
 slides.append(guided("G2", 345, 37, [308, 312, 318], {
     "prompt": vo("vo_g2_prompt", "तीन सौ पैंतालीस में से सैंतीस घटाइए।"),
     "build": vo("vo_g2_build", "सबसे पहले ब्लॉक्स की सहायता से तीन सौ पैंतालीस बनाइए।"),
     "sub": vo("vo_g2_sub", "और अब सैंतीस घटाते हैं। सैंतीस में तीन दहाई और सात इकाई हैं।"),
-    "regroup_o": vo("vo_g2_regroup_o", "पहले इकाइयाँ घटाइए। पाँच इकाई में से सात इकाई नहीं घटाई जा सकतीं। तो आप एक दहाई को यहाँ लाइए।"),
+    "regroup_o": vo("vo_g2_regroup_o", "पाँच इकाइयों में से सात इकाइयाँ नहीं घटाई जा सकतीं, तो एक दहाई को इकाइयों में बदलिए।"),   # (round 20, point 10)
     "opened_o": vo("vo_g2_opened_o", "अब ये एक दहाई, दस इकाइयों में बदल गई।"),
     "now_o": vo("vo_g2_now_o", "अब यहाँ पंद्रह इकाइयाँ हो गईं।"),
     "rm_o": vo("vo_g2_rm_o", "अब इनमें से सात इकाई हटाइए, एक-एक पर टैप करके।"),
@@ -167,7 +185,7 @@ slides.append(guided("G3", 437, 184, [253, 353, 243], {
     "prompt": vo("vo_g3_prompt", "चार सौ सैंतीस में से एक सौ चौरासी घटाइए।"),
     "sub": vo("vo_g3_sub", "इसमें से एक सौ चौरासी घटाइए। एक सौ चौरासी में एक सैकड़ा, आठ दहाई और चार इकाई हैं।"),
     "rm_o": vo("vo_g3_rm_o", "पहले इकाइयाँ घटाइए।"),
-    "regroup_t": vo("vo_g3_regroup_t", "अब दहाइयाँ। तीन दहाइयों में से आठ दहाइयाँ नहीं घटाई जा सकतीं। तो सैकड़ों में से एक सैकड़ा यहाँ लाएँगे।"),
+    "regroup_t": vo("vo_g3_regroup_t", "तीन दहाइयों में से आठ दहाइयाँ नहीं घटाई जा सकतीं, तो एक सैकड़ा दहाइयों में बदलिए।"),   # (round 20, point 11)
     "rm_t": vo("vo_g3_rm_t", "तेरह दहाइयों में से आठ दहाइयाँ घटाइए।"),
     "rm_h": vo("vo_g3_rm_h", "अब सैकड़े घटाइए। तीन सैकड़ों में से एक सैकड़ा हटाइए।"),
     "h2": vo("vo_g3_h2", "दो सैकड़े, पाँच दहाइयाँ और तीन इकाइयाँ बची हैं।"),
@@ -253,18 +271,21 @@ slides.append(mental("P4", 832, 371, [461, 541, 561], {
     # (round 3, point 10: no moon) the journey is up to space, one level per right answer
     "game": vo("vo_p4_game", "आइए, स्विफ्टी के साथ अंतरिक्ष की सैर पर चलें! हर सही उत्तर से रॉकेट में ईंधन भरेगा, और रॉकेट ऊपर उड़ेगा।"),
     "prompt": vo("vo_p4_prompt", "आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाइए और सही संख्या चुनिए।"),
-    "h2": vo("vo_p4_h2", "इसमें चार सैकड़े, छह दहाइयाँ और एक इकाई बचती है।"),
+    # (round 20, the user's follow-up for the 2nd wrong try: the take-away said column by column - P4's lines are the user's; P5 and P6 the same with their own numbers)
+    "h2": vo("vo_p4_h2", "दो में से एक इकाई घटाने पर एक इकाई बचती है। तेरह में से सात दहाइयाँ घटाने पर छह दहाइयाँ बचती हैं। सात में से तीन सैकड़े घटाने पर चार सैकड़े बचते हैं।"),
     "reveal": vo("vo_p4_reveal", "सही उत्तर चार सौ इकसठ है।"),
     "correct": vo("vo_p4_correct", "शाबाश! आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाने पर बचे चार सौ इकसठ।")}, 1))
 slides.append(mental("P5", 897, 230, [667, 677, 567], {
     "prompt": vo("vo_p5_prompt", "आठ सौ सत्तानवे में से दो सौ तीस घटाइए और सही संख्या चुनिए।"),
-    "h2": vo("vo_p5_h2", "इसमें छह सैकड़े, छह दहाइयाँ और सात इकाइयाँ बचती हैं।"),
+    # (round 20, the user's follow-up for the 2nd wrong try: the take-away said column by column - P4's lines are the user's; P5 and P6 the same with their own numbers)
+    "h2": vo("vo_p5_h2", "सात में से शून्य इकाई घटाने पर सात इकाइयाँ बचती हैं। नौ में से तीन दहाइयाँ घटाने पर छह दहाइयाँ बचती हैं। आठ में से दो सैकड़े घटाने पर छह सैकड़े बचते हैं।"),
     "reveal": vo("vo_p5_reveal", "सही उत्तर छह सौ सड़सठ है।"),
     "correct": vo("vo_vs_correct_m", "शाबाश! आपने सही संख्या चुन ली।"),
     "correct_late": vo("vo_p5_correct_late", "आठ सौ सत्तानवे में से दो सौ तीस घटाने पर बचे छह सौ सड़सठ।")}, 2))   # (D4)
 slides.append(mental("P6", 723, 458, [265, 335, 375], {
     "prompt": vo("vo_p6_prompt", "सात सौ तेईस में से चार सौ अट्ठावन घटाइए और सही संख्या चुनिए।"),
-    "h2": vo("vo_p6_h2", "इसमें दो सैकड़े, छह दहाइयाँ और पाँच इकाइयाँ बचती हैं।"),
+    # (round 20, the user's follow-up for the 2nd wrong try: the take-away said column by column - P4's lines are the user's; P5 and P6 the same with their own numbers)
+    "h2": vo("vo_p6_h2", "तेरह में से आठ इकाइयाँ घटाने पर पाँच इकाइयाँ बचती हैं। ग्यारह में से पाँच दहाइयाँ घटाने पर छह दहाइयाँ बचती हैं। छह में से चार सैकड़े घटाने पर दो सैकड़े बचते हैं।"),
     "reveal": vo("vo_p6_reveal", "सही उत्तर दो सौ पैंसठ है।"),
     "correct": vo("vo_p6_correct", "शाबाश! सात सौ तेईस में से चार सौ अट्ठावन घटाने पर बचे दो सौ पैंसठ।"),
     "launch": vo("vo_p6_launch", "वाह! हम अंतरिक्ष में पहुँच गए!")}, 3))   # (round 3, point 10: said once it arrives; no moon)
@@ -320,6 +341,20 @@ def segments(cid, k):
     return _SEGS[(cid, k)]
 
 
+def speech_starts(cid, d=0.08):
+    """the starts of the clip's speech stretches (pauses >= d s; blips under 0.06 s are not speech)"""
+    f = os.path.join(ROOT, "assets", "voiceover", cid + ".ogg"); dur = clip_len(cid)
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", f, "-af", f"silencedetect=n=-35dB:d={d}", "-f", "null", "-"],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", err)]; en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", err)]
+    out = []
+    for i, e in enumerate(en):
+        nxt = st[i + 1] if i + 1 < len(st) else dur
+        if e < dur - 0.05 and nxt - e >= 0.06:
+            out.append(e)
+    return out
+
+
 def frac(cid, i):
     """where character i of clip cid's line is spoken, as a share of the clip"""
     text = VO[cid]; dur = clip_len(cid)
@@ -348,6 +383,24 @@ def places(cid, start=0):
     return out
 
 
+def takeaway(cid):
+    """(round 20 follow-up) a line of sentences «X में से Y <place> घटाने पर Z … बचती है।» - per sentence
+    [its column, when X is said, when Y is said]"""
+    text = VO[cid]; out = []
+    for m in re.finditer(r"[^।]+।?", text):
+        s0 = m.start() + len(m.group()) - len(m.group().lstrip())
+        i = text.find("में से", s0, m.end())
+        if i < 0:
+            continue
+        y0 = i + len("में से")
+        while text[y0] == " ":
+            y0 += 1
+        part = text[y0:m.end()].split("घटाने")[0]
+        col = next((k for w, k in PLACE_OF if w in part), None)
+        out.append([col, frac(cid, s0), frac(cid, y0)])
+    return out
+
+
 def at(cid, phrase, after=None):
     text = VO[cid]; i0 = text.index(after) + len(after) if after else 0
     return frac(cid, text.index(phrase, i0))
@@ -373,8 +426,9 @@ def mese(cid, role=""):
     # (round 3, point 2: "386 में से 152 घटाने पर … the 152 remains highlighted") Y goes dark once it has been said
     y0 = m + len("में से "); e = re.compile(r"\s(?:घटा|हटा|नहीं)|[।,!?—]").search(text, y0)
     y1 = e.start() if e else len(text)
-    # (round 4, point 8) «इनमें से सात इकाई …»: X is «these» - the place is Y's
-    if col == "n" and clause.strip() in ("इन", "इस", "इनमें", "इसमें"):
+    # (round 4, point 8) «इनमें से सात इकाई …»: X is «these» - the place is Y's; (round 20) so is a bare number's: «आठ में से
+    # पाँच दहाइयाँ …», «छह में से दो इकाइयाँ …»
+    if col == "n" and (clause.strip() in ("इन", "इस", "इनमें", "इसमें") or (clause.strip() and " " not in clause.strip())):
         col = next((k for w, k in PLACE_OF if w in text[y0:y1]), "n")
     out = [frac(cid, cut), frac(cid, y0), col, frac(cid, y1)]
     # (round 4, points 3 / 8) «X में से Y घटाने पर Z बचे»: Z (the answer row) lights as it is said
@@ -415,13 +469,23 @@ for s in slides:
             cues["total"] = p + [at(au["total"], "यानी")]
         if "h2" in au:
             cues["h2"] = places(au["h2"])
+        # (round 20, point 5) Swiftie's hand takes a block on each word in data.tapw («…, एक, दो।» - the line's last words): the
+        # times its move starts, so that it presses 0.05 s into each word (its glide takes 0.38 s). The words' starts are the
+        # clip's last speech stretches (silencedetect, pauses >= 0.08 s); without the clip, the text's estimate
+        for k, words in s["data"].get("tapw", {}).items():
+            cid = au["rm_" + k]; dur = clip_len(cid); st = speech_starts(cid) if dur else []
+            if len(st) >= len(words):
+                cues["taps_" + k] = [round(max(.02, (t + .05 - .38) / dur), 3) for t in st[-len(words):]]
+            else:
+                cues["taps_" + k] = [round(max(.02, at(cid, w) - .40 / (dur or 4.0)), 3) for w in words]
         for k in "hto":
             if "wr2_" + k in au:
                 cues["wr2_" + k] = places(au["wr2_" + k])
     if s["type"] == "HTO_VFIX":
         cues["wr2"] = places(au["wr2"])
     if s["type"] == "HTO_ROCKET":
-        cues["h2"] = places(au["h2"])
+        cues["h2"] = takeaway(au["h2"])   # (round 20 follow-up: was places() - one «इसमें … बचती हैं।» line)
+        cues.pop("ab_h2", None)           # (the general «X में से Y» light would only take the 1st sentence, and put it out early)
     s["data"]["cues"] = cues
 
 AUDIO_IDS = sorted(set(VO) | {"sfx_celebrate"})

@@ -133,6 +133,7 @@ Rules for the cell (see `codex_guides/vb_cell_guide.png`):
 
 - **The body** is x 0–400 of the file: the card the child taps. **The terminal nub** is x 400–422, y 60–132.
 - **The number zone:** centre (200, 96), about 240 × 96. The page writes the answer in dark blue (`#1F3B66`) there, so keep it light and plain.
+- **No label plate or inner box** behind the number (round 20, point 9: "place the numbers directly inside the battery boxes: remove the box inside the battery image"). The body is one plain light fill from edge to edge. The plate in the round-11 picture was painted over in round 20 (tools: the body's own colours, blended across).
 - Don't paint a lightning bolt, plus/minus signs or any text.
 
 The bot itself is drawn in code (see the top). Don't make a picture for it.

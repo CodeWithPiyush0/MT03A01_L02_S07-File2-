@@ -1,3 +1,161 @@
+# MT03A01_L02_S07 — round 20: SME review points (2026-12-14)
+
+Source: the SME's review list and the user's decisions on it, 2026-12-14. The user's message gave 14 points: 2 skipped, the rest to follow. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C · SKIP (the user's decision).
+
+## Checklist
+| # | page | change (the SME's words, with the user's note) | status | proof |
+|---|---|---|---|---|
+| 1 | all | "The answer digit cards remain green throughout. Instead, they should turn green only when the correct digit/number is placed in its correct position, and then revert to their normal color." | ✅ | app.js `written()`: `Wr.set` turns each placed digit green, then `settleGreen` returns it to the normal white box (~1.2 s). `Wr.done()` replaces every old "stay green" (`pvs-done`) call and flashes a newly finished answer once more before it settles. Seen: P1, newest digit "2" green and the earlier "3 3" already white; G1's 254 green on landing, then white; T1 ends on a white 134; the rocket answer 461 settles too. |
+| 2 | T, G | "Can we place the subtraction setup on either the left or right side during the tutorial and Guided?" | SKIP | the user: skip |
+| 3a | cover | "Remove the dotted vertical rectangles behind the numbers." | ✅ | The `.cw-col` columns (CSS + cover code) are removed. Cover frames at 2.6 / 5.35 / 8.6 s and at Play-ready show no dotted columns. The board still builds (done 12.91 s) and Play shows; 0 errors. |
+| 3b | cover | "The boy character is not required, as it is not used anywhere else in the HTML." | ✅ | The boy (`.cw-kid`, its timeline and keyframes) is removed from the cover. It is no longer preloaded, and `assets/cover25/boy.webp` is deleted. The same cover frames show no boy. |
+| 4 | T1–T3 | Full-screen message: first both numbers (the sum) with the message VO; then the lower number is wiped away, the top number stays and its blocks are made in the table; the rest of the flow as now. | ✅ | New `task()` step on T1–T3 (when the slide has a `task` line):<br>• the whole sum shows large, centred, while `vo_tN_task` plays, with the second number lit as it is spoken;<br>• the minus, the lower number and the line are wiped away;<br>• the top number shrinks to its place above the table, and the flow carries on as before.<br>Seen in T1, T2 and T3 runs (VO order: task → intro → …). |
+| 5a | T1 | 386 → **286**. Message: "दो सौ छियासी में से एक सौ बावन घटाना है। इसे घटाना सीखते हैं।" | ✅ | card T1 `data.a` 286; `vo_t1_task` has the exact text. Every T1 number line is re-worded and re-recorded for 286 (digits, build_h, built, sub, rm_h, total). |
+| 5b | T1 | "show the current screen and play: 'पहले ब्लॉक्स की सहायता से 286 बनाते हैं।'" | ✅ | `vo_t1_intro` = "पहले ब्लॉक्स की सहायता से दो सौ छियासी बनाते हैं।" It plays right after the message, with "दो सौ छियासी" lit. |
+| 5c | T1 | "Add the highlighted text: 'पहले इकाइयाँ घटाते हैं, 6 में से 2 इकाइयाँ हटाते हैं, एक, दो।'" | ✅ | `vo_t1_rm_o` = "पहले इकाइयाँ घटाते हैं, छह में से दो इकाइयाँ हटाते हैं, एक, दो।" Swiftie's hand takes one block on each count. The taps are timed from the clip's own speech starts: presses at 5.03 s and 5.76 s, against the words at 4.98 s and 5.71 s. No counting clips play there. |
+| 5d | T1 | "Once the required ones blocks are removed, play: 'आठ में से पाँच दहाइयाँ हटाने पर बचीं, तीन दहाइयाँ।'" | ✅ | New `vo_t1_left_t` plays after the tens are taken away (reading R1), with the 8, 5 and 3 lit as spoken. Run order: rm_t → counting → left_t. |
+| 5e | T1 | "After the tens are removed, play: 'दो में से 1 सैकड़ा हटाने पर बचा, 1 सैकड़ा।'" | ✅ | New `vo_t1_left_h` ("दो में से एक सैकड़ा हटाने पर बचा, एक सैकड़ा।") plays after the hundreds are taken away (R1). Run order: rm_h → num_1 → left_h → total. |
+| 5f | T1 | "The hand nudge for removing tens should appear immediately when that step begins, not after 12 seconds of inactivity. (Only on this screen.)" | ✅ | T1 `data.nudge ["t"]`: the hand points at the first ten as "अब दहाइयाँ…" starts (cue .02). Seen in the T1 frames. The idle reminders afterwards are unchanged. No other page has `nudge`. |
+| 5g | T1 | Hand nudge on the Next button. | SKIP | the user: skip |
+| 6a | T2 | 352 → **372**. Message: "तीन सौ बहत्तर में से दो सौ छब्बीस घटाना है। इसे घटाते हैं।" | ✅ | card T2 `data.a` 372; `vo_t2_task` has the exact text. The other T2 lines are re-recorded for 372 (sub; total "…यानी एक सौ छियालीस"). |
+| 6b | T2 | The child adds the numbers (no auto-build); only the required number of taps, the button inactive once its quantity is reached. | ✅ | T2 `data.build "child"`, with child lines intro / build / built (as on T3). Each + button goes inactive at its count, which is the existing child build. Run: 12 + taps (3 + 7 + 2), then built. |
+| 6c | T2 | Remove the counting VO while subtracting ("अब आप 4 दहाइयों में से 2 दहाइयाँ हटाइए।" — taps are silent; the same for hundreds). | ✅ | T2 `data.count false`: no `vo_num_*` clip in the T2 run. `vo_t2_rm_t` = "अब आप छह दहाइयों में से दो दहाइयाँ हटाइए।" (R2: 7 → 6 after the borrow). |
+| 6d | T2 | Only the required blocks are tappable. | ✅ | T2 `data.only true`. Probe on the tens: only the 2 blocks to take pulse (`lit [4,5]` of 6), and a tap on another block takes nothing (0 taken). |
+| 6e | T2 | Borrowed numbers at the top in place colours: ones orange, tens green, hundreds blue. | ✅ | style.css `.pvs-dh/.pvs-dt/.pvs-do .pvs-ex b` give blue, green and orange. Seen:<br>• T2: 6 green, 12 orange;<br>• T3 / G3: hundreds blue;<br>• P6: 6 blue, 11 green, 13 orange.<br>Struck marks stay grey. |
+| 6f | T2 | Hand on the Next button after 12 s. | SKIP | the user: skip |
+| 7a | T3 | 426 → **439**, 153 → **166**. First show "चार सौ उनतालीस में से एक सौ छियासठ घटाना है। इसे घटाते हैं।" | ✅ | card T3 `data.a` 439, `b` 166; `vo_t3_task` has the exact text. All T3 lines are re-worded for the new numbers: build, sub, rm_o (नौ…छह), cant_t (तीन…छह), now_t (तेरह), rm_t, total. |
+| 7b | T3 | Remove the counting VO while blocks are being removed. | ✅ | T3 `data.count false`: no `vo_num_*` clip in the T3 run. |
+| 7c | T3 | "Add a hand nudge on blocks after 12 seconds of inactivity." | ✅ | T3 `data.idle1 true`. Probe while taking the ones: at 12.0 s, sfx_nudge, the `vo_t3_rm_o` replay and the hand on a block come together, at the 1st reminder. Other pages keep the round-18 rule (hand from the 2nd reminder). |
+| 8 | G1–G3 | Show the bot from the beginning with both numbers; no number on top of the table. | ✅ | New guided-bot path (`GB`): the bot shows the first number, the second number, the line and "???" from the start; the table sits beside it with no number above it. Seen in the G1, G2 and G3 runs. |
+| 9a | G1 | Show 469 − 215 on screen, then fade 215 while the child makes the blocks. | ✅ | G1 `data.dimB true`: 215 dims to 30% at the build line and comes back at "और अब दो सौ पंद्रह घटाते हैं" (R3). Seen in G1 frames. |
+| 9b | G1 | Remove the counting VO while subtracting. | ✅ | `guided()` sets `count false`: no `vo_num_*` in the G1 run. |
+| 9c | G1 | Option cards: the numbers straight in the battery, with no box behind them (remove the small rectangle inside the battery image). | ✅ | `assets/codex/vb_cell.webp` and `vb_cell_ok.webp` are re-made without the inner plate, filled from the battery body. codex.md has a "no label plate" rule. See screenshot `r20/g1_cards.png`. |
+| 9d | G1 | Bigger option numbers. | ✅ | `.vb-cards.vb-art .vb-cnum` font 56 → 72 px (the same cards on G1–G3). See `r20/g1_cards.png`. |
+| 10a | G2 | VO: "पाँच इकाइयों में से सात इकाइयाँ नहीं घटाई जा सकतीं, तो एक दहाई को इकाइयों में बदलिए।" | ✅ | `vo_g2_regroup_o` has the exact text, re-recorded. It plays in the G2 run. |
+| 10b | G2 | Remove the counting VO while subtracting. | ✅ | `count false`: no `vo_num_*` in the G2 run. |
+| 11a | G3 | VO: "तीन दहाइयों में से आठ दहाइयाँ नहीं घटाई जा सकतीं, तो एक सैकड़ा दहाइयों में बदलिए।" | ✅ | `vo_g3_regroup_t` has the exact text, re-recorded. It plays in the G3 run. |
+| 11b | G3 | Remove the counting VO. | ✅ | `count false`: no `vo_num_*` in the G3 run. |
+| 12 | P4–P6 | On the 3rd wrong try: the blocks animation in a table, the blocks left shown in the place-value table under the numbers, and the VO "इसमें 4 सैकड़े, 6 दहाइयाँ और 1 इकाई बचती हैं।" (each page's own numbers). The user: show how it looks. | ✅ (taken back) | **Changed after review (the user, 2026-12-14): "make it like it was earlier, … no need to show the table with blocks"; then "first and 3rd wrong attempt feedback is correct".**<br>The block table is taken out, so the 3rd try is as it was before this round:<br>• the wrong cans fade and the right can glows;<br>• the panel keeps its size;<br>• "सही उत्तर … है।" (`vo_p4/5/6_reveal`, the committed clips) plays, and is the idle reminder.<br>Seen on P4, P5, P6 (3 wrong taps, then the right can; 0 errors). The VO the user meant is the 2nd try's (row 12b). |
+| 12b | P4–P6 | The user's follow-up, 2026-12-14: "On the second wrong attempt, please play the following VO while showing the subtraction process: «दो में से एक इकाई घटाने पर 1 इकाई बचती है।» «तेरह में से सात दहाइयाँ घटाने पर छः दहाइयाँ बचती हैं।» «सात में से तीन सैकड़े घटाने पर चार सैकड़े बचते हैं।»" | ✅ | `vo_p4_h2` is now the three sentences (one clip, 13.5 s). P5 and P6 get the same three sentences with their own numbers (`vo_p5_h2`, `vo_p6_h2`).<br>The 2nd try is otherwise as before: the borrows play on the sum, then the line. Each sentence now lights its own column, ones → tens → hundreds: the top digit (its borrowed value: P4 13 and 7, P6 13, 11 and 6) as the first number is said, then the lower digit as the second is said; the lights clear at the end. It is also the idle reminder.<br>Seen frame by frame on P4, P5, P6 (`cues.h2` = [column, X, Y] per sentence, from the clip's own pauses); 0 errors. |
+| 13 | P5 | No borrowing, so the panel does not grow on the 2nd wrong try. | ✅ | `showEx()` only makes room for the marks when the sum has a borrow. P5 2nd try: the panel keeps its size (rk3 run). |
+| 14 | P6 | The borrowed number goes behind the place words (इकाई, दहाई, सैकड़ा) when the borrowing shows. | ✅ | The rocket's room for the marks now grows with the number of stacked marks: `LIFT` comes from `MK`, the most marks in one column (P6 has 2 in the tens). P6 2nd try: "11" sits about 15 px clear of "दहाई". Screenshot `r20/p6_marks.png`. |
+
+## How I read the points that leave room (correct any)
+- **R1 (5d, 5e):** each result line plays after its own place is removed:
+  - the tens line ("आठ में से पाँच दहाइयाँ हटाने पर बचीं, तीन दहाइयाँ।") after the tens;
+  - the hundreds line ("दो में से एक सैकड़ा हटाने पर बचा, एक सैकड़ा।") after the hundreds.
+  
+  As written, each line comes one step early: the tens line after the ones, and so on. The ones result line stays as it is: "छह इकाइयों में से दो इकाइयाँ हटाने पर बचीं, चार इकाइयाँ।" (6 and 2 are the same in 286).
+- **5c:** Swiftie's hand takes the two ones away on "एक" and "दो" of the line itself, so there are no separate counting clips there. When the child takes away the tens and hundreds on T1, the counting stays: the SME didn't ask to remove it on T1.
+- **R2 (6c):** with 372 the tens are 7 → 6 after the borrow, so the line is "अब आप **छह** दहाइयों में से दो दहाइयाँ हटाइए।" The SME's example has the old 4 (from 352). On T2 the counting also goes when Swiftie's hand takes the ones away.
+- **6b:** on T2 the child now builds 372, as on T3. The lines change from "…बनाते हैं" to the child's lines, as T3's are:
+  - "अब आप ब्लॉक्स की सहायता से तीन सौ बहत्तर बनाइए।"
+  - "पहले तीन सैकड़े, फिर सात दहाइयाँ और दो इकाइयाँ रखिए।"
+  - "बहुत बढ़िया! आपने ब्लॉक्स से तीन सौ बहत्तर बना लिया।"
+- **6d:** only the blocks to be taken away pulse and take taps. The others stay still. This is on T2 only, where the SME asked for it.
+- **6e:** the colours apply to every borrowed number in the lesson (T, G, P, the rocket and the cover), because it is one shared style. Struck-out marks stay grey.
+- **1:** a digit turns green as it lands in its box, then goes back to the normal white box after about 1.2 s. This is the same "settle" File1 uses. When a whole number lands (MCQ, rocket, practice), it flashes green once more, then settles. The tutorial's last green (after the total line, not a placement) is dropped.
+- **R3 (9a):** "fade" = the second number dims to about 30% while the child builds, then comes back at "और अब दो सौ पंद्रह घटाते हैं". This is G1 only, as asked. G2 also builds; see Observations.
+- **8:** the answer boxes ("?") and the line show on the bot from the start too, as on P1–P3, so the bot's screen holds the whole sum.
+- **7c:** the hand comes with the 1st reminder at 12 s while the child takes blocks away on T3. Elsewhere the lesson keeps File1's rule: line only first, the hand from the 2nd reminder.
+- **R4 (12):** *superseded.* The block-table demo was built and shown to the user, who asked for it to be taken out (row 12). The 3rd try is back to the reveal as before, waiting for the user's new VO.
+
+## Decisions (round 20)
+- **Taken without asking.** The readings above (R1–R4 and the notes) are the choices made where the points leave room; the session was told to go on without questions. Each can be changed back on its own.
+- **12, back to the earlier 3rd try.** The table code is taken out of app.js (the rocket's `blocks` / `left3`, `HTOS.fitTable`, `Wr.zoom`) and its style (`.pvh-grp.rk-tbl`) out of style.css. The three reveal clips are restored byte-identical to the committed ones. The unused `vo_p4_left3` clip is moved to `vo_source/replaced_r20/`. Points 13 and 14 stay.
+- **12b, the lines.**
+  - P4 is the user's three sentences. The numbers are written as words for the voice ("1 इकाई" → "एक इकाई"), and "छः" as "छह", the lesson's spelling; both sound the same.
+  - P5 (897 − 230): "सात में से शून्य इकाई घटाने पर सात इकाइयाँ बचती हैं। नौ में से तीन दहाइयाँ घटाने पर छह दहाइयाँ बचती हैं। आठ में से दो सैकड़े घटाने पर छह सैकड़े बचते हैं।"
+  - P6 (723 − 458): "तेरह में से आठ इकाइयाँ घटाने पर पाँच इकाइयाँ बचती हैं। ग्यारह में से पाँच दहाइयाँ घटाने पर छह दहाइयाँ बचती हैं। छह में से चार सैकड़े घटाने पर दो सैकड़े बचते हैं।"
+  - The same three clip ids are re-recorded; the old clips are in `vo_source/replaced_r20/`.
+- **12b, the lights.** tools/lessons.py has a new `takeaway()`: per sentence, its column and when its two numbers are said. The general «X में से Y» light (`ab_h2`) is not made for this line; it would only take the 1st sentence and put the light out early.
+- **3b, the file is deleted.** `assets/cover25/boy.webp` is gone because nothing on this lesson's cover uses it any more; git can bring it back.
+- **5c, tap timing.** tools/lessons.py has a new `speech_starts()` (silence detection on the clip), so the hand's taps land on the spoken "एक" and "दो". The fixed text-weight guess was ~0.3 s late.
+- **5c / 5d, lighting rule.** The lighting rule (`mese`) now also takes a bare number before "में से" ("छह में से दो"), so the new T1 lines light their digits. No other page's cues changed (card diff below).
+- **8, building on the bot.** While the child builds on G1 and G2, the table stands to the right of the bot with the + bar under it. It moves back to its usual place for the take-away.
+- **1, the cover.** The cover board's answer also settles to white (`W.done()`).
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261214r20` in both HTML files.
+- Old clips and files are kept in `vo_source/replaced_r20/` (local, gitignored).
+
+## Card diff (round 20)
+`card.json` against the pre-round copy: 139 field differences. The slide order and ids are unchanged. Every difference maps to a row:
+- **T1:**
+  - `a` 386 → 286;
+  - new audio `task`, `left_t`, `left_h`;
+  - `data.nudge ["t"]`, `data.tapw`;
+  - new cues `taps_o`, `ab_task`, `ab_rm_o`, `ab_left_t`, `ab_left_h`;
+  - the other cues re-timed to the new clips.
+  
+  Rows 4, 5a–5f.
+- **T2:**
+  - `a` 352 → 372;
+  - `build` hand → child;
+  - `count` true → false (`count_clips` dropped);
+  - `only` true;
+  - new audio `task`, `build`;
+  - cues re-timed.
+  
+  Rows 4, 6a–6d.
+- **T3:**
+  - `a` 426 → 439, `b` 153 → 166;
+  - `count` false;
+  - `idle1` true;
+  - new audio `task`;
+  - cues re-timed.
+  
+  Rows 4, 7a–7c.
+- **G1:** `count` false, `dimB` true (rows 9a, 9b). **G2, G3:** `count` false; `ab_regroup_*` re-timed to the new clips (rows 10, 11).
+- **P4–P6:** `cues.h2` is now [column, X, Y] per sentence (was three numbers); the 3rd try has no difference (row 12 is back to the earlier one). Rows 12 and 12b.
+- **assets.audio:** 6 added (vo_t1_left_h, vo_t1_left_t, vo_t1_task, vo_t2_build, vo_t2_task, vo_t3_task). **assets.audio_text:** the same 6 added, plus 27 changed texts (the re-worded lines; `vo_p4/5/6_h2` for row 12b).
+- **Outside the card:**
+  - app.js, style.css;
+  - the two cell images; boy.webp deleted;
+  - codex.md, tools/lessons.py, tools/vo_script.json;
+  - index.html = MT03A01_L02_S07.html (card embedded, `?v=` bumped);
+  - assets/voiceover: 27 re-recorded, 6 new;
+  - app.js `ASSET_SIZES` regenerated.
+- **Changed beyond the points:** none. The re-timed cues are the result of the new clip lengths.
+
+## EAR-CHECK (round 20)
+All 33 new clips are synthesized with the Edge stand-in voice (hi-IN-SwaraNeural, rate −8%), like the rest of the lesson. Each recorded without error at 2.29–10.59 s. A person should hear them before delivery:
+- **vo_t1_rm_o:** "एक, दो" should be clearly counted and not rushed, since the hand takes one block on each word.
+- **vo_t1_task, vo_t2_task, vo_t3_task:** the number names छियासी, बावन, बहत्तर, छब्बीस, उनतालीस and छियासठ; "घटाना सीखते हैं" / "घटाते हैं".
+- **vo_t1_left_t, vo_t1_left_h:** "बचीं" / "बचा".
+- **vo_p4_h2, vo_p5_h2, vo_p6_h2** (row 12b, 13.5–13.7 s each): three sentences with ~0.8 s between them; "बचती है" / "बचती हैं" / "बचते हैं"; P5's "शून्य इकाई".
+- **vo_g2_regroup_o, vo_g3_regroup_t:** "नहीं घटाई जा सकतीं".
+- **The rest:**
+  - vo_t1: build_h, built, digits, intro, rm_h, sub, total;
+  - vo_t2: build, built, intro, rm_t, sub, total;
+  - vo_t3: build, built, cant_t, intro, now_t, rm_o, rm_t, sub, total.
+
+## Verification (round 20)
+- **T1, T2, T3, G1, G2, G3:** each played through by script (rate 1.6). The VO order was checked against the plan and the frames were read; 0 console errors on every page.
+- **Probes:**
+  - T1: the hand's two presses land 0.05 s after "एक" and "दो";
+  - T2: only the blocks to take are tappable;
+  - T3: the hand comes with the 1st reminder at 12.0 s.
+- **P4, P5, P6:** three confirmed wrong taps each, then the right can (`rk3.py`):
+  - the 3rd try (after row 12 was taken back): think → h2 → reveal, the reveal again as the idle reminder, no table, the panel keeps its size;
+  - the 2nd try (row 12b): the new line, each column lit for its own sentence (checked frame by frame);
+  - the right tap fills the answer and the correct line plays;
+  - P5 2nd try: no panel growth; P6 2nd try: the marks clear the place words;
+  - 0 errors.
+- **G4 and P1:** played through to the end, 0 errors. Answer digits green on landing, then white (G4's yellow ring at the end is its existing end-line highlight, removed as the line ends).
+- **Cover:** no columns, no boy; the board is built and Play is ready at 12.91 s; 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 slides each), no errors.
+- **Dev-menu navigation test:** 16 clips, 0 bad, 0 in transition, 0 errors.
+- **Audio:** 154 ids in the card, all files present, 0 unused clips on disk. The sweep, the navigation test and this check were run again after row 12 was taken back, with the same results.
+- **Files:** the `node` syntax check of app.js is OK; app.js and style.css stay CRLF; index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** this was played by script in headless Chrome at 1333×750, not by a person on a device, and **not listened to** (see EAR-CHECK). P2 and P3 were only mounted (sweep), not played through. Idle reminders were probed on T3 only.
+
+## Observations: noticed, NOT changed
+- **G2 also has the child build (345 − 37), but its 37 isn't dimmed;** the SME asked for the dimming on G1 only. Say if G2 should match.
+- **T1 still counts aloud** when the child takes the tens and hundreds. The SME asked to remove counting on T2, T3 and G1–G3, and on T1 only for the hand's ones.
+- **P5's ones have nothing to take away (7 − 0),** so its first sentence says "सात में से शून्य इकाई घटाने पर सात इकाइयाँ बचती हैं।" It follows the user's pattern; say if the SME wants other wording there.
+- **The new 2nd-try line is long, about 13.5 s on each page,** against about 5 s for the old one. That is the three sentences at the lesson's usual pace.
+- **The unused cover variants in app.js still name boy.webp** (and girl.webp, room.webp); these are the room and "hto_break" covers, not this lesson's chalkboard. Turning one of them on would now miss the boy. girl.webp and room.webp are still in assets, used only by those variants.
+- **CHANGES.md now opens, under this round, with four 2026-12-14 sprite entries from another session** (commit 7be221a). They also describe edits to File1. They were left as written.
+
 # Rejected mascot replacements rolled back (2026-12-14)
 
 The user rejected the replacement artwork and simplified movement. Both File1 and File2 now use their exact original wave/hint/tryagain/cheer descriptors, original frame maps, original timings and original sheet artwork. All seven replacement sheets were moved out of runtime assets to output/sprite-fix/rejected-sheets/ in each project. Reaction preloading was restored, the asset manifests regenerated, and both HTML entry points cache-bumped. The stretching complaint remains unresolved pending clarification of whether it means constant width/height distortion or changing shape during motion. Earlier entries below describe superseded attempts.
