@@ -1,0 +1,149 @@
+{
+  "sheets": {
+    "wave": {
+      "width": 3360,
+      "height": 3300
+    },
+    "hint": {
+      "width": 2400,
+      "height": 2400
+    },
+    "tryagain": {
+      "width": 2400,
+      "height": 2400
+    },
+    "cheer": {
+      "width": 2400,
+      "height": 2400
+    },
+    "rest": {
+      "width": 1440,
+      "height": 585
+    },
+    "laugh": {
+      "width": 2880,
+      "height": 2340
+    },
+    "idle": {
+      "width": 400,
+      "height": 400
+    }
+  },
+  "browser": [
+    {
+      "mode": "local",
+      "viewport": {
+        "width": 1333,
+        "height": 750
+      },
+      "landing": {
+        "width": 208,
+        "height": 204.28125,
+        "ratio": 1.0182040691448677,
+        "frame": "3"
+      },
+      "celebration": {
+        "ratio": 1.2285714285714286,
+        "frame": "3",
+        "sheet": "talk"
+      },
+      "errors": []
+    },
+    {
+      "mode": "local",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "landing": {
+        "width": 208,
+        "height": 294.16497802734375,
+        "ratio": 1.018204211595197,
+        "frame": "3"
+      },
+      "celebration": {
+        "ratio": 1.2285714285714286,
+        "frame": "1",
+        "sheet": "talk"
+      },
+      "errors": []
+    },
+    {
+      "mode": "local",
+      "viewport": {
+        "width": 750,
+        "height": 1000
+      },
+      "landing": {
+        "width": 208,
+        "height": 114.9368896484375,
+        "ratio": 1.0182045704854588,
+        "frame": "3"
+      },
+      "celebration": {
+        "ratio": 1.2285714285714286,
+        "frame": "29",
+        "sheet": "shabaash"
+      },
+      "errors": []
+    },
+    {
+      "mode": "http",
+      "viewport": {
+        "width": 1333,
+        "height": 750
+      },
+      "landing": {
+        "width": 208,
+        "height": 204.28125,
+        "ratio": 1.0182040691448677,
+        "frame": "3"
+      },
+      "celebration": {
+        "ratio": 1.230952380952381,
+        "frame": "1",
+        "sheet": "talk"
+      },
+      "errors": []
+    },
+    {
+      "mode": "http",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "landing": {
+        "width": 208,
+        "height": 294.16497802734375,
+        "ratio": 1.018204211595197,
+        "frame": "6"
+      },
+      "celebration": {
+        "ratio": 1.2285714285714286,
+        "frame": "1",
+        "sheet": "talk"
+      },
+      "errors": []
+    },
+    {
+      "mode": "http",
+      "viewport": {
+        "width": 750,
+        "height": 1000
+      },
+      "landing": {
+        "width": 208,
+        "height": 114.9368896484375,
+        "ratio": 1.0182045704854588,
+        "frame": "3"
+      },
+      "celebration": {
+        "ratio": 1.2285714285714286,
+        "frame": "3",
+        "sheet": "talk"
+      },
+      "errors": []
+    }
+  ],
+  "localFile": "PASS"
+}

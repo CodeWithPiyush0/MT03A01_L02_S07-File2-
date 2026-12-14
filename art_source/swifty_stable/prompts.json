@@ -1,0 +1,27 @@
+[
+  [
+    "wave-body",
+    "wave",
+    "Precise production animation-layer edit of the attached Swifty mascot. Keep the SAME canvas aspect560:550 and exact full-body position, scale, proportions, head, eyes, open smiling beak, yellow hoodie, blue shorts, brown bag, feet and lowered arm on image LEFT. REMOVE ONLY the raised waving arm on the image RIGHT (the raised yellow sleeve and white hand), leaving the clean torso shoulder edge behind it. Do NOT add another arm, do NOT change pose or crop or zoom. This is the static body layer; a separate matching waving arm is composited later. Improve edge clarity while preserving style: clean soft children's-book lines. True transparent background. No ground shadow, text or extra objects."
+  ],
+  [
+    "wave-arm",
+    "wave",
+    "Extract ONLY the raised waving arm on IMAGE RIGHT from this exact mascot: keep the yellow sleeve and white waving hand, removing ALL head, torso, feet, lowered arm and bag. Preserve its exact pose, size, angle and POSITION on the original560:550 canvas, with the same blank transparent margins as input; do not center, zoom or crop the arm. The sleeve's shoulder end at approximately(346,278) is its rotation pivot. This is a matched overlay for the original body. Entire background truly transparent, no other objects or text. Clean crisp soft children's-book lines."
+  ],
+  [
+    "hint-base",
+    "hint",
+    "Create one crisp high-quality replacement for this exact Swifty hint pose. Preserve same proportions and silhouette, round white chick head, large blue eyes, open smiling yellow beak, yellow hoodie, blue open book at image left, glowing yellow bulb held at image right. Same square transparent400:400 canvas and same position/size. Keep head natural and rounded; no stretching, elongated head or oversized torso. Clean soft children's-book illustration, no hard black outline. Only one pose, no duplicates, no background disc, border, text or shadow. Fully solid character interior, true transparency outside."
+  ],
+  [
+    "tryagain-base",
+    "tryagain",
+    "Create one crisp high-quality replacement for this exact Swifty gentle try-again pose. Preserve same proportions and silhouette, round white chick head, blue eyes, slightly concerned eyebrows and open yellow beak, yellow hoodie and brown strap/pouch, two open hands gesturing gently. Same square transparent400:400 canvas and same position/size. Keep head natural and rounded; no stretching, elongated head or oversized torso. Clean soft children's-book illustration, no hard black outline. Only one pose, no duplicates, no background disc, border, text or shadow. Fully solid character interior, true transparency outside."
+  ],
+  [
+    "cheer-base",
+    "cheer",
+    "Create one crisp high-quality replacement for this exact Swifty cheering pose. Preserve same proportions and silhouette, round white chick head, large blue eyes, happy open yellow beak, yellow hoodie and brown strap/pouch, both raised white fists. Same square transparent400:400 canvas and same position/size. Keep head natural and rounded; no stretching, elongated head or oversized torso. Clean soft children's-book illustration, no hard black outline. Only one pose, no duplicates, no background disc, border, text, stars or shadow. Fully solid character interior, true transparency outside."
+  ]
+]

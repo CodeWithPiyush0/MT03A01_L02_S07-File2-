@@ -1,3 +1,28 @@
+# Rejected mascot replacements rolled back (2026-12-14)
+
+The user rejected the replacement artwork and simplified movement. Both File1 and File2 now use their exact original wave/hint/tryagain/cheer descriptors, original frame maps, original timings and original sheet artwork. All seven replacement sheets were moved out of runtime assets to output/sprite-fix/rejected-sheets/ in each project. Reaction preloading was restored, the asset manifests regenerated, and both HTML entry points cache-bumped. The stretching complaint remains unresolved pending clarification of whether it means constant width/height distortion or changing shape during motion. Earlier entries below describe superseded attempts.
+
+# Restore original 2D reaction art (2026-12-14)
+
+The user rejected the unintended 3D shading in the regenerated reactions. The reaction-sheet builder now uses the exact original 400x400 2D source poses (hint-reference.png, tryagain-reference.png and cheer-reference.png), without redrawing or resizing them. Rigid movement and blinking are retained. Active paths are now *-flat-stable.webp, revision 20261214flat2d. Both File1 and File2 were updated. File1 local-browser checks confirm all three flat sheets are active; screenshots: output/sprite-fix/file1-flat-*.png. The cover remains flat 2D.
+
+# Stable cover and reaction sprites (2026-12-14)
+
+The previous cover-only repack did not resolve the reported problem. The user identified both the cover and top-left reactions while opening the local HTML.
+
+- Replaced all four active sheets with wave-stable.webp, hint-stable.webp, tryagain-stable.webp and cheer-stable.webp. New ImageGen artwork and prompts are in art_source/swifty_stable/.
+- The cover now has a fixed body and an articulated waving arm. Each reaction uses one fixed pose with small rigid rotations/translations and a two-frame blink. No pose is independently reshaped or rescaled; the face and body keep their proportions. This deliberately replaces the old frame-to-frame morphing with simpler stable movement.
+- tools/build_stable_swifty.cjs reproducibly assembles the new sheets. Original timing arrays, looping/once behavior and the stationary CSS circle/border remain. The end-screen jump/talk/laugh sheets were not changed. The superseded proportional-wave experiment was removed.
+- Updated both HTML cache versions and sheet descriptors to 20261214d, regenerated ASSET_SIZES, and made reaction preloading follow the active descriptors.
+- Browser QA passed on BOTH file:// and HTTP at 1333x750, 1920x1080 and 750x1000. It asserts new sheet URLs, advancing frames, rigid transforms, dimensions and absence of browser exceptions. Visible reaction screenshots, cover screenshots and animated previews are under output/sprite-fix/.
+
+# Sprite proportions fix (2026-12-14)
+
+- Found nonuniform resizing in the original cover-wave packaging: every generated pose was forced into the corresponding old silhouette's width and height. Measured width/height distortion reached 9.9%.
+- Repacked the existing high-quality generated source into assets/swifty/wave-proportional.webp with one uniform scale for all 36 poses, fixed face registration and a common foot baseline. Maximum rounding error in the retained source proportions is 0.19%. Frame map, delays and play-once behavior are unchanged. The original sheet remains available.
+- Added tools/repack_swifty_wave.cjs and its source art under art_source/swifty_refresh for reproducibility. Updated the active descriptor, asset manifest and both HTML cache versions. File1 was read for its source artwork and packaging history; it was not modified.
+- tools/qa_sprite_proportions.cjs passed: native sheet/grid dimensions, source aspect ratios, advancing cover and avatar animations, celebration aspect ratio, three viewport sizes (1333x750, 1920x1080, 750x1000), local HTML-file loading and no browser exceptions. Browser captures and report: output/sprite-fix/.
+
 # MT03A01_L02_S07 — round 19: cover and end-screen VO per the QA checklist (2026-12-14)
 
 Source: the user's message of 2026-12-14 ("fix the cover page VO and end celebration screen VO as per checklist"), with the wording they picked when asked (cover: "Keep self-intro too"; end: "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!"). Checklist: HTML_FLN Self Review Checklist. File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

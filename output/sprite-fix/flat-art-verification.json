@@ -1,0 +1,20 @@
+{
+  "artStyle": "Original flat 2D artwork",
+  "keys": {
+    "hint": {
+      "source": "hint-reference.png",
+      "runtime": "hint-flat-stable.webp",
+      "firstFrameMeanColorDifference": 1.417601202216587
+    },
+    "tryagain": {
+      "source": "tryagain-reference.png",
+      "runtime": "tryagain-flat-stable.webp",
+      "firstFrameMeanColorDifference": 1.3873642707388052
+    },
+    "cheer": {
+      "source": "cheer-reference.png",
+      "runtime": "cheer-flat-stable.webp",
+      "firstFrameMeanColorDifference": 1.4211082403288673
+    }
+  }
+}
