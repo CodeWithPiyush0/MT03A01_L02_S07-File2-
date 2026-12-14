@@ -46,11 +46,11 @@ for i, w in enumerate(["एक", "दो", "तीन", "चार", "पाँ�
     vo(f"vo_num_{i}", w)
 
 # ---- shared lines -----------------------------------------------------------------------------------------
-vo("vo_landing", "नमस्ते दोस्त! मैं हूँ स्विफ्टी! आज हम तीन अंकों की संख्याएँ ऊपर-नीचे लिखकर घटाना सीखेंगे।")   # deck page 2 (unchanged)
+vo("vo_landing", "नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें ऊपर-नीचे लिखकर घटाना सीखेंगे।")   # (user 2026-12-14, the QA checklist: «नमस्ते दोस्तों», the title, the lesson in one sentence, <= 10 s)
 vo("vo_pt_tutorial", "ध्यान से देखिए और मेरे साथ जानिए। चलिए, शुरू करें!")
 vo("vo_pt_guided", "बहुत बढ़िया! अब हम साथ मिलकर शुरू करते हैं। चलिए, साथ में करें!")
 vo("vo_pt_practice", "वाह! अब आपकी बारी।")
-CEL_VO = vo("vo_cel", "शाबाश! आपने कर दिखाया।")                                                                # deck page 16
+CEL_VO = vo("vo_cel", "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!")                                         # (user 2026-12-14: one of the QA checklist's standard end lines; was the deck's «शाबाश! आपने कर दिखाया।», page 16)
 WR1 = vo("vo_vs_wr1", "बचे हुए ब्लॉक्स दोबारा गिनिए।")                     # pages 6-12, the 1st wrong try
 WR3_DIGIT = vo("vo_vs_wr3_digit", "सही अंक यह है।")                       # pages 9-12, the 3rd wrong try (one digit)
 THINK = vo("vo_vs_think", "फिर से सोचिए।")                                 # pages 13-15, the 1st wrong try

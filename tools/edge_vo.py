@@ -23,10 +23,17 @@ OUT = os.path.join(ROOT, "assets", "voiceover")
 SRC = os.path.join(ROOT, "vo_source", "edge_tts")
 
 
+# clips that must fit a length: their own pace and pauses (every other clip: rate -8%, pauses 0.40 s)
+#   vo_landing - the QA checklist: the title screen's VO is no more than 10 s (user 2026-12-14). At the usual pace the
+#   greeting with the title is 10.8 s; a touch quicker (-4%) and its three pauses ~0.55 s instead of ~0.78 s -> 9.8 s
+TIGHT = {"vo_landing": {"rate": "-4%", "pause": 0.18}}
+
+
 async def one(cid, text):
     mp3 = os.path.join(SRC, cid + ".mp3")
-    await edge_tts.Communicate(text, VOICE, rate="-8%").save(mp3)
-    build_vo.finish(mp3, os.path.join(OUT, cid + ".ogg"))
+    t = TIGHT.get(cid, {})
+    await edge_tts.Communicate(text, VOICE, rate=t.get("rate", "-8%")).save(mp3)
+    build_vo.finish(mp3, os.path.join(OUT, cid + ".ogg"), t.get("pause", 0.40))
     print("ok", cid, flush=True)
 
 

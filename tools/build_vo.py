@@ -56,9 +56,11 @@ def synth(text, key):
     raise RuntimeError(err)
 
 
-def finish(src, dst):
+def finish(src, dst, pause=0.40):
+    """pause: the silence kept of each pause inside the line (s) - 0.40 for every clip but the few that must fit a length
+    (tools/edge_vo.py TIGHT)"""
     core = (f"silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0:"
-            f"stop_periods=-1:stop_threshold=-42dB:stop_duration=0.42:stop_silence=0.40,"
+            f"stop_periods=-1:stop_threshold=-42dB:stop_duration=0.42:stop_silence={pause:.2f},"
             f"areverse,silenceremove=start_periods=1:start_threshold=-46dB:start_silence=0.02,areverse,"
             f"atempo={TEMPO}")
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-af",

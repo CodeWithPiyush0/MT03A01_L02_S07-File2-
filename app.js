@@ -5037,7 +5037,7 @@ const ASSET_SIZES = {
   "assets/swifty/tryagain-cutout.webp": 811698,
   "assets/swifty/wave-soft.webp": 2101024,
   "assets/voiceover/sfx_celebrate.ogg": 8344,
-  "assets/voiceover/vo_cel.ogg": 12334,
+  "assets/voiceover/vo_cel.ogg": 16411,
   "assets/voiceover/vo_g1_build.ogg": 36216,
   "assets/voiceover/vo_g1_built.ogg": 23083,
   "assets/voiceover/vo_g1_correct.ogg": 28233,
@@ -5080,7 +5080,7 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_g4_intro.ogg": 16709,
   "assets/voiceover/vo_g4_more.ogg": 21862,
   "assets/voiceover/vo_g4_wr2.ogg": 22537,
-  "assets/voiceover/vo_landing.ogg": 33636,
+  "assets/voiceover/vo_landing.ogg": 36992,
   "assets/voiceover/vo_num_1.ogg": 2836,
   "assets/voiceover/vo_num_2.ogg": 2747,
   "assets/voiceover/vo_num_3.ogg": 3145,
@@ -9565,16 +9565,19 @@ const HTOS = (function(){
   return { LEFT, RIGHT, AREA, BAR_H, MCQ, PAD, plan, caps, sumOf, botBox, layout, layoutBot, bot, table, written, keypad, fill, flyDigits, shatter, intro, closeBand };
 })();
 
-/* a page's idle reminder: after IDLE_MS of quiet the last line plays again (with its animation); from the 2nd reminder the
-   hand points at at() too (File1's checklist order: the 1st reminder is the line only) */
+/* a page's idle reminder: after IDLE_MS of quiet the last line plays again (with its animation). (user 2026-12-14: «for the
+   inactivity VOs, nudges rule follow my file1») File1's rule, as its pages run it: the 1st reminder is the line only; from the 2nd
+   on the hand points at at() AS the line starts (the visual and the line together, its nudge sound with the hand's first show),
+   again every IDLE_MS of quiet until the child acts - it was put up only once the line had ended */
 function HTOS_idle(C, I){
   let t = 0;
   I = Object.assign({ on: false, busy: false, line: null, at: null }, I || {});
   I.arm = ()=>{ clearTimeout(t); if(!I.on) return;
     t = pvIdleT(()=>{ if(!I.on || !C.alive() || I.busy) return;
-      const vis = pvIdleVisual(); I.busy = true;
+      if(pvIdleVisual()){ const a = I.at && I.at(); if(a) placeNudge(a); }   // (checklist: the 1st reminder is the line only)
+      I.busy = true;
       Promise.resolve(typeof I.line === "function" ? I.line() : I.line ? C.say(I.line) : null)
-        .then(()=>{ I.busy = false; if(I.on && vis && C.alive()){ const a = I.at && I.at(); if(a) placeNudge(a); } I.arm(); }, ()=>{}); }, IDLE_MS); };
+        .then(()=>{ I.busy = false; I.arm(); }, ()=>{}); }, IDLE_MS); };
   I.start = ()=>{ I.on = true; I.arm(); };
   I.stop = ()=>{ I.on = false; clearTimeout(t); stopNudge(); };
   return I;
@@ -10558,10 +10561,13 @@ PVModules.HTO_ROCKET = {
 /* [cover hto_write] (MT03A01_L02_S07 round 12, point 4: "in cover page, we don't need the similar bg of file1, as intro says
    «3 अंको की संख्या ऊपर नीचे लिख के घटाना सीखेंगे…» so we need something relevant to that and if kids are not needed then
    don't use it") a chalkboard, and on it the lesson's own written sum (HTOS.written: the same digit boxes, place words, cut and
-   "+10" as the pages) written in step with the greeting (vo_landing, 9 s): first side by side, as a child first meets it -
-   452 (नमस्ते दोस्त), − 128 (मैं हूँ स्विफ्टी); their three digits nod (तीन अंकों की संख्याएँ); then the second number moves UNDER
-   the first, digit under digit, and the three columns come (ऊपर-नीचे लिखकर); the line; the ones borrow
-   a ten and the answer comes, ones first (घटाना सीखेंगे). No children, no blocks.
+   "+10" as the pages) written in step with the greeting (vo_landing, 9.8 s - the QA checklist's greeting, user 2026-12-14:
+   «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें ऊपर-नीचे लिखकर घटाना सीखेंगे।»; its words' times,
+   from the voice's word marks fitted to the clip's phrases: नमस्ते .28, मैं 2.0, तीन-अंकीय 3.84, घटाव 5.23, ऊपर-नीचे 7.16,
+   घटाना 8.25, end 9.46 s): first side by side, as a child first meets it - 452 (नमस्ते दोस्तों), − 128 (मैं हूँ स्विफ्टी);
+   their three digits nod (तीन-अंकीय); the minus nods (घटाव); then the second number moves UNDER the first, digit under digit,
+   and the three columns come (ऊपर-नीचे लिखकर); the line; the ones borrow a ten and the answer comes, ones first (घटाना
+   सीखेंगे). No children, no blocks.
    It restarts with the greeting, plays once, no sounds. Art: assets/codex/cover_board.webp (codex.md) when it exists, else the
    board drawn in style.css (.cw-*).
    (round 13: "if needed add a character there it feels bit empty (only if it will look good)") the boy (assets/cover25/boy.webp)
@@ -10623,22 +10629,24 @@ PVModules.HTO_ROCKET = {
     if(kid)gsap.set(kid,{y:90,opacity:0});
     finished=false;
     tl=gsap.timeline({paused:true,onComplete:built});scene._coverTimeline=tl;
-    /* "नमस्ते दोस्त": 452; "मैं हूँ स्विफ्टी": − 128 beside it */
+    /* "नमस्ते दोस्तों": 452; "मैं हूँ स्विफ्टी": − 128 beside it */
     if(kid)tl.to(kid,{y:0,opacity:1,duration:.7,ease:"back.out(1.5)"},.1);
     da.forEach((d,i)=>tl.to(d,{opacity:1,y:0,duration:.55,ease:"bounce.out"},.45+i*.16));
     tl.to(W.minus,{opacity:1,duration:.3},2.1);
     db.forEach((d,i)=>tl.to(d,{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},2.3+i*.14));
-    /* "तीन अंकों की संख्याएँ" (4.8 s): each number's three digits nod in turn */
-    KS.forEach((k,i)=>{const t=4.8+i*.24,e=W.box("b",k);tl.to(da[i],{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t);
+    /* "तीन-अंकीय" (3.84 s): each number's three digits nod in turn */
+    KS.forEach((k,i)=>{const t=3.9+i*.24,e=W.box("b",k);tl.to(da[i],{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t);
       if(e&&!e.classList.contains("pvs-blank"))tl.to(e,{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t+.1);});
-    /* "ऊपर-नीचे लिखकर" (6.0 s): the first number up, the second UNDER it - digit under digit - and the columns appear */
-    tl.to(W.a,{x:0,y:0,duration:.55,ease:"power2.inOut"},5.95)
-      .to(W.b,{keyframes:[{y:off.b.y*.4+40,duration:.3,ease:"power1.out"},{x:0,y:0,duration:.45,ease:"power2.inOut"}]},6.05)
-      .to(W.minus,{x:0,y:0,duration:.6,ease:"power2.inOut"},6.1);
-    bands.forEach((b,i)=>tl.to(b,{opacity:1,duration:.2},6.6+i*.12).to(b,{opacity:.5,duration:.45},7.1+i*.12));
-    tl.to(W.line,{scaleX:1,duration:.35,ease:"power2.out"},7.0).to(W.q,{opacity:1,duration:.3},7.2);
-    /* "घटाना" (7.3 s): a column that cannot subtract borrows a ten - cut, "+10" across, cut - then the answer, ones first */
-    let t=7.45;
+    /* "घटाव" (5.23 s): the minus nods */
+    tl.to(W.minus,{scale:1.35,duration:.16,yoyo:true,repeat:1,ease:"power1.out"},5.25);
+    /* "ऊपर-नीचे लिखकर" (7.16 s): the first number up, the second UNDER it - digit under digit - and the columns appear */
+    tl.to(W.a,{x:0,y:0,duration:.55,ease:"power2.inOut"},7.05)
+      .to(W.b,{keyframes:[{y:off.b.y*.4+40,duration:.3,ease:"power1.out"},{x:0,y:0,duration:.45,ease:"power2.inOut"}]},7.15)
+      .to(W.minus,{x:0,y:0,duration:.6,ease:"power2.inOut"},7.2);
+    bands.forEach((b,i)=>tl.to(b,{opacity:1,duration:.2},7.6+i*.12).to(b,{opacity:.5,duration:.45},8.0+i*.12));
+    tl.to(W.line,{scaleX:1,duration:.35,ease:"power2.out"},7.9).to(W.q,{opacity:1,duration:.3},8.1);
+    /* "घटाना" (8.25 s): a column that cannot subtract borrows a ten - cut, "+10" across, cut - then the answer, ones first */
+    let t=8.3;
     P.steps.filter(st=>st.lend).forEach(st=>{
       tl.call(()=>W.amber(st.k),null,t).call(()=>W.mark(st.from,st.fromTop,true),null,t+.15)
         .call(()=>carry(st.from,st.k),null,t+.6).call(()=>W.mark(st.k,st.top,true),null,t+1.05);t+=1.35;});
@@ -10661,7 +10669,7 @@ PVModules.HTO_ROCKET = {
     else if(scene._reviewHold||!active||document.hidden||(typeof GamePause!=="undefined"&&GamePause.paused))tl.pause();
     else if(matchMedia("(prefers-reduced-motion:reduce)").matches)final();
     else {if(restart){restart=false;build();}tl.play();}
-    if(!finished){const tt=tl.time();scene.dataset.phase=tt<4.8?"first":tt<6.0?"columns":tt<7.4?"second":"subtract";}else scene.dataset.phase="done";
+    if(!finished){const tt=tl.time();scene.dataset.phase=tt<3.9?"first":tt<7.05?"columns":tt<8.3?"second":"subtract";}else scene.dataset.phase="done";
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

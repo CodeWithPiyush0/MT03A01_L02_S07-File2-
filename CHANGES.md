@@ -1,3 +1,94 @@
+# MT03A01_L02_S07 — round 19: cover and end-screen VO per the QA checklist (2026-12-14)
+
+Source: the user's message of 2026-12-14 ("fix the cover page VO and end celebration screen VO as per checklist"), with the wording they picked when asked (cover: "Keep self-intro too"; end: "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!"). Checklist: HTML_FLN Self Review Checklist. File2 only. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| V1 | Title screen VO: Swiftie says "नमस्ते दोस्तों", then the title and the lesson's introduction in one clear sentence, in no more than 10 s | ✅ | `vo_landing` is now «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें ऊपर-नीचे लिखकर घटाना सीखेंगे।». It speaks the on-screen title "3-अंकीय संख्याओं का घटाव". The clip is **9.84 s** (speech 0.28–9.46 s). It was "नमस्ते दोस्त! … आज हम तीन अंकों की संख्याएँ ऊपर-नीचे लिखकर घटाना सीखेंगे।" (9.05 s, no title). At the usual pace the new line was 10.8 s, so this one clip is 4% quicker and its three pauses are ~0.55 s instead of ~0.78 s (tools/edge_vo.py `TIGHT`). |
+| V2 | End screen VO: one of the checklist's standard end lines | ✅ | `vo_cel` is now «बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!» (4.34 s), the first line on the checklist's list. It was «शाबाश! आपने कर दिखाया।» (the deck's page 16; the same file as File1's). The end Swiftie's lip-sync track was re-measured from the new clip (`end_anim.track`, 4335 ms). Measured: sfx_celebrate, then her jump, then vo_cel with talk frames until 4.34 s, then idle. 0 errors. |
+
+## Decisions (round 19)
+- **The cover board is re-timed to the new greeting** (app.js, cover hto_write). Each beat is set to its word's time in the new clip, taken from the voice's own word marks and fitted to the clip's measured phrases:
+  - 452 on "नमस्ते दोस्तों" (unchanged);
+  - − 128 on "मैं हूँ स्विफ्टी" (unchanged);
+  - the digits nod on "तीन-अंकीय" (3.84 s; was 4.8 s);
+  - **new:** the minus nods on "घटाव" (5.23 s), so the board isn't still through the title sentence;
+  - the second number moves under the first and the columns come on "ऊपर-नीचे" (7.16 s; was 6.0 s);
+  - the borrow and the answer on "घटाना" (8.25 s; was 7.3 s).
+- **The Play button still comes once the board is done,** about 1.0–1.1 s after the line ends, as before (it waits for "sg-cover-built").
+- **Same voice as the rest of the lesson:** both clips were made with the stand-in Edge voice (hi-IN-SwaraNeural), as were the greeting and most of the lesson's lines. The old end clip was File1's (another voice), so the end line now matches the lesson's voice.
+- **The pace setting is kept in the tool** (`TIGHT` in tools/edge_vo.py; `finish(…, pause)` in tools/build_vo.py, default 0.40 as before). A re-run of `edge_vo.py vo_landing` gives the same ≤10 s clip. Every other clip is made exactly as before.
+- Old clips kept in `vo_source/replaced_r19/` (local, not in git).
+
+## Card diff (round 19)
+- card.json / index.html / MT03A01_L02_S07.html: `assets.audio_text.vo_landing` and `.vo_cel` (the new lines); `end_anim.track` (bits re-measured, ms 3240 → 4335). Both are consequences of V1 / V2.
+- tools/lessons.py: the two lines. tools/vo_script.json: regenerated with them.
+- assets/voiceover: vo_landing.ogg, vo_cel.ogg (new clips). app.js `ASSET_SIZES`: their two sizes.
+- app.js: the cover board's times and its comments (above).
+- tools/edge_vo.py, tools/build_vo.py: the per-clip pace setting.
+- index.html = MT03A01_L02_S07.html: `app.js?v=` → `20261214b`.
+
+## EAR-CHECK (round 19)
+Both new clips are synthesized (Edge TTS stand-in voice). A person should hear them before delivery:
+- `vo_landing`: check "तीन-अंकीय" and "इन्हें" sound right, and that the slightly quicker pace and shorter pauses still feel calm.
+- `vo_cel`: check "बहुत बढ़िया, दोस्त!" sounds cheerful, and that Swiftie's mouth follows it on the end screen.
+
+## Verification (round 19)
+- **Cover** (Selenium, 4 runs): the board's beats land on their words. In headless Chrome the board runs 0.3–0.4 s ahead of the sound, the same in the committed build, because the board starts when the clip is asked to play. Screenshots at 1.0 / 2.6 / 4.2 / 5.35 / 7.5 / 8.6 / 9.6 s and at Play-ready. The minus's nod, measured by seeking the timeline: scale 1 → 1.35 → 1 between 5.25 and 5.6 s.
+- **End screen:** the new clip plays; jump, then talk, then idle; 0 errors.
+- **Mount sweep:** 28/28 lines, no errors. **Dev-menu navigation test:** 17 clips, 0 bad, 0 in transition, 0 errors. **P6 autoplay:** on to the end screen, 0 errors.
+- `node` syntax check of app.js: OK.
+- Played by script, not by a person on a device, and **not listened to** (see EAR-CHECK).
+
+## Observations: noticed, NOT changed
+- **The end line uses तुम** ("तुमने कमाल कर दिया"), while the rest of the lesson speaks with आप (लिखिए, चुनिए, "अब आपकी बारी"). This was your pick, made knowing about the clash. If you want one form throughout, "शाबाश! आज तो कमाल कर दिया!" is the standard line with neither form.
+- **File1 has the same cover wording as File2's old line** ("नमस्ते दोस्त!", no title) and the old end line. File1 was not touched.
+
+# MT03A01_L02_S07 — round 18: idle reminders follow File1's rule (2026-12-14)
+
+Source: the user's message of 2026-12-14 ("do one thing, for the inactivity VOs, nudges rule follow my file1 as it has implemented well in that file"). File2 only; File1 was read and measured, not edited. Nothing was committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+**File1's rule, as its code and pages run it:**
+- After 12 s of quiet (no tap, no line), the step's last line plays again. The 1st reminder is the line only.
+- From the 2nd reminder on, the visual nudge comes **at the same moment as the line**: the hand (with sfx_nudge the first time it appears), or the option cards' pulse.
+- This repeats after each further 12 s of quiet until the child taps. Any tap starts the count again.
+- Measured in File1: slide 13, sfx_nudge + line + hand together at 62.2 s; slide 6, line + card pulse together at 45.6 s; slide 4, sfx_nudge + line together at 56.5 s.
+
+## Checklist
+| # | change | status | proof |
+|---|---|---|---|
+| I1 | the reminder's hand comes with the line, as in File1 (bot pages G1–G3, practice P1–P3, the G4 fix page) | ✅ | `HTOS_idle` (app.js) now puts the hand up when the reminder line starts. Before, it waited until the line ended. Measured after the change: **P1**: 1st reminder 28.0 s line only; 2nd 45.0 s sfx_nudge + line + hand together; then line + hand every ~17 s (62.1, 79.1, 96.2 s). Before: line at 43.0 s, hand 5 s later at 48.0 s. **G1**: 1st reminder 31.7 s line only; 2nd 53.1 s line + hand together; then 74.5 s and 96.3 s. Before: line at 51.1 s, hand at 60.5 s. Same cadence as File1 (slide 4 ~21.5 s, slide 13 ~17 s). |
+| I2 | the rocket cans pulse from the 2nd reminder, as File1's option cards do (P4–P6) | ✅ | New rule in style.css: `.mq-opts.in.rk-cans .mq-opt.idle-pulse`. The cans' bob animation had replaced the pulse, so it never showed. Now the pulse runs with the bob. Measured on **P4**: 1st reminder 35.7 s line only; 2nd 53.8 s line + `mqIdlePulse` on the cans together. Before: line only, every time. |
+
+## Decisions (round 18)
+- **Kept the cadence** (12 s of quiet after each line, `IDLE_MS`). It is already File1's: the shared idle code (`pvIdleT`, `pvIdleCount`, `pvIdleVisual`) is identical in both files.
+- **Kept the step's opening hand on G1–G3** (the hand that shows the + button or block when a step starts). File1 does the same on its build steps (its HTO_MEET puts the hand on the button as the step's line plays). It stays up through the 1st reminder, as in File1.
+- **The shared reminder loops were already identical to File1's** (the options, the keypad, and the HTO_MEET, HTO_MAT and HTO_SWEETS modules). Only File2's own helper (`HTOS_idle`) and the rocket cans' CSS differed, so only those changed.
+- **A revealed can keeps its green glow:** if it also gets the idle pulse, the reveal rule (later in style.css) wins.
+- **Reduced motion:** the cans' existing `animation:none !important` rule also stops the new pulse.
+
+## Card diff (round 18)
+None: `card.json` and `tools/lessons.py` are unchanged. No VO or picture changed.
+- app.js: `HTOS_idle`. The hand is placed before the line, from the 2nd reminder; the after-line hand was removed. Comment updated.
+- style.css: +1 rule (the cans' idle pulse) with its comment.
+- index.html = MT03A01_L02_S07.html: `style.css?v=` and `app.js?v=` → `20261214a`.
+
+## EAR-CHECK (round 18)
+No new sounds or VO. sfx_nudge (already in the game) now plays with the 2nd reminder's line on P1–P3, as it does in File1. Worth one listen to check that the two together sound right.
+
+## Verification (round 18)
+- **Idle logs** (Selenium, no taps, 80–100 s each): G1, P1, P4 and G4, numbers above. 0 console errors.
+- **Autoplays:** G1 (2 wrong keys, wrong picks), G4 (2 wrong keys), P1 (2 wrong keys) and P4 (a wrong can) all finished, 0 errors.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Dev-menu navigation test:** 17 clips, 0 bad, 0 in transition, 0 errors.
+- `node` syntax check of app.js: OK.
+- Clicked by script, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **G4 (find the mistake) shows no visual on any reminder** until the child has picked the wrong digit, because there is nothing to point at that would not give the answer away. Before the pick, every reminder is the line only. Once a digit is being fixed, the hand comes with the line on the answer box. This is the same as before this round; tell me if you want a non-revealing visual there, for example a pulse on the whole sum.
+- On G1–G3 the step's opening hand stays up between reminders, so from the 2nd reminder on its sound (sfx_nudge) doesn't play again. File1 behaves the same on its build steps.
+
 # MT03A01_L02_S07 — Swiftie stays inside her blue circle (2026-12-13)
 
 User: "In celebration the swifty is getting out the circle please fix it asap" (File8 and File2, same sprite sheets).

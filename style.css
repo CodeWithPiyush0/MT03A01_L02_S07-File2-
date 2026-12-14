@@ -3541,6 +3541,10 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .mq-opts.rk-cans .mq-opt{position:relative;width:150px;height:150px;padding:0;border:none !important;background:none !important;box-shadow:none !important;font-size:44px;overflow:visible;}
 .mq-opts.in.rk-cans .mq-opt{animation:mdPop .45s cubic-bezier(.3,1.6,.5,1) forwards,rkBob 2.4s ease-in-out var(--bob,0s) infinite;}
 @keyframes rkBob{0%,100%{translate:0 0;}50%{translate:0 -8px;}}
+/* (user 2026-12-14: «for the inactivity VOs, nudges rule follow my file1») the idle reminder's pulse on the cans still in play, from
+   the 2nd reminder, as File1's option cards breathe (.mq-opt.idle-pulse) - the bob above had taken its place, so it never showed.
+   The bob goes on under it (translate / scale apart); a revealed can keeps its glow (.pvs-reveal, below, wins) */
+.mq-opts.in.rk-cans .mq-opt.idle-pulse{animation:mdPop .45s cubic-bezier(.3,1.6,.5,1) forwards,rkBob 2.4s ease-in-out var(--bob,0s) infinite,mqIdlePulse 2.2s ease-in-out infinite;}
 .rk-can-art{position:absolute;left:15px;top:0;width:120px;height:150px;overflow:visible;}
 .rk-can-body{fill:#2FA3FF;stroke:#0F5FB0;}
 /* (round 6, X5b) the number is printed ON the can body (white, outlined) - no white tag; placed on the body itself (the art is 15 px in, the body centre 75 / 86 px) - the option box is wider than the can */
