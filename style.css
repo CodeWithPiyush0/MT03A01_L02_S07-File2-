@@ -3321,6 +3321,11 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .pv-src-bar.pvh-srcbar.pvh-pm .pv-plus.pulse{animation:pvBtnPulse 1.15s cubic-bezier(.34,.62,.3,1) infinite;}
 .pv-src-bar.pvh-srcbar.pvh-pm .pv-src.done{opacity:.45;filter:grayscale(.7);}
 @media (prefers-reduced-motion:reduce){ .pv-src-bar.pvh-srcbar.pvh-pm .pv-plus.pulse{animation:none;} }
+/* (MT03A01_L02_S07 round 24 - user 2026-12-15: "do the same for HTO buttons in file 2", after File1's "increase the space between
+   HTO buttons … when i gave it to kid he got confused") the + box's halves ([block +] | [block +] | [block +], T2, T3, G1, G2)
+   wider apart: 27 px more each side of the thin line, so a half's + and the next half's block are 108 px apart (were 54); the
+   box stays centred where it was. The same rule as File1's */
+.pv-src-bar.pvh-srcbar .pv-src-div{margin:16px 27px;}
 /* (SME 2026-12-09, point 10: "the box made in each digit … should have either pulse and glow effect") a digit being said no longer
    gets a yellow box: it glows (a warm halo round the figure itself) and breathes while it is lit */
 .pvh-n.pvh-lit,.pvh-dg.pvh-lit,.tt-tk-body .pvh-n.pvh-lit{background:none;box-shadow:none;border-radius:0;
@@ -3579,6 +3584,11 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .pvh-blk.pvs-lx:not(.pv-pop){animation:pvhPulse 1.2s cubic-bezier(.45,0,.55,1) var(--ph,0ms) infinite;will-change:transform;}
 .pvh-blk.pvh-o.pvs-lx:not(.pv-pop){animation-name:pvhPulseO;}
 .pvh-blk.pv-taken.pvs-lx{opacity:.75;}
+/* (MT03A01_L02_S07 round 23: "when we remove the hundred blocks it gets gray but this gray is not same as tens and ones gray please
+   make sure both gray is same") the hundred is dark blue art, the ten green and the one yellow: grayscale(1) alone left a taken
+   hundred darker (212 on screen vs 231 / 237). contrast + brightness lift its grey to the same tone and shading as theirs
+   (fitted on the three images: mean 230.8 vs 230.9, spread 12.6 vs 12.5); it holds at the .75 of a lit taken column too */
+.pvh-blk.pvh-h.pv-taken{filter:grayscale(1) contrast(.62) brightness(1.5);}
 @media (prefers-reduced-motion:reduce){ .pvh-blk.pvs-lx:not(.pv-pop){animation:none;outline:3px solid #FFC93C;} }
 /* (point 7) one tap layer per column */
 .pvs-bz{border-radius:0;}

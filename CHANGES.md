@@ -1,3 +1,65 @@
+# MT03A01_L02_S07 — round 24: the + box's halves wider apart (2026-12-15)
+
+Source: the user's message of 2026-12-15 ("do the same for HTO buttons in file 2", after File1's "increase the space between HTO buttons … when i gave it to kid he got confused"). File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | every page with the + box (T2, T3, G1, G2) | "do the same for HTO buttons in file 2" | ✅ | The thin line between the box's halves has 27 px more each side, so a half's + and the next half's block are 108 px apart (were 54) — the same rule as File1's (`style.css`, `.pv-src-bar.pvh-srcbar .pv-src-div{margin:16px 27px;}`). The box stays centred where it was: T2/T3 x 322–1011 (was 376–957), G1/G2 x 517–1206 (was 571–1152), clear of the bot (ends at 393) and of nothing else. Inside a half nothing moved. The hand's demo still lands on the सैकड़ा +. |
+
+## How I read the point (correct any)
+- **R1:** "the same" = File1's spacing of the H / T / O buttons. File2 has no − buttons and no sweets bar; its only such control is the + box of T2, T3, G1 and G2, so that is what is spread. The take-away pages (blocks tapped in the table) have no buttons to spread.
+
+## Decisions (round 24)
+- **Only the gap between the halves changes.** The buttons, the block pictures, the box's height and its centre are unchanged.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261215r24` in both HTML files.
+
+## Card diff (round 24)
+`card.json` is byte-identical to the pre-round copy. index.html and MT03A01_L02_S07.html differ from before only in the two `?v=` strings. app.js is unchanged. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 24)
+No sound changed.
+
+## Verification (round 24)
+- **Box probes:** T2, T3, G1, G2 held with the box shown — the gaps and the box's edges as in row 1; 0 errors, 0 missing files.
+- **Files:** style.css stays CRLF (0 bare LF); index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- None.
+
+# MT03A01_L02_S07 — round 23: one grey for taken hundreds, tens and ones (2026-12-15)
+
+Source: the user's message of 2026-12-15. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | every page that takes blocks away (T1–T3, G1–G3, P1–P3) | "when we remove the hundred blocks it gets gray but this gray is not same as tens and ones gray please make sure both gray is same" | ✅ | **Cause:** a taken block keeps its own art, turned grey (`grayscale(1)`, 30% opacity). The hundred art is dark blue, the ten green and the one yellow, so the hundred came out a darker grey.<br>**Fix:** style.css adds `.pvh-blk.pvh-h.pv-taken{filter:grayscale(1) contrast(.62) brightness(1.5);}`. The values were fitted on the three images, so the hundred's grey has the same tone and shading as the ten's and one's (average 230.8 against 230.9, spread 12.6 against 12.5).<br>**Measured on screen** (average grey inside the taken blocks, 0–255):<br>• G1 before: hundred 212, ten 231, one 237;<br>• G1 after: hundred 231, ten 231, one 237;<br>• G1 with the taken blocks lit (75%, the «… में से» beat): hundred 197, ten 198, one 213;<br>• P1 (held at the hundreds digit): hundred 232, ten 232, one 238.<br>**Screenshots:** `grey_3.png` before and after, plus a zoomed crop. 0 errors. |
+
+## How I read the point (correct any)
+- **R1:** "tens and ones gray" is the target, and the hundred is brought to it. The ten and one greys are not touched; they differ from each other by a few steps (231 / 237) because their colours differ. That is pre-existing and was not raised (see Observations).
+
+## Decisions (round 23)
+- **Only the hundred's taken style changes.** Nothing else changes: not the blocks before they are taken, not the bright copy that flies off when a block is taken, not the 30% / 75% opacities.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261215r23` in both HTML files.
+
+## Card diff (round 23)
+`card.json` is byte-identical to the pre-round copy. index.html and MT03A01_L02_S07.html differ from before only in the two `?v=` strings. app.js is unchanged. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 23)
+No sound changed.
+
+## Verification (round 23)
+- **Grey probes:** G1 (held at the cards; once more with the taken blocks lit) and P1 (held at the hundreds digit), as in row 1; 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors. The element counts on P5 and P6 differ by a few from round 22: the rocket's particles are counted at a fixed moment.
+- **Files:** style.css stays CRLF (0 bare LF); index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **A taken one (yellow) is a few steps lighter than a taken ten (green):** 237 against 231, and 213 against 198 when lit. It is hard to see and was not part of the point. Say if all three should be made exactly equal.
+- **The rocket pages (P4–P6) have no block table:** their table is the written sum, so this change does not reach them.
+
 # MT03A01_L02_S07 — round 22: the bot's base, the options' idle pulse (2026-12-15)
 
 Source: the user's message of 2026-12-15. File2 only (File1 was only read, for its pulse). Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
@@ -10,7 +72,7 @@ Source: the user's message of 2026-12-15. File2 only (File1 was only read, for i
 
 ## How I read the points that leave room (correct any)
 - **R1 (row 1):** only the blue bar goes. The wheels stay exactly where they are, at the body's lower corners, so nothing else on the page moves.
-- **R2 (row 2):** the options pages are G1–G3 (the battery cards) and P4–P6 (the fuel cans). Both use File1's pulse (the cards breathe to 104%, one beat every 2.2 s), and both run the same card code. The pulse now starts with the 1st reminder at 12 s, as File1 does since its 2026-12-15 change; before, it waited for the 2nd reminder. It stops when the right answer is tapped, as in File1. P1–P3 have a keypad and digit boxes, not options, so they are not changed (see Observations).
+- **R2 (row 2):** the options pages are G1–G3 (the battery cards) and P4–P6 (the fuel cans). Both use File1's pulse (the cards breathe to 104%, one beat every 2.2 s), and both run the same card code. The pulse now starts with the 1st reminder at 12 s, as File1 does since its 2026-12-15 change; before, it waited for the 2nd reminder. Any tap on a card stops it, and the next reminder starts it again (see Decisions: File1 keeps pulsing until the right tap). P1–P3 have a keypad and digit boxes, not options, so they are not changed (see Observations).
 
 ## Decisions (round 22)
 - **Taken without asking.** R1 and R2 are the choices made where the points leave room. Each can be changed back on its own.
