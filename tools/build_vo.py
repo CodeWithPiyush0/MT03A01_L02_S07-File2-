@@ -69,6 +69,22 @@ def finish(src, dst, pause=0.40):
     m = json.loads(re.findall(r"\{[^{}]*\}", p.stderr)[-1])
     ln = (f"loudnorm=I={LUFS}:TP=-1.5:LRA=7:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    if not re.match(r"^-?\d", str(m.get("input_i", ""))):
+        # (round 21) a clip under one 0.4 s loudness block (vo_num_6, «छह») measures -inf. Measure its trimmed speech looped
+        # back to back four times instead (the same sound, no pauses between, so the speech's own loudness) and apply that
+        # gain as a plain volume change, kept under the -1.5 dB peak. Not loudnorm: four identical copies measure LRA 0, and
+        # loudnorm then drops its linear mode for the dynamic one, which on a 1 s clip lifts the word ~6 dB too loud.
+        fd, tw = tempfile.mkstemp(suffix=".wav"); os.close(fd)
+        try:
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", core, tw], check=True)
+            p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-stream_loop", "3", "-i", tw, "-af",
+                                f"loudnorm=I={LUFS}:TP=-1.5:LRA=7:print_format=json", "-f", "null", "-"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+        finally:
+            os.remove(tw)
+        m = json.loads(re.findall(r"\{[^{}]*\}", p.stderr)[-1])
+        gain = min(LUFS - float(m["input_i"]), -1.5 - float(m["input_tp"]))
+        ln = f"volume={gain:.2f}dB"
     af = core + "," + ln + f",aresample=48000,adelay={int(LEAD * 1000)}:all=1,apad=pad_dur={TAIL}"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src, "-af", af, "-ac", "1", "-ar", "48000",
                     "-c:a", "libopus", "-b:a", "32k", "-vbr", "on", "-application", "voip", dst], check=True)

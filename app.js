@@ -349,7 +349,7 @@ function stopAudio(){
   setPlaying(false);
 }
 /* play(src, onEnd): real clip if the path exists; silent beat if missing/blocked. */
-function play(src, onEnd, owner){
+function play(src, onEnd, owner, from){
   if(owner !== undefined && owner !== _mountTok) return;
   stopAudio(); setPlaying(true);
   const tok = _playTok, mount = _mountTok;
@@ -366,9 +366,13 @@ function play(src, onEnd, owner){
     a.src = Assets.url(src); setPlaying(true);   // re-apply now the src is known, so the right chip lights
     /* the browser refuses sound before the first tap (its autoplay policy - the live site, not the app): "vo-blocked",
        and the clip is over at once, so that first tap can start it again (live version: the cover's greeting never played) */
-    a.play().catch(e =>{ if(tok !== _playTok) return;
+    const start = ()=> a.play().catch(e =>{ if(tok !== _playTok) return;
       if(e && e.name === "NotAllowedError"){ document.dispatchEvent(new Event("vo-blocked")); fire(); return; }
       setTimeout(fire, 1200); });
+    /* (round 21) from: the clip starts that many seconds in (an idle reminder's last sentence) - it is sought first, then played */
+    if(from > 0){ const seek = ()=>{ if(tok !== _playTok) return; try{ a.currentTime = from; }catch(e){} start(); };
+      if(a.readyState >= 1) seek(); else a.addEventListener("loadedmetadata", seek, { once: true }); }
+    else start();
     /* WATCHDOG: whatever waits on this clip's end (आगे, the next line, the play button) can never be stranded by a clip
        that stalls mid-way or never reports `ended`: the clip's remaining length + 3s grace, re-armed while it is still
        really moving on. No length yet (metadata stuck): 15s. */
@@ -623,6 +627,9 @@ function recordResult(slide, firstTry){
 /* QA checklist 2026-10-05: "inactivity nudges are activated after 7 seconds" - one value for every idle nudge in the
    lesson (the card's nudge_timeout_ms, per phase, says the same); lead review 2026-11-27: "increase it to double … 12 sec" */
 const IDLE_MS = 12000;
+/* (MT03A01_L02_S07 round 21, SME: "Inactivity me jo last sentence ho, wo play ho … To inactivity me sirf play ho «सही संख्या चुनिए।»")
+   an idle reminder passes this to its line (C.cue(role, cues, PV_IDLE)): the line plays from its last sentence (CARD.assets.audio_last) */
+const PV_IDLE = Object.freeze({ idle: true });
 /* (user 2026-12-04: "if I tap on speaker button in 5th second the VO repeats and plus the inactive VOs also repeats so it clashes")
    every inactivity timer counts QUIET time only: when it is due while a voice plays it waits for it, and a voice that ended
    lately (the speaker's replay, a hint, the page's own line) restarts the count - the reminder comes IDLE_MS after the last
@@ -1128,21 +1135,28 @@ const PVK = (function(){
       right: role => role === "correct" && C.late && audioFor(slide, "correct_late") ? "correct_late" : role,
       wait: ms => wait(ms).then(()=> C.guard()),
       say(role){ return C.cue(role, []); },
-      cue(role, cues){
+      cue(role, cues, o){
         cues = (cues || []).filter(p => typeof p[0] === "number" && isFinite(p[0])).sort((p, q)=> p[0] - q[0]);   // (a cue the card has no time for is left out - it would hold back every cue after it)
         let i = 0; const fireTo = f =>{ while(i < cues.length && cues[i][0] <= f){ try{ cues[i][1](); }catch(e){ console.error(e); } i++; } };
         role = C.right(role);
         return new Promise(res =>{
           if(!C.alive()) return res();
           const src = audioFor(slide, role);
+          /* (round 21, row 2) o.idle - an idle reminder: only the line's last sentence (CARD.assets.audio_last[clip]: where it starts,
+             s); the cues before it are passed over, the rest fire as usual */
+          const id = src && o && o.idle ? (src.split("/").pop() || "").replace(/\.[^.]+$/, "") : "";
+          const from = id && CARD.assets && CARD.assets.audio_last ? +CARD.assets.audio_last[id] || 0 : 0;
+          let skipped = !from;
+          const skip = d =>{ if(skipped || !(d > 0)) return; skipped = true; const f0 = from / d - .01; while(i < cues.length && cues[i][0] < f0) i++; };
           if(src) C.cur = role;
-          fireTo(0);
+          if(!from) fireTo(0);
           if(!src){ const t0 = performance.now(); const tick = ()=>{ if(!C.alive()) return res(); const f = (performance.now() - t0) / 700;
               fireTo(f); if(f >= 1) res(); else requestAnimationFrame(tick); }; if(cues.length) requestAnimationFrame(tick); else res(); return; }
           let raf = 0;
           const tick = ()=>{ if(!C.alive()) return; const d = voEl.duration;
-            if(isFinite(d) && d > 0 && srcOf(voEl) === src) fireTo(voEl.currentTime / d); raf = requestAnimationFrame(tick); };
-          play(src, ()=>{ cancelAnimationFrame(raf); if(C.alive()) fireTo(1); res(); }, mtok);
+            if(isFinite(d) && d > 0 && srcOf(voEl) === src){ if(!skipped && voEl.currentTime >= from - .05) skip(d); if(skipped) fireTo(voEl.currentTime / d); }
+            raf = requestAnimationFrame(tick); };
+          play(src, ()=>{ cancelAnimationFrame(raf); skip(voEl.duration); if(C.alive()) fireTo(1); res(); }, mtok, from);
           raf = requestAnimationFrame(tick);
         }).then(()=> C.guard());
       },
@@ -1647,9 +1661,12 @@ Object.assign(PVK, (function(){
       const idlePulse = on => els.forEach(x => x.classList.toggle("idle-pulse", !!on && !x.classList.contains("locked") && !x.classList.contains("pv-gone")));
       const arm = ()=>{ clearTimeout(idleT); idleT = pvIdleT(()=>{
         if(!C.alive() || busy || over) return;
-        if(pvIdleVisual()) idlePulse(true);                                       // (checklist: the 1st reminder is the line only)
+        /* (MT03A01_L02_S07 round 22, row 2: "after 12 seconds of inactivity, we repeat the VO, I want in all the screen where we have
+           options, the options will have pulse animation just like my file1") from the 1st reminder, with its line - as File1 now does */
+        idlePulse(true);
         busy = true; const r = M.reask || cfg.reask || "ask";                    // (M.reask: the last help's line - SME 2026-12-01)
-        Promise.resolve(typeof r === "function" ? r() : C.say(r)).then(()=>{ busy = false; arm(); }, ()=>{}); }, IDLE_MS); };
+        /* (round 21, row 2) PV_IDLE: the line from its last sentence (a one-sentence line plays whole) */
+        Promise.resolve(typeof r === "function" ? r(PV_IDLE) : C.cue(r, [], PV_IDLE)).then(()=>{ busy = false; arm(); }, ()=>{}); }, IDLE_MS); };
       async function onWrong(o){
         wrong++; busy = true; clearTimeout(idleT);
         try{ XAPI.send("question_answered", { slide_id: slide.id, type: slide.type, phase: slide.phase }, { is_correct: false, attempt: wrong, score: 0 }); }catch(e){}
@@ -1695,6 +1712,7 @@ Object.assign(PVK, (function(){
       els.forEach(o => o.addEventListener("click", ()=>{
         if(busy || over || !C.alive() || o.classList.contains("locked")) return;
         stopNudge(); clearTimeout(idleT);
+        idlePulse(false);   // (round 22, row 2) the pulse is the inactivity cue: a tap ends it (no pulse under the help lines or on the cards a 3rd try fades); the next reminder starts it again
         if(o === right) onRight(o).catch(()=>{}); else onWrong(o).catch(()=>{});
       }));
       C.mcq = M;
@@ -5036,159 +5054,150 @@ const ASSET_SIZES = {
   "assets/swifty/tryagain-cutout.webp": 811698,
   "assets/swifty/wave-soft.webp": 2101024,
   "assets/voiceover/sfx_celebrate.ogg": 8344,
-  "assets/voiceover/vo_cel.ogg": 16411,
-  "assets/voiceover/vo_g1_build.ogg": 36216,
-  "assets/voiceover/vo_g1_built.ogg": 23083,
-  "assets/voiceover/vo_g1_correct.ogg": 28233,
-  "assets/voiceover/vo_g1_correct_late.ogg": 23897,
-  "assets/voiceover/vo_g1_h2.ogg": 18103,
-  "assets/voiceover/vo_g1_prompt.ogg": 15787,
-  "assets/voiceover/vo_g1_reveal.ogg": 10868,
-  "assets/voiceover/vo_g1_rm_h.ogg": 20420,
-  "assets/voiceover/vo_g1_rm_o.ogg": 27407,
-  "assets/voiceover/vo_g1_rm_t.ogg": 20231,
-  "assets/voiceover/vo_g1_sub.ogg": 34190,
-  "assets/voiceover/vo_g2_build.ogg": 20105,
-  "assets/voiceover/vo_g2_correct.ogg": 25469,
-  "assets/voiceover/vo_g2_correct_late.ogg": 20352,
-  "assets/voiceover/vo_g2_h2.ogg": 18392,
-  "assets/voiceover/vo_g2_now_o.ogg": 11204,
-  "assets/voiceover/vo_g2_opened_o.ogg": 15807,
-  "assets/voiceover/vo_g2_prompt.ogg": 13586,
-  "assets/voiceover/vo_g2_regroup_o.ogg": 28720,
-  "assets/voiceover/vo_g2_reveal.ogg": 10493,
-  "assets/voiceover/vo_g2_rm_o.ogg": 17354,
-  "assets/voiceover/vo_g2_rm_t.ogg": 20702,
-  "assets/voiceover/vo_g2_sub.ogg": 23123,
-  "assets/voiceover/vo_g2_zero_h.ogg": 20253,
-  "assets/voiceover/vo_g3_correct.ogg": 27601,
-  "assets/voiceover/vo_g3_correct_late.ogg": 22571,
-  "assets/voiceover/vo_g3_h2.ogg": 18534,
-  "assets/voiceover/vo_g3_prompt.ogg": 16198,
-  "assets/voiceover/vo_g3_regroup_t.ogg": 27123,
-  "assets/voiceover/vo_g3_reveal.ogg": 10662,
-  "assets/voiceover/vo_g3_rm_h.ogg": 19937,
-  "assets/voiceover/vo_g3_rm_o.ogg": 8322,
-  "assets/voiceover/vo_g3_rm_t.ogg": 13511,
-  "assets/voiceover/vo_g3_sub.ogg": 33548,
-  "assets/voiceover/vo_g4_ask.ogg": 26999,
-  "assets/voiceover/vo_g4_end.ogg": 32644,
-  "assets/voiceover/vo_g4_fix_chk.ogg": 11494,
-  "assets/voiceover/vo_g4_found_o.ogg": 41295,
-  "assets/voiceover/vo_g4_found_t.ogg": 37925,
-  "assets/voiceover/vo_g4_intro.ogg": 16709,
-  "assets/voiceover/vo_g4_more.ogg": 21862,
-  "assets/voiceover/vo_g4_wr2.ogg": 22537,
-  "assets/voiceover/vo_landing.ogg": 36992,
-  "assets/voiceover/vo_num_1.ogg": 2836,
-  "assets/voiceover/vo_num_2.ogg": 2747,
-  "assets/voiceover/vo_num_3.ogg": 3145,
-  "assets/voiceover/vo_num_4.ogg": 3099,
-  "assets/voiceover/vo_num_5.ogg": 2911,
-  "assets/voiceover/vo_num_6.ogg": 2718,
-  "assets/voiceover/vo_num_7.ogg": 3587,
-  "assets/voiceover/vo_num_8.ogg": 3141,
-  "assets/voiceover/vo_num_9.ogg": 2817,
-  "assets/voiceover/vo_p1_correct.ogg": 28548,
-  "assets/voiceover/vo_p1_correct_late.ogg": 23380,
-  "assets/voiceover/vo_p1_intro.ogg": 16095,
-  "assets/voiceover/vo_p1_lent_o.ogg": 19473,
-  "assets/voiceover/vo_p1_need_o.ogg": 11414,
-  "assets/voiceover/vo_p1_order.ogg": 19444,
-  "assets/voiceover/vo_p1_wr2_h.ogg": 8870,
-  "assets/voiceover/vo_p1_wr2_o.ogg": 9448,
-  "assets/voiceover/vo_p1_wr2_t.ogg": 9486,
-  "assets/voiceover/vo_p2_correct.ogg": 14890,
-  "assets/voiceover/vo_p2_correct_late.ogg": 9933,
-  "assets/voiceover/vo_p2_go_o.ogg": 20466,
-  "assets/voiceover/vo_p2_go_t.ogg": 21919,
-  "assets/voiceover/vo_p2_intro.ogg": 30055,
-  "assets/voiceover/vo_p2_wr2_h.ogg": 9408,
-  "assets/voiceover/vo_p2_wr2_o.ogg": 9037,
-  "assets/voiceover/vo_p2_wr2_t.ogg": 9399,
-  "assets/voiceover/vo_p2_zero_h.ogg": 29673,
-  "assets/voiceover/vo_p3_correct.ogg": 14991,
-  "assets/voiceover/vo_p3_correct_late.ogg": 10007,
-  "assets/voiceover/vo_p3_go_h.ogg": 20406,
-  "assets/voiceover/vo_p3_go_o.ogg": 21049,
-  "assets/voiceover/vo_p3_intro.ogg": 32614,
-  "assets/voiceover/vo_p3_now_t.ogg": 17827,
-  "assets/voiceover/vo_p3_regroup_t.ogg": 42969,
-  "assets/voiceover/vo_p3_wr2_h.ogg": 8901,
-  "assets/voiceover/vo_p3_wr2_o.ogg": 9528,
-  "assets/voiceover/vo_p3_wr2_t.ogg": 9607,
-  "assets/voiceover/vo_p4_correct.ogg": 27281,
-  "assets/voiceover/vo_p4_correct_late.ogg": 22178,
-  "assets/voiceover/vo_p4_game.ogg": 38766,
-  "assets/voiceover/vo_p4_h2.ogg": 55271,
-  "assets/voiceover/vo_p4_prompt.ogg": 22981,
-  "assets/voiceover/vo_p4_reveal.ogg": 11116,
-  "assets/voiceover/vo_p5_correct_late.ogg": 22547,
-  "assets/voiceover/vo_p5_h2.ogg": 54079,
-  "assets/voiceover/vo_p5_prompt.ogg": 22670,
-  "assets/voiceover/vo_p5_reveal.ogg": 11175,
-  "assets/voiceover/vo_p6_correct.ogg": 27966,
-  "assets/voiceover/vo_p6_correct_late.ogg": 23024,
-  "assets/voiceover/vo_p6_h2.ogg": 53507,
-  "assets/voiceover/vo_p6_launch.ogg": 12085,
-  "assets/voiceover/vo_p6_prompt.ogg": 23571,
-  "assets/voiceover/vo_p6_reveal.ogg": 10922,
-  "assets/voiceover/vo_pt_guided.ogg": 21018,
-  "assets/voiceover/vo_pt_practice.ogg": 9534,
-  "assets/voiceover/vo_pt_tutorial.ogg": 18083,
-  "assets/voiceover/vo_t1_build_h.ogg": 8948,
-  "assets/voiceover/vo_t1_build_o.ogg": 13025,
-  "assets/voiceover/vo_t1_build_t.ogg": 13235,
-  "assets/voiceover/vo_t1_built.ogg": 18266,
-  "assets/voiceover/vo_t1_digits.ogg": 21579,
-  "assets/voiceover/vo_t1_intro.ogg": 19840,
-  "assets/voiceover/vo_t1_left_h.ogg": 18720,
-  "assets/voiceover/vo_t1_left_o.ogg": 19880,
-  "assets/voiceover/vo_t1_left_t.ogg": 18104,
-  "assets/voiceover/vo_t1_rm_h.ogg": 13388,
-  "assets/voiceover/vo_t1_rm_o.ogg": 24571,
-  "assets/voiceover/vo_t1_rm_t.ogg": 22864,
-  "assets/voiceover/vo_t1_sub.ogg": 42393,
-  "assets/voiceover/vo_t1_task.ogg": 26053,
-  "assets/voiceover/vo_t1_total.ogg": 41740,
-  "assets/voiceover/vo_t2_build.ogg": 20504,
-  "assets/voiceover/vo_t2_built.ogg": 20196,
-  "assets/voiceover/vo_t2_cant_o.ogg": 39531,
-  "assets/voiceover/vo_t2_intro.ogg": 18884,
-  "assets/voiceover/vo_t2_left_o.ogg": 7283,
-  "assets/voiceover/vo_t2_now_o.ogg": 11561,
-  "assets/voiceover/vo_t2_open_o.ogg": 35512,
-  "assets/voiceover/vo_t2_rm_h.ogg": 12514,
-  "assets/voiceover/vo_t2_rm_o.ogg": 11509,
-  "assets/voiceover/vo_t2_rm_t.ogg": 14945,
-  "assets/voiceover/vo_t2_rule.ogg": 30597,
-  "assets/voiceover/vo_t2_sub.ogg": 39216,
-  "assets/voiceover/vo_t2_task.ogg": 23212,
-  "assets/voiceover/vo_t2_total.ogg": 42690,
-  "assets/voiceover/vo_t3_build.ogg": 20472,
-  "assets/voiceover/vo_t3_built.ogg": 21032,
-  "assets/voiceover/vo_t3_cant_t.ogg": 23518,
-  "assets/voiceover/vo_t3_intro.ogg": 19516,
-  "assets/voiceover/vo_t3_left_h.ogg": 6748,
-  "assets/voiceover/vo_t3_left_o.ogg": 7951,
-  "assets/voiceover/vo_t3_left_t.ogg": 7615,
-  "assets/voiceover/vo_t3_now_t.ogg": 8194,
-  "assets/voiceover/vo_t3_open_t.ogg": 17348,
-  "assets/voiceover/vo_t3_rm_h.ogg": 15311,
-  "assets/voiceover/vo_t3_rm_o.ogg": 21433,
-  "assets/voiceover/vo_t3_rm_t.ogg": 16727,
-  "assets/voiceover/vo_t3_sub.ogg": 39872,
-  "assets/voiceover/vo_t3_task.ogg": 22811,
-  "assets/voiceover/vo_t3_total.ogg": 40896,
-  "assets/voiceover/vo_vs_ask.ogg": 13616,
-  "assets/voiceover/vo_vs_ask_box.ogg": 15525,
-  "assets/voiceover/vo_vs_correct_m.ogg": 14292,
-  "assets/voiceover/vo_vs_go_h.ogg": 7109,
-  "assets/voiceover/vo_vs_go_t.ogg": 7647,
-  "assets/voiceover/vo_vs_nope.ogg": 18600,
-  "assets/voiceover/vo_vs_think.ogg": 6076,
-  "assets/voiceover/vo_vs_wr1.ogg": 11059,
-  "assets/voiceover/vo_vs_wr3_digit.ogg": 6124
+  "assets/voiceover/vo_cel.ogg": 14332,
+  "assets/voiceover/vo_g1_build.ogg": 28304,
+  "assets/voiceover/vo_g1_built.ogg": 18782,
+  "assets/voiceover/vo_g1_correct.ogg": 27546,
+  "assets/voiceover/vo_g1_correct_late.ogg": 19699,
+  "assets/voiceover/vo_g1_h2.ogg": 19151,
+  "assets/voiceover/vo_g1_prompt.ogg": 15760,
+  "assets/voiceover/vo_g1_reveal.ogg": 10846,
+  "assets/voiceover/vo_g1_rm_h.ogg": 12365,
+  "assets/voiceover/vo_g1_rm_o.ogg": 13324,
+  "assets/voiceover/vo_g1_rm_t.ogg": 11670,
+  "assets/voiceover/vo_g1_sub.ogg": 28668,
+  "assets/voiceover/vo_g2_build.ogg": 13661,
+  "assets/voiceover/vo_g2_correct.ogg": 23159,
+  "assets/voiceover/vo_g2_correct_late.ogg": 19109,
+  "assets/voiceover/vo_g2_h2.ogg": 19674,
+  "assets/voiceover/vo_g2_now_o.ogg": 9784,
+  "assets/voiceover/vo_g2_opened_o.ogg": 13802,
+  "assets/voiceover/vo_g2_prompt.ogg": 12976,
+  "assets/voiceover/vo_g2_regroup_o.ogg": 23779,
+  "assets/voiceover/vo_g2_reveal.ogg": 11333,
+  "assets/voiceover/vo_g2_rm_o.ogg": 10125,
+  "assets/voiceover/vo_g2_rm_t.ogg": 11615,
+  "assets/voiceover/vo_g2_sub.ogg": 24444,
+  "assets/voiceover/vo_g2_zero_h.ogg": 19600,
+  "assets/voiceover/vo_g3_correct.ogg": 24632,
+  "assets/voiceover/vo_g3_correct_late.ogg": 22844,
+  "assets/voiceover/vo_g3_h2.ogg": 20003,
+  "assets/voiceover/vo_g3_prompt.ogg": 14582,
+  "assets/voiceover/vo_g3_regroup_t.ogg": 24339,
+  "assets/voiceover/vo_g3_reveal.ogg": 10247,
+  "assets/voiceover/vo_g3_rm_h.ogg": 11334,
+  "assets/voiceover/vo_g3_rm_o.ogg": 7800,
+  "assets/voiceover/vo_g3_rm_t.ogg": 13068,
+  "assets/voiceover/vo_landing.ogg": 33789,
+  "assets/voiceover/vo_num_1.ogg": 3106,
+  "assets/voiceover/vo_num_2.ogg": 2638,
+  "assets/voiceover/vo_num_3.ogg": 3182,
+  "assets/voiceover/vo_num_4.ogg": 3570,
+  "assets/voiceover/vo_num_5.ogg": 3782,
+  "assets/voiceover/vo_num_6.ogg": 3110,
+  "assets/voiceover/vo_num_7.ogg": 3494,
+  "assets/voiceover/vo_num_8.ogg": 3171,
+  "assets/voiceover/vo_num_9.ogg": 3203,
+  "assets/voiceover/vo_p1_correct.ogg": 26185,
+  "assets/voiceover/vo_p1_correct_late.ogg": 20380,
+  "assets/voiceover/vo_p1_intro.ogg": 14122,
+  "assets/voiceover/vo_p1_lent_o.ogg": 12339,
+  "assets/voiceover/vo_p1_need_o.ogg": 11813,
+  "assets/voiceover/vo_p1_order.ogg": 17827,
+  "assets/voiceover/vo_p1_wr2_h.ogg": 8349,
+  "assets/voiceover/vo_p1_wr2_o.ogg": 8737,
+  "assets/voiceover/vo_p1_wr2_t.ogg": 9276,
+  "assets/voiceover/vo_p2_correct.ogg": 12954,
+  "assets/voiceover/vo_p2_correct_late.ogg": 8425,
+  "assets/voiceover/vo_p2_go_o.ogg": 9764,
+  "assets/voiceover/vo_p2_go_t.ogg": 13656,
+  "assets/voiceover/vo_p2_intro.ogg": 27981,
+  "assets/voiceover/vo_p2_wr2_h.ogg": 8965,
+  "assets/voiceover/vo_p2_wr2_o.ogg": 8769,
+  "assets/voiceover/vo_p2_wr2_t.ogg": 9890,
+  "assets/voiceover/vo_p2_zero_h.ogg": 18437,
+  "assets/voiceover/vo_p3_correct.ogg": 12509,
+  "assets/voiceover/vo_p3_correct_late.ogg": 8710,
+  "assets/voiceover/vo_p3_go_h.ogg": 12997,
+  "assets/voiceover/vo_p3_go_o.ogg": 10538,
+  "assets/voiceover/vo_p3_intro.ogg": 14625,
+  "assets/voiceover/vo_p3_now_t.ogg": 12974,
+  "assets/voiceover/vo_p3_regroup_t.ogg": 27752,
+  "assets/voiceover/vo_p3_wr2_h.ogg": 8769,
+  "assets/voiceover/vo_p3_wr2_o.ogg": 10409,
+  "assets/voiceover/vo_p3_wr2_t.ogg": 9744,
+  "assets/voiceover/vo_p4_correct.ogg": 23755,
+  "assets/voiceover/vo_p4_correct_late.ogg": 24089,
+  "assets/voiceover/vo_p4_game.ogg": 33724,
+  "assets/voiceover/vo_p4_h2.ogg": 46799,
+  "assets/voiceover/vo_p4_prompt.ogg": 19734,
+  "assets/voiceover/vo_p4_reveal.ogg": 11101,
+  "assets/voiceover/vo_p5_correct_late.ogg": 20928,
+  "assets/voiceover/vo_p5_h2.ogg": 56017,
+  "assets/voiceover/vo_p5_prompt.ogg": 22438,
+  "assets/voiceover/vo_p5_reveal.ogg": 11769,
+  "assets/voiceover/vo_p6_correct.ogg": 28314,
+  "assets/voiceover/vo_p6_correct_late.ogg": 22234,
+  "assets/voiceover/vo_p6_h2.ogg": 50921,
+  "assets/voiceover/vo_p6_launch.ogg": 11101,
+  "assets/voiceover/vo_p6_prompt.ogg": 20894,
+  "assets/voiceover/vo_p6_reveal.ogg": 10472,
+  "assets/voiceover/vo_pt_guided.ogg": 18905,
+  "assets/voiceover/vo_pt_practice.ogg": 8463,
+  "assets/voiceover/vo_pt_tutorial.ogg": 18776,
+  "assets/voiceover/vo_t1_build_h.ogg": 8641,
+  "assets/voiceover/vo_t1_build_o.ogg": 14744,
+  "assets/voiceover/vo_t1_build_t.ogg": 13331,
+  "assets/voiceover/vo_t1_built.ogg": 16710,
+  "assets/voiceover/vo_t1_digits.ogg": 24140,
+  "assets/voiceover/vo_t1_intro.ogg": 16702,
+  "assets/voiceover/vo_t1_left_h.ogg": 20297,
+  "assets/voiceover/vo_t1_left_o.ogg": 20800,
+  "assets/voiceover/vo_t1_left_t.ogg": 17131,
+  "assets/voiceover/vo_t1_rm_h.ogg": 12813,
+  "assets/voiceover/vo_t1_rm_o.ogg": 26581,
+  "assets/voiceover/vo_t1_rm_t.ogg": 21736,
+  "assets/voiceover/vo_t1_sub.ogg": 36401,
+  "assets/voiceover/vo_t1_task.ogg": 20608,
+  "assets/voiceover/vo_t1_total.ogg": 41886,
+  "assets/voiceover/vo_t2_build.ogg": 19786,
+  "assets/voiceover/vo_t2_built.ogg": 18350,
+  "assets/voiceover/vo_t2_cant_o.ogg": 36400,
+  "assets/voiceover/vo_t2_intro.ogg": 15988,
+  "assets/voiceover/vo_t2_left_o.ogg": 7941,
+  "assets/voiceover/vo_t2_now_o.ogg": 10127,
+  "assets/voiceover/vo_t2_open_o.ogg": 30807,
+  "assets/voiceover/vo_t2_rm_h.ogg": 12076,
+  "assets/voiceover/vo_t2_rm_o.ogg": 10420,
+  "assets/voiceover/vo_t2_rm_t.ogg": 12729,
+  "assets/voiceover/vo_t2_rule.ogg": 16188,
+  "assets/voiceover/vo_t2_sub.ogg": 37729,
+  "assets/voiceover/vo_t2_task.ogg": 18544,
+  "assets/voiceover/vo_t2_total.ogg": 38976,
+  "assets/voiceover/vo_t3_build.ogg": 22718,
+  "assets/voiceover/vo_t3_built.ogg": 19550,
+  "assets/voiceover/vo_t3_cant_t.ogg": 24315,
+  "assets/voiceover/vo_t3_intro.ogg": 15186,
+  "assets/voiceover/vo_t3_left_h.ogg": 7632,
+  "assets/voiceover/vo_t3_left_o.ogg": 8258,
+  "assets/voiceover/vo_t3_left_t.ogg": 7464,
+  "assets/voiceover/vo_t3_now_t.ogg": 9644,
+  "assets/voiceover/vo_t3_open_t.ogg": 19788,
+  "assets/voiceover/vo_t3_rm_h.ogg": 12992,
+  "assets/voiceover/vo_t3_rm_o.ogg": 21785,
+  "assets/voiceover/vo_t3_rm_t.ogg": 17271,
+  "assets/voiceover/vo_t3_sub.ogg": 38013,
+  "assets/voiceover/vo_t3_task.ogg": 21708,
+  "assets/voiceover/vo_t3_total.ogg": 39581,
+  "assets/voiceover/vo_vs_ask.ogg": 11638,
+  "assets/voiceover/vo_vs_ask_box.ogg": 12934,
+  "assets/voiceover/vo_vs_correct_m.ogg": 12805,
+  "assets/voiceover/vo_vs_go_h.ogg": 6785,
+  "assets/voiceover/vo_vs_go_t.ogg": 8258,
+  "assets/voiceover/vo_vs_nope.ogg": 7798,
+  "assets/voiceover/vo_vs_think.ogg": 5247,
+  "assets/voiceover/vo_vs_wr1.ogg": 10493,
+  "assets/voiceover/vo_vs_wr3_digit.ogg": 7903
 };
 /* @asset-sizes:end */
 /* (round 12, point 1) a Codex picture once it ships (listed in ASSET_SIZES - codex.md), else null: the drawn stand-in stays */
@@ -9322,21 +9331,24 @@ const HTOS = (function(){
      written sum (big digits); two eyes and a battery on its top bezel, a short antenna, two stubby arms. Discharged: eyes shut,
      battery empty (its first cell blinking), screen dim. Each right answer sends a spark into the battery; full: it wakes
      (eyes open, antenna lit, a hop). A wrong answer: it shakes, its screen edge flashes, a short buzz. ---- */
-  const BOT_K = { side: 14, top: 46, bot: 16, padX: 18, padT: 10, padB: 16 };
+  /* (round 21, row 9: "increase its eyes area so that its visible") top 46 -> 58: room for eyes 40 px tall */
+  const BOT_K = { side: 14, top: 58, bot: 16, padX: 18, padT: 10, padB: 16 };
   const botBox = S =>{ const sw = S.lead + S.dw + .25 * S.F + 2 * BOT_K.padX, sh = BOT_K.padT + S.H + BOT_K.padB;
     return { w: sw + 2 * BOT_K.side, h: BOT_K.top + sh + BOT_K.bot, sw, sh, sx: BOT_K.side + BOT_K.padX + 1.18 * S.F, sy: BOT_K.top + BOT_K.padT + S.up }; };
   function bot(par, B, cells){
     /* (round 12, point 1) Codex's shell: .vb-art. (round 15: "Why didn't you added instruction to generate bot assets?") and its
        parts, each only when its picture ships (codex.md): jet boots, arms, antenna (+ lit), head slot, screen (+ lit), and the
        battery meter (drawn for 3 cells, so only then). Eyes, flames, shadow and the meter's cells stay drawn: they move */
-    const PARTS = [["vb_body", "vb-art"], ["vb_jet", "vb-art-jet"], ["vb_arm", "vb-art-arm"], ["vb_antenna", "vb-art-ant"], ["vb_antenna_on", "vb-art-anton"],
+    const PARTS = [["vb_body", "vb-art"], ["vb_arm", "vb-art-arm"], ["vb_antenna", "vb-art-ant"], ["vb_antenna_on", "vb-art-anton"],
                    ["vb_slot", "vb-art-slot"], ["vb_screen", "vb-art-scr"], ["vb_screen_on", "vb-art-scron"]];
     const artCls = PARTS.filter(([n])=> codexArt(n)).map(([, c])=> " " + c).join("") + (cells === 3 && codexArt("vb_meter") ? " vb-art-meter" : "");
     const el = add(par, "div", "vb-bot vb-off pv-hide" + artCls, "width:" + px(B.w) + ";height:" + px(B.h));
     /* (round 5, point 4: "the bot should have jet (something that iron man has in his leg) so that it look like its floating")
        two jet boots under it with flickering flames and a soft shadow on the floor far below; a slot on its head takes the
        battery (feed) */
-    el.innerHTML = '<i class="vb-shadow"></i><i class="vb-jet vb-jet-l"><i class="vb-flame"></i></i><i class="vb-jet vb-jet-r"><i class="vb-flame"></i></i>' +
+    /* (round 21, row 7: "instead of flame in the bot add wheel" - the wheel picture: a blue base, two wheels with glowing hubs) the jet
+       boots and their flames are gone: it stands on a wheel base, its shadow on the floor under the wheels */
+    el.innerHTML = '<i class="vb-shadow"></i><i class="vb-wheels"><i class="vb-wheel vb-wheel-l"><i></i></i><i class="vb-wheel vb-wheel-r"><i></i></i></i>' +   // (round 22, row 1: "remove that blue part below the bot") .vb-wheels only places the two wheels - no base
       '<i class="vb-slot"></i><i class="vb-ant"><b></b></i><i class="vb-arm vb-arm-l"></i><i class="vb-arm vb-arm-r"></i>' +
       '<div class="vb-body"><div class="vb-face"><i class="vb-eye"></i><i class="vb-eye"></i></div>' +
       '<div class="vb-batt" aria-hidden="true">' + Array.from({ length: cells }, ()=> '<i class="vb-cell"></i>').join("") + '</div>' +
@@ -9348,8 +9360,21 @@ const HTOS = (function(){
       /* it rolls in from the left */
       show(){ if(!el.classList.contains("pv-hide")) return Promise.resolve(); el.classList.remove("pv-hide"); try{ playSfxFile("tt_panel_open", .45); }catch(e){}
         if(K.reduce()) return Promise.resolve();
+        el.classList.add("vb-drive");   // (round 21: on its wheels now - they turn as it rolls in)
         return el.animate([{ translate: "-480px 0", rotate: "-10deg", opacity: 0 }, { translate: "16px 0", rotate: "3deg", opacity: 1, offset: .7 }, { translate: "0 0", rotate: "0deg", opacity: 1 }],
-                          { duration: 720, easing: "cubic-bezier(.3,1.1,.5,1)" }).finished.catch(()=>{}); },
+                          { duration: 720, easing: "cubic-bezier(.3,1.1,.5,1)" }).finished.catch(()=>{}).then(()=> el.classList.remove("vb-drive")); },
+      /* (round 21, row 8: "its wheels will glow in case of success") the hubs light up and pulse, a bright rising chime */
+      glow(){ el.classList.add("vb-glow"); try{ [880, 1109, 1319, 1760].forEach((f, i)=> setTimeout(()=> _tone([f], "sine", .22, .05), i * 70)); }catch(e){} },
+      /* (round 21, row 10: "in case of success the bot will go right from left (out of screen) this will add fun element") a rev, a
+         short roll back, then off to the right past the stage edge, the wheels turning; its sum (this.ride) goes with it. It stays
+         out there (fill) until the page changes */
+      async leave(){
+        el.classList.add("vb-drive"); revSfx();
+        const dx = 1333 - (el._x || 0) + 80;
+        if(K.reduce()){ [el].concat(this.ride || []).forEach(e => e.style.visibility = "hidden"); return; }
+        const kf = [{ translate: "0 0" }, { translate: "-22px 0", offset: .16 }, { translate: "-22px -3px", offset: .24 }, { translate: Math.round(dx * .3) + "px -2px", offset: .58 }, { translate: dx + "px 0" }];
+        setTimeout(()=>{ try{ playSfxFile("sfx_whoosh", .55); }catch(e){} }, 420);
+        await Promise.all([el].concat(this.ride || []).map(e => e.animate(kf, { duration: 1500, easing: "cubic-bezier(.45,0,.75,.35)", fill: "forwards" }).finished.catch(()=>{}))); },
       /* n sparks from p (stage px) into the battery, a cell each; the last cell - the bot wakes up */
       async charge(n, p, sc){
         for(let i = 0; i < n && lv < cells; i++){ const c = cl[lv];
@@ -9394,6 +9419,11 @@ const HTOS = (function(){
         const p = K.centre(scr, sc); shatter(sc, card, { x: p.x, y: p.y, k: .55 });
         await K.wait(320); return p; } };
   }
+  /* (round 21) the bot's motor as it drives off: a low buzz that climbs, through a soft filter */
+  function revSfx(){ try{ const c = _ac(); if(!c) return; const t = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(110, t + .35); o.frequency.exponentialRampToValueAtTime(260, t + 1.2);
+      f.type = "lowpass"; f.frequency.value = 900; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .08); g.gain.setValueAtTime(.07, t + .9);
+      g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); o.connect(f).connect(g).connect(c.destination); o.start(t); o.stop(t + 1.45); }catch(e){} }
   /* the bot's "ouch": a cartoon boing (a sine sliding up and back down) under a short buzz */
   function ouchSfx(){ try{ const c = _ac(); if(!c) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain(); o.type = "sine";
       o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(620, t + .12); o.frequency.exponentialRampToValueAtTime(160, t + .42);
@@ -9460,8 +9490,8 @@ const HTOS = (function(){
     if(o.right === "pad" && rows[0] < hc) rows.push(hc);
     const tExtra = cap.t > 10 ? RG : 0, EX = P.steps.some(s => s.lend);
     let F = o.F || 58, S = null, B = null; const yTop = A.ex.y + 12;
-    /* (round 5, point 4) JET: the room its jet boots and flames take under it */
-    const JET = 46;
+    /* (round 5, point 4) JET: the room under it - (round 21, row 7) now its wheel base and wheels (they reach 40 px below it) */
+    const JET = 44;
     for(; F >= 44; F -= 2){ S = sumOf(F, EX); B = botBox(S); if(B.h + JET <= A.y1 - yTop) break; }
     const bx = A.x0 + 6, by = Math.max(yTop, Math.min(A.y1 - B.h - JET, A.cy - (B.h + JET) / 2));
     const R = { x0: bx + B.w + 30, x1: A.x1 }; R.w = R.x1 - R.x0;
@@ -9595,7 +9625,8 @@ function HTOS_idle(C, I){
          of inactivity"): the hand with the 1st reminder too */
       if(I.now || pvIdleVisual()){ const a = I.at && I.at(); if(a) placeNudge(a); }
       I.busy = true;
-      Promise.resolve(typeof I.line === "function" ? I.line() : I.line ? C.say(I.line) : null)
+      /* (round 21, row 2) PV_IDLE: the last line from its last sentence (its lights from there on) */
+      Promise.resolve(typeof I.line === "function" ? I.line(PV_IDLE) : I.line ? C.cue(I.line, [], PV_IDLE) : null)
         .then(()=>{ I.busy = false; I.arm(); }, ()=>{}); }, IDLE_MS); };
   I.start = ()=>{ I.on = true; I.arm(); };
   I.stop = ()=>{ I.on = false; clearTimeout(t); stopNudge(); };
@@ -9624,13 +9655,14 @@ function HTOS_lines(C, CU, W, T){
      reminder / speaker keep the last instruction */
   const NOLAST = /^(nope)$/;
   /* lights: cues that only light (safe to play again); acts: the page's one-time steps */
-  L.cue = (role, lights, acts)=>{ lights = (lights || []).concat(L.ab(role), L.lit(role));
-    if(C.has(role) && !NOLAST.test(role)){ L.last = role; const lt = lights.slice(); HTO.fx(C, role, ()=> C.cue(role, lt).finally(()=>{ if(W) W.unlit(); if(T && T.active) T.light(T.active, true); })); }
-    return C.cue(role, lights.concat(acts || [])); };
-  L.say = role => L.cue(role, [], []);
+  /* o: C.cue's options - (round 21) PV_IDLE from an idle reminder: the line from its last sentence */
+  L.cue = (role, lights, acts, o)=>{ lights = (lights || []).concat(L.ab(role), L.lit(role));
+    if(C.has(role) && !NOLAST.test(role)){ L.last = role; const lt = lights.slice(); HTO.fx(C, role, q => C.cue(role, lt, q).finally(()=>{ if(W) W.unlit(); if(T && T.active) T.light(T.active, true); })); }
+    return C.cue(role, lights.concat(acts || []), o); };
+  L.say = (role, o)=> L.cue(role, [], [], o);
   L.sayIf = role => C.has(role) ? L.say(role) : Promise.resolve();
   L.cueIf = (role, lights, acts)=> C.has(role) ? L.cue(role, lights, acts) : Promise.resolve().then(()=> (lights || []).concat(acts || []).forEach(c =>{ try{ c[1](); }catch(e){ console.error(e); } }));
-  L.replay = ()=>{ const r = L.last; if(!r) return null; const f = C.fx && C.fx[r]; return f ? f() : C.say(r); };
+  L.replay = o =>{ const r = L.last; if(!r) return null; const f = C.fx && C.fx[r]; return f ? f(o) : C.cue(r, [], o); };
   return L;
 }
 
@@ -9932,13 +9964,35 @@ PVModules.HTO_VSUB = {
           Wd.style.scale = String(k); try{ PVSFX.move(); }catch(e){} await C.wait(560); } }
       setNavActive(true);
     }
+    /* (round 21, rows 8 / 10-12) the bot pages' end, once the right answer is in and every line and animation is over ("this all will
+       happen when all VOs and animation ends so that teaching does not affects"): the wheels glow; the table goes (row 11: "table
+       will be removed with some cool animation" - it squashes, swells and twists away to nothing in a burst of sparkles, a whoosh);
+       then the bot drives off to the right, out of the screen, with its sum */
+    async function tableOut(){
+      const el = T.el, c = K.centre(el, sc), cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
+      try{ playSfxFile("sfx_whoosh", .5); PVSFX.magic(); }catch(e){}
+      setTimeout(()=>{ try{ K.sparkles({ sc }, c.x, c.y, 24); }catch(e){} }, 300);
+      if(K.reduce()){ TG.style.visibility = "hidden"; return; }
+      const a = "translate(" + cx + "px," + cy + "px) ", z = " translate(" + (-cx) + "px," + (-cy) + "px)";
+      await TG.animate([{ transform: a + "scale(1) rotate(0deg)" + z, opacity: 1, filter: "brightness(1)" },
+                        { transform: a + "scale(1.05,.93) rotate(0deg)" + z, opacity: 1, offset: .18 },
+                        { transform: a + "scale(1.09) rotate(-4deg)" + z, opacity: 1, filter: "brightness(1.2)", offset: .34 },
+                        { transform: a + "translate(0px,-36px) scale(.04) rotate(18deg)" + z, opacity: 0, filter: "brightness(1.7)" }],
+                       { duration: 860, easing: "cubic-bezier(.5,0,.75,.2)", fill: "forwards" }).finished.catch(()=>{});
+      TG.style.visibility = "hidden"; }
+    async function botExit(){
+      if(!BT || !C.alive()) return;
+      stopNudge(); BT.glow(); await C.wait(750);
+      await tableOut(); C.guard(); await C.wait(150);
+      await BT.leave(); C.guard(); }
     /* guided: three cards right of the sum. 1 «बचे हुए ब्लॉक्स दोबारा गिनिए।» (the card wiggles, the wrong sound, the blocks beat);
        2 «… बची हैं।» (the blocks left lit in order); 3 «सही उत्तर … है।» - the right card green, the others off; the child taps
        it (point 8: the page does not move on by itself) */
     function askMcq(){
-      const wr1 = ()=> cue("wr1", [[.12, ()=> T.beat("h", 120)], [.35, ()=> T.beat("t", 90)], [.6, ()=> T.beat("o", 70)]]);
-      const h2 = ()=>{ const c = CU.h2 || [.1, .35, .6];
-        return cue("h2", [[c[0], ()=>{ T.unlit(); T.light("h"); }], [c[1], ()=>{ T.light("h", false); T.light("t"); }], [c[2], ()=>{ T.light("t", false); T.light("o"); }], [.985, ()=> T.unlit()]]).finally(()=> T.unlit()); };
+      /* (round 21, row 2) o: PV_IDLE when one of these is the idle reminder */
+      const wr1 = o => cue("wr1", [[.12, ()=> T.beat("h", 120)], [.35, ()=> T.beat("t", 90)], [.6, ()=> T.beat("o", 70)]], [], o);
+      const h2 = o =>{ const c = CU.h2 || [.1, .35, .6];
+        return cue("h2", [[c[0], ()=>{ T.unlit(); T.light("h"); }], [c[1], ()=>{ T.light("h", false); T.light("t"); }], [c[2], ()=>{ T.light("t", false); T.light("o"); }], [.985, ()=> T.unlit()]], [], o).finally(()=> T.unlit()); };
       return K.mcq(C, { options: d.options, answer: P.a - P.b, y: 0, reask: "ask",
         /* (round 3, point 4) the cards' phase: the table a little smaller and higher, the cards under it, room below */
         onReady: Mq =>{ const R = (PH.C || PH.B).right; Wd.appendChild(Mq.box); Mq.box.classList.add("pvs-mqrow");
@@ -9948,6 +10002,7 @@ PVModules.HTO_VSUB = {
           Mq.hide(true); (PH.C ? go("C", 600) : Promise.resolve()).then(()=>{ if(!C.alive()) return; Mq.hide(false); Mq.open(); say("ask").then(()=> Mq.ready(), ()=>{}); }); },
         onWrong: ()=>{ if(BT) BT.err(); },
         sayCorrect: ()=> cue("correct"),                                  // (round 4, point 8: the numbers lit as it is said)
+        after: async auto =>{ if(!auto) await botExit(); },               // (round 21: after the correct line - the glow, the table, the bot off)
         /* (round 3, points 5 / 6) the card's number flies into the answer boxes; the bot charges */
         onRight: async o =>{
           /* (round 4, point 6) the cell breaks and its number flies into the bot's answer boxes */
@@ -9960,7 +10015,7 @@ PVModules.HTO_VSUB = {
         ladder: async (n, Mq)=>{
           if(n === 1){ await wr1(); Mq.reask = wr1; }
           else if(n === 2){ await h2(); Mq.reask = h2; }
-          else { Mq.lock(); Mq.right.classList.add("pvs-reveal"); const rv = ()=> say("reveal"); await rv(); Mq.reask = rv; } } });
+          else { Mq.lock(); Mq.right.classList.add("pvs-reveal"); const rv = o => say("reveal", o); await rv(); Mq.reask = rv; } } });
     }
     async function finishPractice(){
       W.done(); K.pop(W.q);
@@ -9971,6 +10026,7 @@ PVModules.HTO_VSUB = {
       { const r = C.right("correct"), lit = CU["ab_" + r] || CU["lit_" + r];   // (round 4: the numbers lit as said - ab / lit cues)
         await cue("correct", lit ? [[.985, ()=> W.unlit()]] : [[.05, ()=> W.lit("q", true)], [.985, ()=> W.unlit()]]); }   // (correct_late after a wrong try - C.right)
       await C.wait(300);
+      if(BT) await botExit();   // (round 21: once the correct line is over - the glow, the table, the bot off)
       completeSlide(first);
     }
 
@@ -10436,12 +10492,12 @@ PVModules.HTO_ROCKET = {
     const V = HTOS_lines(C, CU, W, null);
     W.all().concat([panel]).forEach(e => e.classList.add("pv-hide"));
     let exch = false, Mq = null;
-    const think = ()=> V.cue("wr1", [[.1, ()=> K.beat([W.a, W.b], 120)]]);
+    const think = o => V.cue("wr1", [[.1, ()=> K.beat([W.a, W.b], 120)]], [], o);   // (o: PV_IDLE as the idle reminder - round 21)
     /* the borrowing shown on the sum (the 2nd try) - (round 20, point 13, P5: "no borrow numbers, so there is no need to increase the
        panel/table size on the 2nd wrong attempt") the panel grows only when there is a borrow to show */
     const showEx = async ()=>{ if(exch) return; exch = true; if(P.steps.some(st => st.lend)) await room();
       for(const st of P.steps) if(st.lend){ W.litD("a", st.k, true); W.amber(st.k); await W.exchange(st, true); await C.wait(300); W.litD("a", st.k, false); } };
-    const h2 = async ()=>{
+    const h2 = async o =>{   // (round 21, row 2: as the idle reminder, o = PV_IDLE - the last sentence, the hundreds, with its lights)
       await showEx();
       /* (round 20, the user's follow-up: the 2nd try says the take-away column by column - «दो में से एक इकाई घटाने पर एक इकाई
          बचती है। तेरह में से सात दहाइयाँ … । सात में से तीन सैकड़े …») each sentence lights its column: the top digit (its borrowed
@@ -10449,7 +10505,7 @@ PVModules.HTO_ROCKET = {
       const c = CU.h2, S = Array.isArray(c) && Array.isArray(c[0]) ? c : null;
       const at = S ? S.flatMap(([k, x, y]) => [[x, ()=>{ W.unlit(); W.litD("a", k, true); }], [y, ()=> W.litD("b", k, true)]])
                    : ["h", "t", "o"].map((k, i) => [(c || [.2, .4, .62])[i], ()=>{ W.unlit(); ["a", "b"].forEach(r => W.litD(r, k, true)); }]);
-      await V.cue("h2", at.concat([[.985, ()=> W.unlit()]]));
+      await V.cue("h2", at.concat([[.985, ()=> W.unlit()]]), [], o);
       W.unlit(); };
     const puffs = (n, y, big)=>{ for(let i = 0; i < n; i++){ const p = K.add(sc, "i", "rk-smoke rk2-smoke");
       K.setXY(p, RX + RW / 2 - 35 + (i - (n - 1) / 2) * (big ? 34 : 18), y + (i % 2) * 10); p.style.animationDelay = (i * .06) + "s"; if(big) p.style.setProperty("--s", "2.8"); setTimeout(()=> p.remove(), 2300); } };
@@ -10579,7 +10635,7 @@ PVModules.HTO_ROCKET = {
         ladder: async (k, M)=>{
           if(k === 1){ await think(); M.reask = think; }
           else if(k === 2){ await h2(); M.reask = h2; }
-          else { M.lock(); M.right.classList.add("pvs-reveal"); const rv = ()=> V.say("reveal"); await rv(); M.reask = rv; } } });
+          else { M.lock(); M.right.classList.add("pvs-reveal"); const rv = o => V.say("reveal", o); await rv(); M.reask = rv; } } });
     });
   }
 };

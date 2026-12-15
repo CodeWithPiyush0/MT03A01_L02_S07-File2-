@@ -1,3 +1,176 @@
+# MT03A01_L02_S07 — round 22: the bot's base, the options' idle pulse (2026-12-15)
+
+Source: the user's message of 2026-12-15. File2 only (File1 was only read, for its pulse). Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | bot | "remove that blue part below the bot that is attached to the wheels" | ✅ | The blue base (`.vb-base`) is gone from the markup and style.css. The wheels now sit in an empty frame (`.vb-wheels`) at the same place: their offsets take in the base's old 3px border, so they don't move. G1 frames: the bot with two wheels and no bar, the wheels glowing on success, the drive-off, and G2's bot the same. See `bot_zoom.png` and `g1_end_sheet.png`. |
+| 2 | options pages | "after 12 seconds of inactivity, we repeat the VO, I want in all the screen where we have options, the options will have pulse animation just like my file1" | ✅ | **Code:** app.js `K.mcq` (the answer cards of G1–G3 and the cans of P4–P6) now starts File1's `idle-pulse` with the 1st reminder; it waited for the 2nd. Any tap on a card ends the pulse, and the next reminder starts it again.<br>**Probed** (no taps after the cards come in; each card's scale sampled every 0.25 s):<br>• G1: the 1st reminder at 42.0 s ("सही संख्या चुनिए।"), and all 3 cards pulse from 42.1 s;<br>• G2: from 55.8 s with the reminder at 55.7 s;<br>• G3: from 43.3 s with the reminder at 43.1 s;<br>• P4: from 23.0 s with the reminder at 22.8 s; P5 from 23.6 s / 23.4 s; P6 from 24.1 s / 24.0 s;<br>• scale 1.000–1.040 (File1's 4% beat);<br>• the right tap stops it on every page, and the page goes on as before.<br>**With wrong taps:**<br>• G1: a wrong tap stops the pulse; it comes back with the next reminder (67.3 s);<br>• P4, 3 wrong taps: no pulse under the think, 2nd-try and reveal lines, and none on the two cans the 3rd try fades;<br>• 0 errors on every page. |
+
+## How I read the points that leave room (correct any)
+- **R1 (row 1):** only the blue bar goes. The wheels stay exactly where they are, at the body's lower corners, so nothing else on the page moves.
+- **R2 (row 2):** the options pages are G1–G3 (the battery cards) and P4–P6 (the fuel cans). Both use File1's pulse (the cards breathe to 104%, one beat every 2.2 s), and both run the same card code. The pulse now starts with the 1st reminder at 12 s, as File1 does since its 2026-12-15 change; before, it waited for the 2nd reminder. It stops when the right answer is tapped, as in File1. P1–P3 have a keypad and digit boxes, not options, so they are not changed (see Observations).
+
+## Decisions (round 22)
+- **Taken without asking.** R1 and R2 are the choices made where the points leave room. Each can be changed back on its own.
+- **A tap ends the pulse.** In File1 the cards go on pulsing after a wrong tap, until the right one. File1's own note says they breathe "until one is tapped", and the point here is inactivity, so a tap on a card ends the pulse here. The first probe showed why it matters: before this, the two cans a 3rd try fades went on pulsing for 12 s, and the cards pulsed under the help lines. Both are gone now.
+- **The pulse code is shared.** `K.mcq` also serves card pages of other lesson types that this lesson doesn't use; they would get the same earlier pulse.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261215r22` in both HTML files.
+
+## Card diff (round 22)
+`card.json` is byte-identical to the pre-round copy: both rows are app.js / style.css changes. index.html and MT03A01_L02_S07.html differ from before only in the two `?v=` strings. **Changed beyond the points:** none.
+
+## EAR-CHECK (round 22)
+No new or changed sound in this round.
+
+## Verification (round 22)
+- **Pulse probes:** G1, G2, G3, P4, P5, P6, each held without taps once the cards were in (rate 3 for the teaching, real time for the 12 s wait); plus G1 with a wrong tap and P4 with 3 wrong taps (row 2); 0 errors.
+- **G1 played through to the end:** the glow, the table's exit, the drive-off and G2 opening, with the new wheels; 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices; index 13 clamps to 12), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js and style.css stay CRLF;
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **P1–P3 answer with a keypad and digit boxes, not options.** Their reminders keep the current rule: the line first, then the box pulses from the 2nd reminder. File1's keypad page pulses from the 1st reminder; say if P1–P3 should too.
+- **On P4–P6, after the 3rd wrong try, the revealed can keeps its existing reveal glow** at the reminders. It already marks the can to tap, and its glow style takes priority over the pulse.
+- **File1's option cards keep pulsing through wrong taps, and on cards a 3rd try fades,** until the right tap. File1 was only read, not changed.
+
+# MT03A01_L02_S07 — round 21: SME feedback, the SME's VO sheet and recordings, the bot on wheels (2026-12-15)
+
+Source: the user's message of 2026-12-15 (the SME's notes, the SME's sheet `MT03A01_L02_S07_VO Manifest.xlsx`, 144 recordings in `assets/voiceover/voiceovers/`, and the user's own notes on the bot with two reference pictures). File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T2, T3 | "Highlight missing hain. When VO plays: पहले तीन सैकड़े, फिर सात दहाइयाँ और दो इकाइयाँ रखिए।" | ✅ | New `cues.lit_build` on T2 and T3 (tools/lessons.py `"build"` lit phrases). Each place lights as it is said: the place's digit in the top number and its column header. T2: "तीन सैकड़े" → 3 + सैकड़ा, "सात दहाइयाँ" → 7 + दहाई, "दो इकाइयाँ" → 2 + इकाई. T3 the same with 4 / 3 / 9.<br>Frames at VO 0.5×:<br>• T2 lit at 0.20 / 0.50 / 0.73;<br>• nothing lit before the line (0.05) or after it (0.95);<br>• T3 the same.<br>0 errors. See `t23_build_sheet.png`. |
+| 2 | all | "Inactivity me jo last sentence ho, wo play ho, jaise ek VO hain ‘vo_vs_ask’: अब कितने बचे? सही संख्या चुनिए। To inactivity me sirf play ho “सही संख्या चुनिए।”" | ✅ | **How it works:**<br>• the card has a new `assets.audio_last`, the start of each line's last sentence (41 lines with two or more sentences);<br>• app.js: every idle reminder (`K.mcq` arm, `HTOS_idle`, the lines' replays) passes `PV_IDLE`;<br>• `C.cue` then starts the clip at that point and fires only the lights of that sentence.<br>**Probed (idle21.py, idle_p4.py):**<br>• G3 `vo_vs_ask`: the first play is from 0; each reminder plays from 1.72 s = "सही संख्या चुनिए।";<br>• T3 `vo_t3_rm_o`: from 2.48 s;<br>• P1 `vo_vs_ask_box`: from 1.37 s;<br>• P4 after 2 wrong taps: the 2nd-try line once in full, then each reminder from 8.06 s with only the hundreds lit (7, then 3) and the lights cleared;<br>• one-sentence lines (P4 prompt, T2 build) play whole.<br>The speaker button still plays the whole line (`pvReplay` calls the replay with no option). See `p4_idle_sheet.png`. |
+| 3 | G1–G3 | "Option cards me numbers ko center aligned karna hain, abhi upar hain battery box m" | ✅ | style.css `.vb-cards .vb-cnum{top:.08em}`. The digits' ink centre was 5.5–5.8 px above the battery cell's centre on every card; it is now 0.2–0.5 px below it (cardprobe, all cards on G1–G3). See `cards_before.png` / `cards_after.png`. |
+| 4 | G4 | "Delete G4." | ✅ | G4's slide is taken out of tools/lessons.py.<br>• The card has 13 slides (T1–T3, G1–G3, P1–P6, CEL); `phase_distribution.guided` 4 → 3.<br>• Its 8 clips are gone from assets/voiceover; copies are in `vo_source/replaced_r21/ogg/`.<br>• Mount sweep: all 13 slides on both HTML files, no errors.<br>• Dev-menu navigation test: 20 clips, 0 bad, 0 in transition, 0 errors.<br>• No `vo_g4_*` is named anywhere in app.js or the card. |
+| 5 | VO manifest | "update the manifest according to this" (the SME's sheet: 42 lines re-worded, 9 marked DELETE) | ✅ | **Wording:** tools/lessons.py carries the sheet's wording for the 42 re-worded lines (card `assets.audio_text`: 42 changed). The 9 DELETE lines are gone: G4's 8 (row 4) and `vo_g3_sub`, so G3 goes from the prompt straight to the ones.<br>**Manifest:** `lesson_vo_manifest.xlsx` is regenerated with 144 rows, every id of the SME's sheet except the 9 DELETE ones. Compared cell by cell, its text matches the sheet except the 5 slips in R5.<br>**Row order:** it differs from the sheet in 3 places, each a result of this round:<br>• `vo_vs_wr3_digit` is now listed under P1, its first page, since G4 is gone;<br>• `vo_p2_correct_late` and `vo_p3_correct_late` sit right after their "correct" lines. |
+| 6 | all | "use the new and updated VOs" (the SME's 144 recordings) | ✅ | **Installed:** all 144 of the SME's mp3s are finished with `tools/build_vo.py --from` into `assets/voiceover/<id>.ogg`. That is every line the lesson plays; lessons.py reports "144 VO lines · 0 not on disk yet".<br>**Measured:** 1.04–14.25 s (642 s in all); loudness −21.0 to −18.0 LUFS across the 144.<br>**Timing:** every cue, light and tap time is re-measured from the new clips. In the runs, each page's VO plays in the planned order with the new lines: T1–T3, G1–G3, P1–P6 and CEL played through, 0 errors.<br>**Manifest status:** every row says RECORDED, since no stand-in voice is left (see Observations). |
+| 7 | bot | "instead of flame in the bot add wheel" (reference picture: a blue base, two wheels with glowing hubs) | ✅ | The jets and flames are gone (markup, `PARTS`, CSS). They are replaced by:<br>• a blue base under the body (`.vb-base`);<br>• two wheels (`.vb-wheel`: dark tyre, rim, cyan hub, spokes);<br>• a ground shadow.<br>The spokes spin while the bot rolls in and while it drives off (`vb-drive`). See `bot_zoom.png` and `g1_end_sheet.png`. |
+| 8 | bot | "its wheels will glow in case of success" | ✅ | New `glow()`: the hubs brighten and pulse (`.vb-glow`, `vbWheelGlow`) with a rising chime. It runs only on the right answer (row 12). G1 run: the glow at 44.04 s, after `vo_g1_correct`. |
+| 9 | bot | "increase its eyes area so that its visible" (reference picture: big glossy eyes) | ✅ | The eyes are 30×40 px, navy with a blue glow and two white shines (were small dashes). The asleep eyes are 32×7 px, and the "ouch" eyes 30×30. The face is taller, so the bot is 12 px taller (404/452 px, was 392/440). The sum's digits keep 58 px on all 6 bot pages (botgeo). See `bot_zoom.png`. |
+| 10 | bot | "the bot will present on the screen and in case of success the bot will go right from left (out of screen) this will add fun element" | ✅ | The bot is on screen from the start (as since round 20). New `leave()` runs on the right answer, after the table goes:<br>• the bot backs up 22 px;<br>• it drives off the right edge in 1.5 s, carrying its sum;<br>• the wheels spin, with an engine rev and a whoosh.<br>G1 run: the drive starts at 45.85 s and the bot is off screen before G2 opens at 48.2 s. P1, P2, P3 the same. |
+| 11 | bot pages | "table will be removed with some cool animation" | ✅ | New `tableOut()`: the table squashes, swells with a tilt, then twists away into a point (turns 18°, shrinks to 4%, rises 36 px, fades) in 0.86 s. It comes with a whoosh, the magic chime and sparkles. G1 run: the whoosh at 44.77 s; the frames show the twist-away. See `g1_end_sheet.png`. |
+| 12 | bot pages | "this all will happen when all VOs and animation ends so that teaching does not affects" | ✅ | New `botExit()` (glow → 0.75 s → table out → 0.15 s → drive off). It runs only after the correct line and the answer's digit animation have finished:<br>• from the answer cards' `after` hook on G1–G3;<br>• from `finishPractice`, before `completeSlide`, on P1–P3.<br>G1 order: `vo_g1_correct`, glow 44.04, table 44.77, drive 45.85, next page 48.2. P1, P2, P3: glow → whoosh → spin → next page, after the correct line; 0 errors. |
+
+## How I read the points that leave room (correct any)
+- **R1 (row 2):** the rule covers every idle reminder in the lesson, not only T2/T3. A reminder line with two or more sentences (split at । ? !) plays from its last sentence; a one-sentence line plays whole. The speaker button still plays the whole line.
+- **R2 (rows 7–12):** the bot pages are G1, G2, G3, P1, P2, P3. When the page ends on the right answer (first try or after wrong tries), and only after the correct line and the digit animations have finished: the wheels glow, the table goes away, then the bot drives off to the right with its sum, and the page moves on.
+- **R3 (row 9):** the eyes follow the eye picture: bigger, dark, with a white shine. The asleep (closed) eyes are bigger too. The picture also has a mouth; no mouth is added, since only the eyes were asked for.
+- **R4 (row 6):** the recordings are installed the way the sheet's "Recording spec" tab says: `tools/build_vo.py --from <folder>` (trim, pauses kept to 0.4 s, loudness, Ogg/Opus). The raw mp3s move out of `assets/` to `vo_source/sme_r21/`, so the game does not carry 10.7 MB of unused files.
+- **R5 (row 5):** the sheet's wording is used as given, except for spelling slips this project has always fixed:
+  - ब्लॉकस → ब्लॉक्स (`vo_t1_build_o`);
+  - छ: → छह (`vo_g1_build`, `vo_g1_rm_t`; the colon also breaks the cue timing);
+  - मे से → में से (`vo_p1_lent_o`);
+  - a trailing space (`vo_p3_intro`).
+
+## Decisions (round 21)
+- **Taken without asking.** The readings above (R1–R5) are the choices made where the points leave room; the session was told to go on without questions. Each can be changed back on its own.
+- **Where the idle start comes from (row 2).** tools/lessons.py has a new `last_from()`:
+  - it finds where the last sentence starts in the text;
+  - it snaps that point to a real pause in the clip within 0.35 s (silence detection, 0.15 s);
+  - the clip starts 0.06 s before the pause ends;
+  - with no pause near, the line plays whole, so a reminder never starts mid-word.
+  
+  The first try without the snap put `vo_p4_correct`'s point inside a word. All 41 points now sit in pauses.
+- **Lights on a shortened reminder.** The lights of the skipped sentences are not fired; the last sentence's lights fire as usual.
+- **The exit only on success (rows 8–12).** It runs when the child taps or places the right answer. When the answer is shown for them after the wrong tries (the reveal), the page moves on as before, with no glow and no drive-off.
+- **G4's engine code stays.** The `HTO_VFIX` module (G4's mechanic) is left in app.js, unused; the engine is shared and only grows.
+- **P2/P3 late lines written out.** lessons.py used to make each practice page's "after wrong tries" line from its "correct" line. The SME re-worded P2's and P3's "correct" lines but kept their late lines as their own text, so those two late lines are now written out in lessons.py with the sheet's words.
+- **A fix in tools/build_vo.py.** A clip shorter than one 0.4 s loudness block measures −inf, which stopped the install at `vo_num_6` («छह»). Such a clip is now measured on its trimmed speech looped four times, back to back, and the gain is applied as a plain volume change kept under the −1.5 dB peak.
+  - The first version looped the raw file through loudnorm. Four identical copies have no loudness range, so loudnorm switched to its dynamic mode and the word came out at −15.4 LUFS, about 4 dB louder than its neighbours.
+  - Fixed and re-made: −20.8 LUFS, in line with `vo_num_4` (−20.7) and `vo_num_7` (−19.6). The card did not change.
+- **The bot's frame.** The face is taller, so `BOT_K.top` is 46 → 58 and the wheels' room under the body is 44 px (was 46 for the jets).
+- **Files moved (all under `vo_source/`, gitignored):**
+  - the SME's 144 mp3s → `vo_source/sme_r21/`;
+  - the 154 clips this round replaced or deleted → `vo_source/replaced_r21/ogg/`;
+  - the 151 old stand-in mp3s → `vo_source/replaced_r21/edge_tts/`. With no stand-in left, the manifest shows every clip as RECORDED.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261215r21` in both HTML files.
+
+## Card diff (round 21)
+`card.json` against the pre-round copy: 354 field differences, plus slide G4 removed. Every difference maps to a row:
+- **Slide G4 removed;** `phase_distribution.guided` 4 → 3. Row 4.
+- **G3:** `audio.sub` and `cues.sub`, `ab_sub`, `subPlaces` removed (`vo_g3_sub` DELETE). Row 5.
+- **assets.audio and assets.audio_text:** 9 removed each (G4's 8 and `vo_g3_sub`); 42 texts changed, the sheet's re-wordings. Row 5, with R5.
+- **T2, T3:** new `cues.lit_build`. Row 1.
+- **assets.audio_last:** new, 41 start points. Row 2.
+- **end_anim.track** (`bits`, `ms`): the end screen's lip-sync, re-made from the new `vo_cel`. Row 6.
+- **Everything else (about 290 differences) is numbers only:** cue, light and tap times re-measured from the new clips (row 6). This includes the lights whose phrases follow the new wording: G1 "छह दहाइयाँ" / "नौ इकाइयाँ", T2 "तीन सौ बाहत्तर" and the rule's "बगल वाले से एक लाकर" (row 5). No tag, slide field or number of the sums changed.
+- **Outside the card:**
+  - app.js, style.css;
+  - tools/lessons.py, tools/build_vo.py, tools/vo_script.json;
+  - index.html = MT03A01_L02_S07.html (card embedded, `?v=` bumped);
+  - lesson_vo_manifest.xlsx (regenerated);
+  - assets/voiceover: 144 clips re-made from the SME's recordings, 9 deleted;
+  - app.js `ASSET_SIZES` regenerated (240 files, was 249).
+- **Changed beyond the points:** none.
+
+## EAR-CHECK (round 21)
+Nothing in this round has been listened to. A person should hear these before delivery:
+- **All 144 SME clips, as finished here.** Each went through the lesson's standard finish:
+  - silence trimmed;
+  - pauses inside a line cut to 0.4 s;
+  - 2.8% faster (×1.028);
+  - loudness to −18.5 LUFS;
+  - Ogg/Opus 32 kbps.
+  
+  So they run slightly quicker and tighter than the SME's files.
+- **Worth hearing first:**
+  - `vo_num_6`: its gain came from the new short-clip path (Decisions);
+  - the 42 re-worded lines (manifest rows);
+  - the long 2nd-try lines `vo_p4_h2`, `vo_p5_h2`, `vo_p6_h2`;
+  - the idle restarts at the 41 points: they should start cleanly on a sentence (e.g. `vo_vs_ask` from 1.72 s, `vo_p4_h2` from 8.06 s).
+- **New synthesized sounds (code-made, unheard):**
+  - the engine rev as the bot drives off (`revSfx`, a sawtooth 70 → 260 Hz through a low-pass);
+  - the rising chime when the wheels glow (`glow()`).
+  
+  The table's exit reuses `sfx_whoosh` and the existing magic chime.
+
+## Verification (round 21)
+- **Full runs by script (rate 3):**
+  - T1 (57 s), T2 (65 s), T3 (70 s): each moved to the next page, with the VO in the planned order;
+  - G1, G2, G3 and P1, P2, P3: each ended glow → table out → drive off → next page;
+  - P4 with 2 wrong taps, P5, and P6 with 1 wrong tap: each moved to the next page;
+  - CEL (40 s): ran to the end;
+  - 0 console errors on every page.
+- **G3 VO order:** prompt → rm_o → regroup_t → rm_t → rm_h → ask → correct (no `sub`).
+- **Probes:**
+  - T2/T3 lights frame by frame (row 1);
+  - idle restarts on G3, T3, P1, P4, plus the whole-line cases (row 2);
+  - the cards' digit centring (row 3);
+  - the bot's size and digit size on all 6 bot pages (botgeo);
+  - T1's hand taps still land on "एक" (5.50 s → press 5.55 s) and "दो" (6.40 s → 6.45 s).
+- **Cover:** the VO ends at 10.58 s; the board is built and Play is ready at 12.22 s; 0 errors.
+- **Mount sweep:** all 13 slides on both HTML files, no errors. **Dev-menu navigation test:** 20 clips, 0 bad, 0 in transition, 0 errors.
+- **Audio:** 144 VO ids in the card, all on disk, no unused VO file. The manifest compared cell by cell with the SME's sheet (row 5). Loudness of all 144 measured (row 6).
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js and style.css stay CRLF;
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - after the `vo_num_6` re-make, the card and both HTML files rebuilt byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device, and **not listened to** (see EAR-CHECK). The speaker button's whole-line replay is proven from the code, not by a click.
+
+## Observations: noticed, NOT changed
+- **`vo_vs_nope` reads "अभी इसकी ज़रूरत नहीं हैं।"** (the sheet's new wording). With इसकी it should be "है", singular. It is recorded as given.
+- **P2 and P3: the sheet re-words "correct" but not "correct_late".**
+  - correct: "शाबाश! पाँच सौ इक्कीस बचे।"
+  - late: "पाँच सौ इक्कीस ब्लॉक्स बचे।"
+  
+  So the two say it differently. Both are used as the sheet gives them.
+- **The sheet spells बहत्तर as "बाहत्तर"** (T2's lines and lights). It is kept, since the SME's recording says it that way.
+- **After the 2nd wrong try on P4–P6, the idle reminder now repeats only the hundreds sentence** of the three-sentence line (row 2's rule). The line itself still plays whole once. Say if those three lines should repeat whole.
+- **The SME's mp3s look synthesized** (24 kHz mono, 128 kbps, one even voice). The manifest's "RECORDED" means "the SME's file", not a studio take. The sheet itself marks 150 rows "STAND-IN - record". If a human recording is still planned, these are stand-ins too.
+- **`HTO_VFIX` (G4's mechanic) is now unused** in app.js (Decisions).
+- **No mouth was added to the bot,** though the eye picture has one (R3).
+- **On the reveal (the answer shown after the wrong tries), the bot doesn't celebrate** and the page moves on as before (Decisions). Say if it should drive off then too.
+- **T1's counting list names `vo_num_6` to `vo_num_9`,** but T1 counts to 5 at most, so those clips are never heard there. This was already the case before this round.
+
 # MT03A01_L02_S07 — round 20: SME review points (2026-12-14)
 
 Source: the SME's review list and the user's decisions on it, 2026-12-14. The user's message gave 14 points: 2 skipped, the rest to follow. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C · SKIP (the user's decision).
