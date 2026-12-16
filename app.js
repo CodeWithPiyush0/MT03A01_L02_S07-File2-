@@ -7300,8 +7300,13 @@ const HTO = (function(){
      its own button) - here a half for each kind asked; h: its height */
   /* opt.minus (G2 - SME 2026-12-09, point 6: "add minus button which is missing"): each half is [− block +], two buttons of the
      same make (b.mi, b.dot); the half itself is no button then */
+  /* opt.split (MT03A01_L02_S07 round 25 - the user 2026-12-16, after File1's G2 / T3: "do the same in file2 as well where we have
+     buttons"): one box per kind, each its own .pv-src-bar (S[k].bar; S.bars all of them) - placed one by one by the page */
   function sources(par, kinds, h, opt){
     const pm = !!(opt && opt.minus);
+    if(opt && opt.split){ const S = { bars: [] };
+      kinds.forEach(k =>{ const s = sources(par, [k], h, { minus: pm }); s.bar.classList.add("pvh-one"); S[k] = s[k]; S[k].bar = s.bar; S.bars.push(s.bar); });
+      return S; }
     const bar = add(par, "div", "pv-src-bar pvh-srcbar pv-hide" + (pm ? " pvh-pm" : ""), "height:" + px(h)), S = {};
     kinds.forEach((k, i)=>{ if(i) add(bar, "i", "pv-src-div");
       const b = add(bar, pm ? "div" : "button", "pv-src pvh-src-" + k); if(!pm) b.type = "button"; b._kind = k;
@@ -7328,8 +7333,15 @@ const HTO = (function(){
     G.animate([{ scale: "1" }, { scale: String(k) }], { duration: ms, easing: "cubic-bezier(.45,.05,.35,1)" }); G.style.scale = String(k);   // (build 4: the move's own ease - no overshoot)
     PVSFX.move(); return glide(G, { x: cx - lc, y: A.cy - hC / 2 }, ms, false).catch(()=>{}); }
 
+  /* (round 25) the per-column boxes (sources opt.split): each at its column's middle (xOf(k), the layer's px = the stage's), inside
+     the stage, neighbours 14 px apart - a narrow column's box pushes the one on its left over */
+  function placeBoxes(B, xOf, y){ const GAP = 14, ks = KINDS.filter(k => B[k]), bw = {}, bx = {};
+    ks.forEach(k =>{ bw[k] = B[k].bar.offsetWidth; bx[k] = Math.max(12, Math.min(1321 - bw[k], xOf(k) - bw[k] / 2)); });
+    for(let i = ks.length - 1; i > 0; i--){ const a = ks[i - 1], b = ks[i]; if(bx[a] + bw[a] + GAP > bx[b]) bx[a] = bx[b] - GAP - bw[a]; }
+    ks.forEach(k => setXY(B[k].bar, bx[k], y)); }
+
   return { FLAT, WORD, KINDS, SRC, AREA, split3, placeVal, sizes, blk, geom, fit, mat, digitRow, num3, expansion, machine, group, scene, waiting, cu, fx,
-           amber, lit, flash, pulse, note, fuseSfx, burst, sources, checkBtn, quiet, grow };
+           amber, lit, flash, pulse, note, fuseSfx, burst, sources, checkBtn, quiet, grow, placeBoxes };
 })();
 const HTO_JOIN = HTO.FLAT.JOIN;
 
@@ -9009,7 +9021,7 @@ const HTOS = (function(){
                  main: area(34, 1299, 30, 716, { ex: { x: 172, y: 166 }, band: 146 }) };
   /* (round 5, point 2: "when dragged blocks broken down, there is more space between new blocks and older blocks reduce space
      there") the broken ten's ring margin 8 → 6 and the gap that keeps it clear 28 → 12 */
-  const BAR_H = 104, PLUS_W = 600, RING_M = 6, RG = RING_M + 6, CG_K = .5;
+  const BAR_H = 76, PLUS_W = 600, RING_M = 6, RG = RING_M + 6, CG_K = .5;   // (round 25) BAR_H 76: the per-column boxes, 56 px buttons (were one bar 104 tall)
   const MCQ = { w: 200, h: 96, gap: 22 }, PAD = { w: 318, h: 358 };
 
   /* the plan of a subtraction: column by column (इकाई first) the top digit once any exchange is made, the bottom digit,
@@ -9691,7 +9703,7 @@ PVModules.HTO_VSUB = {
     const BT = BOT ? HTOS.bot(Wd, L.bot, String(P.a - P.b).length) : null; if(BT) BT.place(L.bx, L.by);
     const W = HTOS.written(Wd, P, { x: PH.B.sum.x, ys: PH.B.sum.ys, F: L.F }); if(BT) BT.ride = W.all();   // (round 5: the sum shakes with the bot)
     const V = HTOS_lines(C, CU, W, T), cue = V.cue, say = V.say, sayIf = V.sayIf, cueIf = V.cueIf, replay = V.replay;
-    const S = build ? HTO.sources(Wd, KINDS, HTOS.BAR_H) : null;
+    const S = build ? HTO.sources(Wd, KINDS, HTOS.BAR_H, { split: true }) : null;   // (round 25) one [block +] box per column
     const pad = answer === "type" ? HTOS.keypad(Wd) : null;
     /* a phase: the table glides (and on the bot pages grows / shrinks - Q.table.k), the first number goes where the phase has it */
     const tgK = ()=> parseFloat(TG.style.scale || "1");
@@ -9706,7 +9718,9 @@ PVModules.HTO_VSUB = {
       if(BT && Q.bot) mv.push(BT.show());
       if(ms){ try{ PVSFX.move(); }catch(e){} } return Promise.all(mv).catch(()=>{}); };
     const first = GB ? (build ? "BP" : "B") : phases[0]; go(first, 0);
-    if(S){ const pl = (GB ? PH.BP : PH.A).plus; S.place(pl.cx, pl.y); }
+    /* (round 25: the user, after File1's G2 and T3 - "do the same in file2 as well where we have buttons") each box under its
+       column's middle (the table's layer may be scaled on the bot pages - Q.table.k), the row where the one bar stood */
+    if(S){ const Q = GB ? PH.BP : PH.A, k = Q.table.k || 1; HTO.placeBoxes(S, x => Q.table.x + M.cx(x) * k, Q.plus.y); }
     if(pad) pad.place((PH.K || PH.B).right);
     HTOS.intro(Wd, A, PH[first].top);
     const toLocal = el =>{ const c = K.centre(el, sc), k = tgK(); return { x: (c.x - TG._x) / k, y: (c.y - TG._y) / k }; };
@@ -9733,8 +9747,8 @@ PVModules.HTO_VSUB = {
       regroups: P.steps.filter(s => s.lend).length, latency_ms: Date.now() - state.slideStart });
 
     /* ---------- BUILD (the + box only now - point 4: the table and its number move up for it, back after) ---------- */
-    const plusIn = async ()=>{ await go(GB ? "BP" : "A", 480); K.show(S.bar); KINDS.forEach(k => S[k].classList.add("off")); try{ PVSFX.appear(); }catch(e){} await C.wait(320); };
-    const plusOut = async ()=>{ S.bar.classList.add("pv-gone"); stopNudge(); await C.wait(320); await go(GB ? "B" : "A0", GB ? 560 : 480); };
+    const plusIn = async ()=>{ await go(GB ? "BP" : "A", 480); S.bars.forEach(b => K.show(b)); KINDS.forEach(k => S[k].classList.add("off")); try{ PVSFX.appear(); }catch(e){} await C.wait(320); };
+    const plusOut = async ()=>{ S.bars.forEach(b => b.classList.add("pv-gone")); stopNudge(); await C.wait(320); await go(GB ? "B" : "A0", GB ? 560 : 480); };
     /* Swiftee's hand presses each + as many times as the digit, in step with its line */
     async function handBuild(){
       const Hd = K.hand(sc);

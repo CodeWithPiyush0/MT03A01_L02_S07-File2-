@@ -3326,6 +3326,12 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
    wider apart: 27 px more each side of the thin line, so a half's + and the next half's block are 108 px apart (were 54); the
    box stays centred where it was. The same rule as File1's */
 .pv-src-bar.pvh-srcbar .pv-src-div{margin:16px 27px;}
+/* (MT03A01_L02_S07 round 25 - the user 2026-12-16, after File1's G2 / T3: "do the same in file2 as well where we have buttons") one
+   [block +] box per column, under it (app.js sources opt.split, placeBoxes): tighter than the one bar, its + 56 px in a 76 px box
+   (were 68 / 104). A half that is off greys as a whole, block and +, as before */
+.pv-src-bar.pvh-srcbar.pvh-one:not(.pvh-pm) .pv-src{padding:0 12px;gap:12px;}
+.pv-src-bar.pvh-srcbar.pvh-pm.pvh-one .pv-src{padding:0 10px;gap:10px;}
+.pv-src-bar.pvh-srcbar.pvh-one .pv-plus{width:56px;height:56px;font-size:46px;line-height:56px;}
 /* (SME 2026-12-09, point 10: "the box made in each digit … should have either pulse and glow effect") a digit being said no longer
    gets a yellow box: it glows (a warm halo round the figure itself) and breathes while it is lit */
 .pvh-n.pvh-lit,.pvh-dg.pvh-lit,.tt-tk-body .pvh-n.pvh-lit{background:none;box-shadow:none;border-radius:0;

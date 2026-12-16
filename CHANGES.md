@@ -1,3 +1,33 @@
+# MT03A01_L02_S07 — round 25: one [block +] box per column, smaller (2026-12-16)
+
+Source: the user's message of 2026-12-16 ("do the same in file2 as well where we have buttons"), after File1's G2 and T3 got one −/+ or + box per column under its column, smaller buttons and cards. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | every page with the + box (T2, T3, G1, G2) | "do the same in file2 as well where we have buttons" | ✅ | The one bar of three halves is three boxes, one [block +] per column, each under its column's middle (`app.js` `HTO.sources` opt.split, `HTO.placeBoxes`: inside the stage, neighbours 14 px apart - a narrow column's box pushes the one on its left over); 76 tall with a 56 px + (were 104 / 68 - `style.css` `.pvh-one`; `HTOS.BAR_H` 76, so the table has 28 px more). On the bot pages the table's layer is scaled (`Q.table.k`) and the boxes follow the scaled columns. T2: box middles 440 / 840 / 1067 under column middles 443 / 843 / 1067; T3: 381 / 889 / 1176 under 384 / 892 / 1175; G1, G2: 657 / 976 / 1181 under 660 / 980 / 1181. A half that is off greys as a whole, block and +, as before. Shots `f2_s1_a.png` … `f2_s4_a.png` (scratchpad r8). |
+
+## How I read the point
+"Where we have buttons" = the four pages with the + box (T2, T3, G1, G2). P1–P3 have the keypad / cards, P4–P6 the rocket's cans - no + box, unchanged.
+
+## Decisions
+- The boxes stand where the one bar stood (the same row, `PH.A.plus.y` / `PH.BP.plus.y`); the table's columns are not widened for them - on the tutorial pages the इकाई column (≈ 180) is wider than its box (138), on the bot pages too (≈ 230 / 138).
+- The greying is the one T2/T3/G1/G2 always had: a half that is off is grey as a whole (`.pv-src.off`).
+
+## Card diff
+None: card.json is byte-identical.
+
+## EAR-CHECK
+No VO change.
+
+## Verification
+- T2, T3, G1, G2 (muted Chrome): the three boxes come in under their columns, the सैकड़ा one live and pulsing with the hand on it, the other two grey; the gaps between boxes 248 / 90 (T2), 356 / 149 (T3), 167 / 68 (G1, G2).
+- G1 driven: 4 + 6 + 9 taps on the boxes build 469 (19 blocks), then the boxes go (`plusOut`) and the page moves on. 0 page errors, 0 4xx.
+- Cache `?v=20261216r25` (style.css, app.js) in index.html and MT03A01_L02_S07.html (identical).
+
+## Observations
+- The shared helper and the split option are the same code as File1's; the two engines stay in step for this part.
+
 # MT03A01_L02_S07 — round 24: the + box's halves wider apart (2026-12-15)
 
 Source: the user's message of 2026-12-15 ("do the same for HTO buttons in file 2", after File1's "increase the space between HTO buttons … when i gave it to kid he got confused"). File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
