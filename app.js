@@ -295,7 +295,14 @@ function setPlaying(on){
      no tap while a voice plays (body.spk-busy), and stays so 0.7s after it stops, so it never flashes blue between two lines */
   clearTimeout(setPlaying._spkT);
   if(on){ document.body.classList.add("spk-busy"); navHold(true); }
-  else setPlaying._spkT = setTimeout(()=>{ if(!isPlaying){ document.body.classList.remove("spk-busy"); navHold(false); } }, 700);
+  else { const back = ()=>{ if(!isPlaying){ document.body.classList.remove("spk-busy"); navHold(false); } };
+    setPlaying._spkT = setTimeout(back, 700);
+    /* (round 30 - File1's QA 2026-12-17: "after wrong attempt swifty get sad … speaker button get disabled which is correct but
+       there is slight delay in enabling speaker button") the line over and the page WAITING FOR THE CHILD (its build / cards /
+       keypad step live and not busy - pvReplay's waits, read once the line's end work has run): the speaker is back at once,
+       with Swiftie - not 0.7s after. Between two lines of a page (its step busy) the 0.7s hold as before, so it never flashes
+       blue between them */
+    setTimeout(()=>{ if(!isPlaying && state.pvWaiting && state.pvWaiting()){ clearTimeout(setPlaying._spkT); back(); if(state.pvSync) state.pvSync(); } }, 0); }
   bgmDuck();
   /* [QA 05] only the chip the audio is actually coming FROM animates, and only one at a time.
      It used to pulse every chip for every sound - option words, feedback, the count-aloud. */
@@ -488,19 +495,23 @@ const SW_STILL = (() => { try { const q=new URLSearchParams(location.search);
   return q.has("still") || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch(e){ return false; } })();
 let swMood = "point";
 function swApplyPose(){ /* [20a] retired: heads no longer couple to isPlaying (setSwMood drives them). */ }
+let _legacyCheerUrl = "";
 function setSwMood(m){ swMood = m;
   const img = document.getElementById("swBuddyImg"), w = document.getElementById("swBuddy");
   if(!img) return;
   if(window.SwiftieSprites) SwiftieSprites.clear(img);
-  const expr = SW_POSE[m] || "talking";
-  const animated = expr !== "talking" && !SW_STILL;
-  img.onerror = () => { img.onerror = null; img.src = "assets/mascot.webp"; };   // [mascot-10]
-  // Only the character changes. The blue disc and white border live in CSS.
-  img.src = "assets/swifty/idle-cutout.webp";
-  const key = {hint:"hint",tryagain:"tryagain",celebrate:"cheer"}[expr];
-  if(key && window.SwiftieSprites) SwiftieSprites.image(img, key, {still:SW_STILL});
+  const expr = SW_POSE[m] || "talking", animated = expr !== "talking" && !SW_STILL;
+  const src = "assets/" + (animated ? "gif/" : "") + "sw_head_" + expr + (animated ? "_anim" : "") + ".webp";
+  img.onerror = () => { img.onerror = null; img.src = "assets/mascot.webp"; };
+  img.setAttribute("data-asset", src);
+  img.dataset.legacyAnimation = animated ? expr : "still";
+  if(animated && expr === "celebrate"){
+    if(_legacyCheerUrl.startsWith("blob:")) URL.revokeObjectURL(_legacyCheerUrl);
+    img.src = _legacyCheerUrl = Assets.fresh(src);
+  }else img.src = Assets.url(src);
   if(w){ w.dataset.expr = expr; w.classList.toggle("anim", animated);
-         w.classList.remove("react"); void w.offsetWidth; w.classList.add("react"); } }   // .react pop kept from MTG
+    w.classList.remove("react"); void w.offsetWidth; w.classList.add("react"); }
+}
 /* ===== FLN ANIMATION KIT: confetti (call site) BEGIN =====
    Recipe 7 REPLACES the correct-answer celebration rather than tuning it, so the
    two-sided .conf-shot cannon below is retired to _confettiCannonOld. The kit
@@ -2524,11 +2535,15 @@ function pvReplay(C){ state.replayAudio = ()=>{ if(isPlaying || !C.alive()) retu
      (a build / take-away / cards / keypad step that is not itself talking) or its flow has ended - never while the page
      talks (its opening lines and the pauses between them, a hint sequence, the lines after a right answer), and never
      once the page is answered. While the page talks its chip pulses steadily (no on-off between two lines). */
+  const waits = ()=> (C.waits || []).some(w => w.live() && !w.busy());
   const sync = ()=>{ if(!C.alive()) return false;
-    const waiting = (C.waits || []).some(w => w.live() && !w.busy());
+    const waiting = waits();
     state.speakerLive = !state.slideDone && !state.locked && (!C.seq || waiting);
     state.seqTalk = !!C.seq && !waiting && !state.slideDone;
     pvChipPaint(); return true; };
+  /* (round 30) for setPlaying: is this page waiting for the child right now (a line just over) - then its speaker comes back at
+     once; and the chip repainted then, not at the next tick */
+  state.pvWaiting = ()=> C.alive() && !state.slideDone && !state.locked && waits(); state.pvSync = sync;
   sync(); const iv = setInterval(()=>{ if(!sync()) clearInterval(iv); }, 120);
 }
 /* (round 26 - File1 2026-12-14, the QA sheet's Sheet1 BUG_07: "There should be no ability to play the sound after answer is chosen") the
@@ -4619,7 +4634,7 @@ function mountSlideNow(idx){
   state.attempts = 0; state.selectedKey = null; state.locked = false;
   state.hintUsed = false; state.nudgeUsed = false; state.scaffoldLevel = 0; state.hintActive = false;
   state.audioReplays = 0; state.gateNavUntilAudio = false; state.endBtnPending = false;
-  state.speakerLive = undefined; state.seqTalk = false; state.slideDone = false;   // [QA BUG_09/07] the speaker, per page
+  state.speakerLive = undefined; state.seqTalk = false; state.slideDone = false; state.pvWaiting = state.pvSync = null;   // [QA BUG_09/07] the speaker, per page
   document.body.classList.remove("spk-done");
   state.replayAudio = null;   // a module may set a slide-specific replay (e.g. teach slides whose
                               // audio roles aren't in the autoPlayChain order); else the chip replays the chain
@@ -5360,7 +5375,8 @@ const Assets = (function(){
       perSlide[i] = [...new Set(list)].filter(known);
       perSlide[i].forEach(src => add(src, i));
     });
-    ["hint","tryagain","cheer","idle"].forEach(k=>add("assets/swifty/"+k+"-cutout.webp", UI));
+    ["hint","tryagain","celebrate"].forEach(k=>add("assets/gif/sw_head_"+k+"_anim.webp", UI));
+    ["talking","hint","tryagain","celebrate"].forEach(k=>add("assets/sw_head_"+k+".webp", UI));
     /* ...and EVERY other shipped file: the bar reaches 100% only when the whole lesson is local */
     Object.keys(ASSET_SIZES).forEach(src => add(src, REST));
   }
@@ -5581,10 +5597,68 @@ function boot(){
   window.addEventListener("pointerdown", ()=>{ if(onLandingNow() && !startWaiting()) armStartPulse(); }, true);
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(replayTap(null, "landing_chip")) playLanding(); };   // [QA 11] the landing chip reports audio_replayed too
-  /* The original wave, repackaged at native resolution as a sprite sheet.
-     One canvas keeps the last frame painted while the cover is busy loading.
-     The gesture, existing frame timings and play-once behavior are retained. */
-  const sgMascotPlayer = window.SwiftieSprites ? SwiftieSprites.landing(document.querySelector(".sg-mascot")) : null;
+  /* Original animated cover clip; decode its original frames when supported. */
+  const sgMascotPlayer = (()=>{
+    const img = document.querySelector(".sg-mascot");
+    if(!img) return null;
+    const url = img.getAttribute("data-src") || (img.getAttribute("src") || "").split("?")[0], TYPE = "image/webp";
+    let dec = null, count = 0, first = null, ok = false, dead = false, blob = null, blobUrl = "", pending = true;
+    const shown = ()=> new Promise(res =>{
+      if(img.complete && img.naturalWidth) return res();
+      img.onload = ()=> res(); img.onerror = ()=>{ img.style.display = "none"; res(); };
+    });
+    const show = src =>{ img.removeAttribute("data-src"); img.src = src; return shown(); };
+    const ready = (async ()=>{                                     // fetch + decode start at once, under the loader
+      let buf = null;
+      try{ const b = await Assets.blobOf(url); if(b){ blob = new Blob([b], { type: TYPE }); buf = await blob.arrayBuffer(); } }catch(e){}   // the loader's one download (Assets, CRIT)
+      if(!buf){ pending = false; return show(url); }
+      try{
+        if(typeof ImageDecoder !== "undefined" && !(ImageDecoder.isTypeSupported && !(await ImageDecoder.isTypeSupported(TYPE)))){
+          dec = new ImageDecoder({ data: buf, type: TYPE });
+          await dec.tracks.ready; count = dec.tracks.selectedTrack.frameCount;
+          first = (await dec.decode({ frameIndex: 0 })).image;
+          ok = count > 0 && !dead;
+        }
+      }catch(e){ ok = false; }
+      pending = false;
+      if(!ok) return show(blobUrl = URL.createObjectURL(blob));
+    })().catch(()=>{ ok = false; pending = false; });
+    function start(){                                              // the loader lifting; false = keep the <img>
+      if(!ok || !img.isConnected){ dead = true; return false; }
+      try {
+        const r = img.getBoundingClientRect(), W = Math.max(1, Math.round(r.width * (window.devicePixelRatio || 1)));
+        const H = Math.max(1, Math.round(W * first.displayHeight / first.displayWidth));
+        const cv = document.createElement("canvas"); cv.className = img.className; cv.dataset.legacyAnimation = "wave"; cv.width = W; cv.height = H;
+        cv.setAttribute("role", "img"); cv.setAttribute("aria-label", img.getAttribute("alt") || "");
+        const ctx = cv.getContext("2d"); ctx.imageSmoothingQuality = "high";
+        const draw = f => { ctx.clearRect(0, 0, W, H); ctx.drawImage(f, 0, 0, W, H); };   // one task: never shown half-drawn
+        draw(first); img.replaceWith(cv);
+        let i = 0, cur = first, due = performance.now() + (cur.duration || 90000) / 1000;   // VideoFrame.duration is in us
+        let next = count > 1 ? dec.decode({ frameIndex: 1 }) : null;
+        const step = async ()=>{
+          if(!next){ cur.close(); dec.close(); return; }             // plays once: the last frame stays drawn
+          let n; try { n = (await next).image; } catch(e){ return; }  // a failed decode: the frame on show simply stays
+          const wait = due - performance.now();
+          if(wait > 1) await new Promise(res => setTimeout(res, wait));
+          draw(n); cur.close(); cur = n; i++;
+          due = Math.max(due, performance.now() - 30) + (n.duration || 90000) / 1000;
+          next = i + 1 < count ? dec.decode({ frameIndex: i + 1 }) : null;   // decoded while this one is on show
+          step();
+        };
+        step();
+        return true;
+      } catch(e){ dead = true; return false; }
+    }
+    /* the plain <img>: the wave from frame 0 again - a fresh blob: URL of the same bytes (file://: a cache-bust of the
+       local file). Still downloading (the watchdog lifted the loader first): it shows from frame 0 when it lands. */
+    function restart(){
+      if(!img.isConnected || pending) return;
+      const old = blobUrl;
+      if(blob){ img.src = blobUrl = URL.createObjectURL(blob); if(old) URL.revokeObjectURL(old); }
+      else img.src = url + "?r=" + Date.now();
+    }
+    return { start, restart, ready };
+  })();
   // ---- [engine JS] r4/P2 boot loader: the loader until the LANDING's own files are in (Assets: CRIT + Swiftee's wave),
   // then it dismisses ITSELF into the landing (NO tap gate) - the rest of the lesson keeps loading behind the landing.
   // A 10s watchdog never strands the child; .done dedups the two. The same handler adds body.loaded (unblocks the

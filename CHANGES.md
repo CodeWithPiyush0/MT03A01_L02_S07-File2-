@@ -1,3 +1,41 @@
+# MT03A01_L02_S07 — round 30: the speaker back with Swiftie after a wrong attempt (2026-12-17)
+
+Source: the user's message of 2026-12-17 ("the QA bug we fixed in my last commit, if any of the bug is common in my file2 then let me know" → "ok go ahead and fix it in file2"). File2 only. Nothing is committed or pushed. Built on top of the uncommitted rounds 26–29 and the animated-clips restore. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim, File1's QA) | status | proof |
+|---|---|---|---|---|
+| 1 | every page | "After wrong attmept swifty get sad in instruction panel, and speaker button get disabled which is correct but there is sligh delay in enabling speaker button which is an issue" | ✅ | **Cause:** the engine holds every speaker grey for a fixed 0.7 s after any clip ends (`setPlaying`, user 2026-11-20: "so it never flashes blue between two lines"). Swiftie returns the instant the wrong line ends, so the speaker lagged it.<br>**Fix (app.js, as File1's commit f85016c):** the line over and the page waiting for the child (its build / cards / keypad step live and not busy - pvReplay's waits, read once the line's end work has run: `state.pvWaiting`), the hold is dropped and the speaker is back at once, with Swiftie; the chip repainted then (`state.pvSync`), not at the next 120 ms tick. Between two lines of a page (its step busy) the 0.7 s hold stays. The → button, held while a voice plays, comes back at the same moment as the speaker, as before.<br>**Measured** (line end → Swiftie back / speaker live): P1, a wrong digit: before +0 / +860 ms; after +0 / +146 ms. G1, a wrong card: after +0 / +180 ms. The remainder is the chip's own 0.13 s fade, unchanged. No short live spell before a line on either page (no flash between lines). |
+| 2 | the lesson part | "did you removed the hand nudge on next button … in the live version the hand nudge still appears on the next button" | N/C | Not common: File2's engine never points the hand at आगे (the same no-op since the QA checklist's [04]); there is no check button on its pages; the hand on P1–P3 goes to the answer box from the 2nd reminder (round 18). |
+
+## Decisions (round 30)
+- **Line endings.** app.js had 79 bare-LF lines from the animated-clips restore (the `_legacyCheer…` block and the end of the file); the whole file is CRLF again (`git ls-files --eol`: w/crlf). No other change in those lines.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261217r30` in both HTML files (style.css unchanged).
+
+## Card diff (round 30)
+`card.json` is byte-identical; style.css unchanged. index.html and MT03A01_L02_S07.html differ from before only in the two `?v=` strings and are byte-identical to each other.
+
+## EAR-CHECK (round 30)
+No sound changed.
+
+## Verification (round 30)
+- **Timing logs** (an in-page sampler every 10 ms: isPlaying, Swiftie's mood, body.spk-busy, the chip's chip-wait and its computed pointer-events / opacity): P1 before and after, G1 after - as in row 1. Shots: scratchpad r8/f2spk_p1.png, f2spk_g1.png.
+- **Mount sweep:** slides 0–12, 0 page errors, 0 4xx.
+- **Files:** `node --check app.js` OK; app.js CRLF, style.css CRLF, card.json CRLF, CHANGES.md LF, both HTML files LF and identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device. G2, G3, P2–P6 use the same engine rule and were mounted, not played through.
+
+## Observations: noticed, NOT changed
+- In File2 the speaker goes grey at the wrong tap itself; in File1 it stays live for the 0.35 s pause before the wrong line starts. Not asked; left as is in both.
+
+# Restore original animated clips, keep end celebration (2026-12-17)
+
+- Restored native animated WebPs in assets/gif for the cover wave and header hint/try-again/cheer reactions in both File1 and File2. Resting/still header faces again use the original static sw_head_* pictures.
+- Restored the original avatar CSS sizing. Animated clips supply their own blue circle and white border; the cutout enlargement and sprite mask are removed.
+- Restored the pre-sprite cover player from e451a9c's parent: original animated clip frames, browser-native fallback for file://, and original play-once restart behavior.
+- Retained all end celebration sprite sheets, player code, voice synchronization, idle and tap-to-laugh behavior. SHA-256 checks confirm the entire end celebration code section and its CSS suffix were unchanged in each project.
+- Updated app/style cache versions on both HTML entry points in both projects. No assets were regenerated.
+- Browser checks passed for the named local HTML and HTTP entry points of both files: original clip URLs and natural aspect ratios, original static portrait, no sprite background/mask on reactions, and end celebration still using assets/swifty/cel_* sheets. No browser exceptions. Reports/captures: output/legacy-gifs/.
+
 # MT03A01_L02_S07 — round 29: the slot on the bot's head moves with it (2026-12-17)
 
 Source: the user's message of 2026-12-17. File2 only. Nothing is committed or pushed. Built on top of rounds 26–28, which are uncommitted. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

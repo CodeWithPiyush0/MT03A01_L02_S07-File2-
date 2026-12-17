@@ -1,0 +1,168 @@
+[
+  {
+    "file": "MT03A01_L02_S07.html",
+    "mode": "local",
+    "cover": {
+      "tag": "IMG",
+      "src": "assets/gif/new_landing_swiftee_anim.webp?r=1797500808667",
+      "ratio": 1.0194516771327922
+    },
+    "reactions": [
+      {
+        "src": "assets/gif/sw_head_hint_anim.webp",
+        "w": 285,
+        "h": 260,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_tryagain_anim.webp",
+        "w": 255,
+        "h": 255,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_celebrate_anim.webp",
+        "w": 255,
+        "h": 304,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/sw_head_talking.webp",
+        "w": 562,
+        "h": 562,
+        "bg": "",
+        "mask": "none"
+      }
+    ],
+    "end": "url(\"assets/swifty/cel_jump.webp\")",
+    "errors": []
+  },
+  {
+    "file": "MT03A01_L02_S07.html",
+    "mode": "http",
+    "cover": {
+      "tag": "CANVAS",
+      "src": null,
+      "legacy": "wave",
+      "ratio": 1.0196078431372548
+    },
+    "reactions": [
+      {
+        "src": "assets/gif/sw_head_hint_anim.webp",
+        "w": 285,
+        "h": 260,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_tryagain_anim.webp",
+        "w": 255,
+        "h": 255,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_celebrate_anim.webp",
+        "w": 255,
+        "h": 304,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/sw_head_talking.webp",
+        "w": 562,
+        "h": 562,
+        "bg": "",
+        "mask": "none"
+      }
+    ],
+    "end": "url(\"assets/swifty/cel_jump.webp\")",
+    "errors": []
+  },
+  {
+    "file": "MT03A01_L01_S05.html",
+    "mode": "local",
+    "cover": {
+      "tag": "IMG",
+      "src": "assets/gif/new_landing_swiftee_anim.webp?r=1797500820095",
+      "ratio": 1.0194516771327922
+    },
+    "reactions": [
+      {
+        "src": "assets/gif/sw_head_hint_anim.webp",
+        "w": 285,
+        "h": 260,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_tryagain_anim.webp",
+        "w": 255,
+        "h": 255,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_celebrate_anim.webp",
+        "w": 255,
+        "h": 304,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/sw_head_talking.webp",
+        "w": 562,
+        "h": 562,
+        "bg": "",
+        "mask": "none"
+      }
+    ],
+    "end": "url(\"assets/swifty/cel_jump.webp\")",
+    "errors": []
+  },
+  {
+    "file": "MT03A01_L01_S05.html",
+    "mode": "http",
+    "cover": {
+      "tag": "CANVAS",
+      "src": null,
+      "legacy": "wave",
+      "ratio": 1.0196078431372548
+    },
+    "reactions": [
+      {
+        "src": "assets/gif/sw_head_hint_anim.webp",
+        "w": 285,
+        "h": 260,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_tryagain_anim.webp",
+        "w": 255,
+        "h": 255,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/gif/sw_head_celebrate_anim.webp",
+        "w": 255,
+        "h": 304,
+        "bg": "",
+        "mask": "none"
+      },
+      {
+        "src": "assets/sw_head_talking.webp",
+        "w": 562,
+        "h": 562,
+        "bg": "",
+        "mask": "none"
+      }
+    ],
+    "end": "url(\"assets/swifty/cel_talk.webp\")",
+    "errors": []
+  }
+]
