@@ -1815,7 +1815,7 @@ Object.assign(PVK, (function(){
       const arm = ()=>{ clearTimeout(idleT); idleT = pvIdleT(()=>{ if(!C.alive() || busy || over) return;
         const vis = pvIdleVisual();                                                // (checklist: the 1st reminder is the line only)
         if(SPLIT){ if(stepping){ arm(); return; } if(!open && ready && cur >= 0) openPad();   // (user build 4, G1: "the keypad does not opens but the inactivity VO keep playing" - a shut keypad opens)
-          if(vis){ if(guide != null) lightSplit(); else if(boxes()[cur]) K.repulse(boxes()[cur]); } }   // (the keypad is open by itself: no hand on the box)
+          if(vis || cfg.idlePad){ if(guide != null) lightSplit(); else if(cfg.idlePad && open) K.repulse(pad); else if(boxes()[cur]) K.repulse(boxes()[cur]); } }   // (the keypad is open by itself: no hand on the box; cfg.idlePad - MT03A01_L01_S05 G1, lead 2026-12-14: the keypad pulses; SME 2026-12-15: "It should pulsate from the first inactivity trigger itself" - from the 1st reminder, not the 2nd)
         else if(!vis){}
         else if(!open){ if(C.slide.type === "MENTAL_ADD") K.repulse(cfg.nudge || ans); else placeNudge(cfg.nudge || ans); }   // (user 2026-11-20, lead review as File6: no hand on the practice pages, the box pulses)
         else if(guide != null) lightKey(); else if(typed.length >= N) K.repulse(ok);   // the answer counter's hand (the decks); cfg.nudge: G4's one box (user 2026-11-02)
@@ -1884,9 +1884,12 @@ Object.assign(PVK, (function(){
       }
       Object.values(keys).forEach(b => b.addEventListener("click", ()=>{
         if(!C.alive() || busy || over || !open || b.classList.contains("locked")) return;
-        stopNudge(); arm(); PVSFX.tap();
+        stopNudge(); pad.classList.remove("pulse"); arm(); PVSFX.tap();
         if(SPLIT){ if(b._k === "⌫" || b._k === "✓" || stepping || cur < 0) return;
           vals[cur] = b._k; K.knock(); stepping = true; render(); pop(boxes()[cur]);
+          /* (QA sheet, Sheet1 BUG_07) the last box is in - the answer is complete: busy from this tap (no speaker replay, no
+             reminder) until its check has run - its feedback frees it again (a wrong digit's help), a right answer ends the page */
+          if(nextBox() < 0){ busy = true; pvSpeakerOff(); }
           Object.values(keys).forEach(x => x.classList.remove("hint-on"));
           if(guide != null){ guide++; if(P.onGuide) P.onGuide(guide); }
           setTimeout(()=>{ if(!C.alive() || over) return; open = false; pad.classList.add("pv-hide"); ans.classList.remove("open");
@@ -2528,6 +2531,10 @@ function pvReplay(C){ state.replayAudio = ()=>{ if(isPlaying || !C.alive()) retu
     pvChipPaint(); return true; };
   sync(); const iv = setInterval(()=>{ if(!sync()) clearInterval(iv); }, 120);
 }
+/* (round 26 - File1 2026-12-14, the QA sheet's Sheet1 BUG_07: "There should be no ability to play the sound after answer is chosen") the
+   answer is in: the speaker takes no tap from this very tap - the right digit on P1-P3 - not only at the next state check (pvReplay's
+   sync, up to 0.12 s later). The page's own state keeps it so; this does it at once */
+function pvSpeakerOff(){ state.speakerLive = false; pvChipPaint(); }
 function pvChipPaint(){
   const chip = document.querySelector("#slideHost .tut-audio") || document.getElementById("audioChip"); if(!chip) return;
   chip.classList.toggle("chip-wait", state.speakerLive === false);
@@ -5640,7 +5647,9 @@ function boot(){
     // [loading] the gate's Swiftie and slide 0 are almost always in long before this tap; if not, a spinner holds here.
     _starting = true;
     const startOwner = _mountTok;
-    Assets.whenSlide(0, ()=>{
+    /* (round 26 - File1's lead review 2026-12-14: "the play button should have a sfx" - it has one, but the whoosh, the music and the
+       first screen's line started with it and covered it) the Play sound on its own first; the whoosh and the first screen 0.3 s later */
+    setTimeout(()=> Assets.whenSlide(0, ()=>{
       if(startOwner !== _mountTok || !onLandingNow()){ _starting = false; return; }
       _gatedPhases.add("tutorial");
       phaseBlurTransition(()=>{
@@ -5650,7 +5659,7 @@ function boot(){
         document.body.classList.remove("is-start");   // blue bg only on the title screen
         mountSlide(0);
       }, "tutorial");
-    }, "tutorial");
+    }, "tutorial"), 300);
   };
 
   // tapping आगे clears any pending nav-nudge, and sounds the standard next-button SFX
@@ -9328,7 +9337,7 @@ const HTOS = (function(){
     ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"].forEach(dg =>{ const b = add(el, "button", "pv-key" + (dg === "⌫" ? " pv-back" : dg === "✓" ? " pv-ok" : ""));
       b.type = "button"; b.textContent = dg === "⌫" || dg === "✓" ? "" : dg; b._k = dg; if(dg !== "⌫" && dg !== "✓") keys[dg] = b; });
     return { el, keys,
-      place(R){ const w = el.offsetWidth || PAD3.w, h = el.offsetHeight || PAD3.h; el.style.scale = R.k ? String(R.k) : ""; setXY(el, R.x + (R.w - w) / 2, R.y + (R.h - h) / 2); },
+      place(R){ const w = el.offsetWidth || PAD3.w, h = el.offsetHeight || PAD3.h; el.style.scale = R.k ? String(R.k) : ""; el.style.setProperty("--pk", R.k ? String(R.k) : "1"); setXY(el, R.x + (R.w - w) / 2, R.y + (R.h - h) / 2); },
       reset(){ Object.values(keys).forEach(b => b.classList.remove("locked", "hint-on")); },
       only(dg){ Object.values(keys).forEach(b =>{ b.classList.add("locked"); b.classList.remove("hint-on"); }); keys[dg].classList.remove("locked"); keys[dg].classList.add("hint-on"); },
       open(on){ const was = el.classList.contains("pv-hide"); el.classList.toggle("pv-hide", on === false); if(on !== false && was) pop(el); },
@@ -9367,6 +9376,20 @@ const HTOS = (function(){
       '<div class="vb-screen" style="left:' + px(BOT_K.side) + ';top:' + px(BOT_K.top) + ';width:' + px(B.sw) + ';height:' + px(B.sh) + '"></div></div>';
     const cl = [...el.querySelectorAll(".vb-cell")]; let lv = 0;
     const cls = (c, ms)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); if(ms) setTimeout(()=> el.classList.remove(c), ms); };
+    /* (MT03A01_L02_S07 round 27: "Jab correct battery yani answer select krte hain to robot ke pas jata hain, jisme answer jata h (answer
+       slot on the top of bot), wo wahi rehta hain movement ni hoti usme but robot hilta h") two of the bot's beats are CSS on the bot
+       alone - the gulp as the battery goes in (vbGulp - the whole bot since round 29) and the hop when it is full (vbHop) - while its sum (this.ride) is
+       separate boxes over its screen, so the answer boxes stood still as the bot squashed and hopped (measured: up to 20 px off it).
+       The sum now plays the same keyframes (style.css vbGulp / vbHop - keep the two in step), each box scaled about the bot's middle,
+       so it moves as part of the bot. Reduced motion stops the bot's beats (style.css), so nothing moves here either */
+    const RIDE = {
+      "vb-gulp": { ms: 500, ease: "cubic-bezier(.3,1.5,.5,1)", kf: [{ scale: "1" }, { scale: "1.04 .95", offset: .3 }, { scale: ".98 1.03", offset: .6 }, { scale: "1" }] },
+      "vb-hop": { ms: 900, ease: "cubic-bezier(.3,1.4,.5,1)", kf: [{ translate: "0 0", scale: "1 1" }, { translate: "0 6px", scale: "1.04 .95", offset: .18 },
+        { translate: "0 -22px", scale: ".98 1.03", offset: .45 }, { translate: "0 0", scale: "1.02 .98", offset: .7 }, { translate: "0 0", scale: "1 1" }] } };
+    const rideAlong = (c, ride)=>{ const R = RIDE[c]; if(!R || !ride || !ride.length || K.reduce()) return;
+      const cx = el.offsetLeft + el.offsetWidth / 2, cy = el.offsetTop + el.offsetHeight / 2;
+      ride.forEach(e =>{ if(!e || !e.isConnected) return; const o = px(cx - e.offsetLeft) + " " + px(cy - e.offsetTop);
+        try{ e.animate(R.kf.map(k => Object.assign({ transformOrigin: o, easing: R.ease }, k)), { duration: R.ms }); }catch(x){} }); };
     return { el, cells, get level(){ return lv; },
       place(x, y){ setXY(el, x, y); },
       /* it rolls in from the left */
@@ -9398,7 +9421,7 @@ const HTOS = (function(){
           c.classList.add("on"); lv++; cls("vb-zing", 520);
           try{ const f = 523.25 * Math.pow(2, (lv - 1) / 3); _tone([f, f * 1.25, f * 1.5], "triangle", .26, .07); }catch(e){}
           await K.wait(120); }
-        if(lv >= cells && el.classList.contains("vb-off")){ el.classList.remove("vb-off"); el.classList.add("vb-on"); cls("vb-hop", 950);
+        if(lv >= cells && el.classList.contains("vb-off")){ el.classList.remove("vb-off"); el.classList.add("vb-on"); cls("vb-hop", 950); rideAlong("vb-hop", this.ride);
           try{ playSfxFile("tt_machine_happy", .7); }catch(e){}
           if(sc){ const c = K.centre(el, sc); try{ K.sparkles({ sc }, c.x, c.y - B.h * .42, 16); }catch(e){} }
           await K.wait(650); } },
@@ -9425,7 +9448,7 @@ const HTOS = (function(){
                                                           { x: dx, y: dy, scale: k, rotation: 0, duration: .3, ease: "power2.inOut" }], onComplete: r }));
           await new Promise(r => gsap.to(cl, { y: "+=" + (h * k * 1.1), clipPath: "inset(0% 0% 100% 0%)", duration: .26, ease: "power2.in", onComplete: r }));
         }
-        fb.remove(); cls("vb-gulp", 520);
+        fb.remove(); cls("vb-gulp", 520); rideAlong("vb-gulp", this.ride);
         try{ _tone([98, 74], "square", .12, .05); _tone([196], "triangle", .14, .05); }catch(e){}
         await K.wait(260);
         const p = K.centre(scr, sc); shatter(sc, card, { x: p.x, y: p.y, k: .55 });
@@ -9630,12 +9653,15 @@ const HTOS = (function(){
    again every IDLE_MS of quiet until the child acts - it was put up only once the line had ended */
 function HTOS_idle(C, I){
   let t = 0;
-  I = Object.assign({ on: false, busy: false, line: null, at: null, now: false }, I || {});
+  I = Object.assign({ on: false, busy: false, line: null, at: null, now: false, pulse: null }, I || {});
   I.arm = ()=>{ clearTimeout(t); if(!I.on) return;
     t = pvIdleT(()=>{ if(!I.on || !C.alive() || I.busy) return;
       /* (checklist: the 1st reminder is the line only) - I.now (round 20, point 7, T3: "Add a hand nudge on blocks after 12 seconds
          of inactivity"): the hand with the 1st reminder too */
       if(I.now || pvIdleVisual()){ const a = I.at && I.at(); if(a) placeNudge(a); }
+      /* (round 26 - File1 G1, SME 2026-12-15: "It should pulsate from the first inactivity trigger itself") I.pulse: what pulses with
+         every reminder, the 1st too (P1-P3: the open keypad) */
+      { const p = I.pulse && I.pulse(); if(p) PVK.repulse(p); }
       I.busy = true;
       /* (round 21, row 2) PV_IDLE: the last line from its last sentence (its lights from there on) */
       Promise.resolve(typeof I.line === "function" ? I.line(PV_IDLE) : I.line ? C.cue(I.line, [], PV_IDLE) : null)
@@ -9881,14 +9907,15 @@ PVModules.HTO_VSUB = {
     function typeBox(k){
       return new Promise(res =>{
         const want = String(P.R[k]); let tries = 0, fin = false;
-        const I = HTOS_idle(C, { line: replay, at: ()=> pad.keys[want] && tries >= 3 ? pad.keys[want] : W.ans(k) });
+        const I = HTOS_idle(C, { line: replay, at: ()=> pad.keys[want] && tries >= 3 ? pad.keys[want] : W.ans(k),
+          pulse: ()=> tries < 3 && !pad.el.classList.contains("pv-hide") ? pad.el : null });   // (round 26: the keypad pulses with every reminder; after the 3rd try its one key is lit instead)
         I.busy = true;
         HTO.waiting(C, ()=> !fin, ()=> I.busy);
         const close = ()=>{ fin = true; I.stop(); W.cur(k, false); pad.open(false); pad.reset(); T.calm(k); };
         pad.on((dg, key)=> safe((async ()=>{
           if(!C.alive() || fin || I.busy || key.classList.contains("locked") || !HTO.quiet()) return;
-          stopNudge(); try{ PVSFX.tap(); }catch(e){}
-          if(dg === want){ I.busy = true; key.classList.add("vb-keyok");
+          stopNudge(); pad.el.classList.remove("pulse"); try{ PVSFX.tap(); }catch(e){}
+          if(dg === want){ I.busy = true; pvSpeakerOff(); key.classList.add("vb-keyok");   // (round 26, QA BUG_07: the speaker off in this very tap)
             if(BT){ await HTOS.flyDigits(sc, key, want, { ans: ()=> W.ans(k), F: W.F, bh: W.bh }, (kk, v)=> W.set(k, v)); key.classList.remove("vb-keyok"); close();
               await BT.charge(1, K.centre(W.ans(k), sc), sc); }
             else { W.set(k, want); try{ _tone([660, 990], "sine", .25, .07); }catch(e){} close(); key.classList.remove("vb-keyok"); }

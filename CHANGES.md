@@ -1,3 +1,132 @@
+# MT03A01_L02_S07 — round 29: the slot on the bot's head moves with it (2026-12-17)
+
+Source: the user's message of 2026-12-17. File2 only. Nothing is committed or pushed. Built on top of rounds 26–28, which are uncommitted. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | G1–G3 (the battery goes into the bot) | "see the slot made on top does not move (wiggle/pulse) with bot, it feels like its detached from the bot" | ✅ | **Cause:** the gulp as the battery goes in (`vbGulp`, a squash) ran on `.vb-body` alone. The slot on the bot's head, the antenna and the arms belong to the bot, not to the body, so they stayed still while the body squashed under them.<br>**Fix (style.css):** the whole bot squashes (`.vb-bot.vb-gulp`): the same keyframes, about the same middle (`.vb-body` is `inset:0`). The sum's ride from round 28 uses that middle, so it still matches.<br>**Measured** (G1, every frame of the right tap; drift of each part's centre from where the body carries it):<br>• before, in the gulp: slot 7.2 px, antenna 7.6 px, arms 4.4 px;<br>• after: 0.0 px for all, through the gulp and the hop;<br>• the arms' 45.6 px in the hop is their own wave, as before.<br>**Squash set by hand** (paused at its deepest point, 150 ms):<br>• before: the body's top drops 9 px, the slot is left 2.7 px clear above it and the antenna 7 px clear;<br>• after: both stay on the body.<br>**Zoom:** `slot_before_after.png`. 0 errors. |
+
+## How I read the point (correct any)
+- **R1:** "the slot made on top" is the battery slot on the bot's head (`.vb-slot`). It is also what the last message meant ("answer slot on the top of bot", where the battery goes in). **Round 28 misread that** as the sum on the screen.
+
+## Decisions (round 29)
+- **Round 28 stays.** Its change (the sum moves with the bot) also removed a real detachment: the numbers stood still while the body squashed and hopped. It can be undone on its own (app.js `rideAlong`); say if it should be.
+- **The antenna and the arms move with the bot too:** they were left behind in the same way. Nothing else changes: not the gulp's size or timing, nor the hop, the shake or the drive-off.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261217r29` in both HTML files. app.js changed only in one comment, which now says the gulp is the whole bot.
+
+## Card diff (round 29)
+`card.json` is byte-identical. index.html and MT03A01_L02_S07.html differ only in the two `?v=` strings. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 29)
+No sound changed.
+
+## Verification (round 29)
+- **Frame logs:** G1 before and after, plus the squash set by hand, as in row 1; 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:** the `node` syntax check of app.js is OK; style.css and app.js stay CRLF (0 bare LF); index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device. G2 and G3 use the same bot, but were not played through.
+
+## Observations: noticed, NOT changed
+- **The green ring at each charge spark** (`vbZingArt`) is a glow round the body's box, drawn behind the slot. It is a glow, not a movement, so it was left as it is.
+
+# MT03A01_L02_S07 — round 28: the sum moves with the bot (2026-12-17)
+
+Source: the user's message of 2026-12-17. File2 only. Nothing is committed or pushed. Built on top of rounds 26–27, which are uncommitted. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | the bot pages (G1–G3, P1–P3) | "Jab correct battery yani answer select krte hain to robot ke pas jata hain, jisme answer jata h (answer slot on the top of bot), wo wahi rehta hain movement ni hoti usme but robot hilta h" | ✅ | **Cause:** two of the bot's moves are CSS animations on the bot alone: the gulp as the battery goes in (`.vb-body` `vbGulp`) and the hop when it is full (`vbHop`). The sum on its screen, the answer boxes included, is a separate set of boxes laid over it. So the sum stood still while the bot squashed and hopped. The wrong-answer shake and the drive-off already carried the sum (`ride`).<br>**Fix (app.js, `HTOS.bot`):** `rideAlong()` plays the same keyframes on the sum's boxes (`this.ride`), each scaled about the bot's middle, started with the bot's class in `feed` (gulp) and `charge` (hop). With reduced motion the bot doesn't move (style.css), so neither does the sum.<br>**Measured** (every frame, the answer row's centre against where the bot's body carries it):<br>• G1 before: off by up to 18.9 px in the hop and 6.8 px in the gulp;<br>• G1 after: 0.2 px at most, on every frame, while the body rises 28 px and squashes;<br>• P1 after (whole page: the hop, the wrong-answer shake, the drive-off): 0.2 px at most.<br>**Shot:** both versions frozen at the hop's peak (405 ms), `hop_before_after.png`. Before: the answer row slips to the screen's bottom edge. After: it keeps its place. 0 errors. |
+
+## How I read the point (correct any)
+- **R1:** "answer slot on the top of bot" is the sum on the bot's screen (the answer boxes are drawn over the bot). "Robot hilta h" is the gulp and the hop, the two moves the sum didn't follow. The fix makes the whole sum (both numbers, the minus, the line and the answer boxes) move with the bot, as the shake and the drive-off already did. Nothing else about the moves changes.
+
+## Decisions (round 28)
+- **The keyframes are copied** from style.css (`vbGulp`, `vbHop`) into app.js (`RIDE`), with a note to keep the two in step. The bot's own CSS is unchanged.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261217r28` in both HTML files.
+
+## Card diff (round 28)
+`card.json` is byte-identical, and style.css is unchanged since round 27. index.html and MT03A01_L02_S07.html differ only in the two `?v=` strings. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 28)
+No sound changed.
+
+## Verification (round 28)
+- **Frame logs:** G1 before and after, and P1 after, as in row 1; plus the hop-peak shots; 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:** the `node` syntax check of app.js is OK; app.js stays CRLF (0 bare LF); index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device. G2, G3, P2 and P3 use the same bot code, but were not played through.
+
+## Observations: noticed, NOT changed
+- **The bot's roll-in at the start of a page is also on the bot alone** (`show()`, a 0.7 s slide in from the left). On these pages the first number flies into the screen during it. Not checked: whether the rest of the sum is already on screen and lags there. Not raised; left as it is.
+
+# MT03A01_L02_S07 — round 27: the revealed battery glows on its own outline (2026-12-17)
+
+Source: the user's message of 2026-12-17. File2 only. Nothing is committed or pushed. Built on top of round 26, which is uncommitted. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | options pages (G1–G3 battery cells; P4–P6 cans checked) | "in the pages where we have options, Jab 2 wrong attempt krenge, to correct answer glow hota hain to rectangle banta h or wo highloght hota h" | ✅ | **Cause:** the revealed card's glow is a ring drawn round the button: the reveal pulse (`pvsReveal`) and the hint flash (`K.softGlow`), both `box-shadow`. On G1–G3 the button is an invisible box with the battery picture inside, and it is wider than the battery. So a rounded rectangle lit up round the picture, past its terminal.<br>**Fix (style.css only):** on the picture cells the ring is off (`box-shadow:none !important`, as the cans already have). The cell's own picture pulses a green `drop-shadow` instead (`vbCellGlow`, the reveal's 1.3 s pace), which follows the battery's outline and its terminal. With reduced motion the glow stays on, without the pulse.<br>**Probed:** G1 with three wrong taps, a frame every 0.55 s:<br>• before: the revealed card's computed `box-shadow` is the ring `rgba(0,177,50,.31) 0 0 0 7.6px`, and the frames show the rectangle;<br>• after: the card's `box-shadow` is `none` while both old animations run, and its picture's filter pulses up to `drop-shadow(... rgba(0,177,50,.89) 0 0 14px)`;<br>• the right tap still completes the page.<br>**P4:** the cans already glow on their own shape (`rkGlow` filter, ring off); no rectangle in the frames; not changed.<br>**Zoom (before over after):** `before_after_zoom.png`. 0 errors. |
+
+## How I read the point (correct any)
+- **R1:** the glow appears when the right card is shown after the wrong tries. In this lesson that is the 3rd wrong tap: the 1st gets a think line, the 2nd a help line, the 3rd the reveal. "Glow, not a rectangle" means keep the glow but put it on the battery's own shape. The colour, pace and the green cell are unchanged.
+
+## Decisions (round 27)
+- **The same treatment as the cans:** ring off, the picture glows. The plain-CSS fallback cell, used only if the battery picture is missing, is a rounded battery shape itself, so its ring is left as it was.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261217r27` in both HTML files (from round 26's `r26b`).
+
+## Card diff (round 27)
+`card.json` is byte-identical, and app.js is unchanged since round 26. index.html and MT03A01_L02_S07.html differ only in the two `?v=` strings. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 27)
+No sound changed.
+
+## Verification (round 27)
+- **G1 probed** before and after (row 1), and P4 before (unchanged); 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:** style.css stays CRLF (0 bare LF); index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device. G2 and G3 use the same cells and classes, but were not played through.
+
+## Observations: noticed, NOT changed
+- none
+
+# MT03A01_L02_S07 — round 26: three fixes from File1's last 10 commits (2026-12-17)
+
+Source: the user's message of 2026-12-17 ("the changes we did for this file in my last 10 commits, is there any common issue in my file2 as well? … ok go ahead and fix it"). File1's last 10 commits were read; three of their fixes were missing here. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (File1's fix, as its CHANGES.md / lead / SME worded it) | status | proof |
+|---|---|---|---|---|
+| 1 | cover | Lead review 2026-12-14, point 1: "the play button should have a sfx" - it had one, but the first page's whoosh, the music and its line started in the same instant and covered it. | ✅ | `app.js` boot: the Play sound plays on its own first; the first screen (`Assets.whenSlide(0, …)`) comes 300 ms later, as in File1. Measured (muted Chrome, the Play tap): `sfx_play` at the tap, the whoosh 355 ms after it, the first line 13 ms after the whoosh. Shot `f2r26_a_cover.png` (scratchpad r8). |
+| 2 | P1–P3 (the keypad) | SME 2026-12-15 on File1's G1: "The keypad is not pulsating during inactivity … It should pulsate from the first inactivity trigger itself." | ✅ | `HTOS_idle` has a new `I.pulse`: what pulses with every reminder, the 1st too; `typeBox` passes the open keypad (`pad.el`) while the child has fewer than 3 wrong tries (after the 3rd the one right key is lit instead, as before). A key tap ends the pulse. `style.css` `.pv-pad.pulse` (3 beats, about the keypad's own scale: `--pk`, set in `keypad.place` - the bot pages' keypad stands at .9). The shared `K.numpad` (not used by this lesson) gets File1's `cfg.idlePad` and its key-tap `pulse` removal, so the two engines stay in step. Measured on P1 (ones column, keypad open, no taps): 1st reminder at 13.2 s - the keypad pulsing, no hand; 2nd at 27.3 s - the keypad pulsing with the hand (the round-18 rule). **First try (the user: "the keypad still does not pulse"):** the class came, but the keypad did not move - the P1–P3 keypad keeps `.pv-pop` after its slide-in, and that rule (`.pv-pad.pvs-pad3.pv-pop`, 3 classes, `pvsPadIn`) outweighed `.pv-pad.pulse` (2 classes). **Fixed:** the pulse rule also carries the 4-class selector `.pv-pad.pvs-pad3.pv-pop.pulse`. Measured again on P1 at the 1st reminder: the keypad's rendered width 284 → 313 → 280 → 284 px per beat (scale .9 → .99 → .887 → .9), animation `pvPadPulse`. Shots `f2r26_b_idle.png`, `f2r26_pulse_peak.png`. |
+| 3 | P1–P3 (the keypad) | QA sheet Sheet1 BUG_07 (File1 2026-12-14): "There should be no ability to play the sound after answer is chosen" - the speaker off in the very tap of the answer, not at the next state check. | ✅ | New `pvSpeakerOff()` (File1's: `state.speakerLive = false; pvChipPaint()`), called in `typeBox` on the right digit's tap and, as in File1, in the shared `K.numpad` when the last box is filled (busy from that tap till its check). Measured on P1: before the tap `speakerLive true`, in the same tick after it `false` and the chip greyed; still so 1.5 s later. |
+
+## How I read the point
+- "Common issue" = a fix File1 got in its last 10 commits whose cause is also in File2's code. Checked and already right here: Swiftie's mood through a wrong line (BUG_06), the options' idle pulse (round 22), the reminders' last sentence (round 21), the per-column boxes and their spacing (rounds 24–25). Not applicable: the hand on the check button and the wrong-attempt wiggle (File2 has no check button), the cover title, the sweets game items, the T3 VO.
+- Row 3, a correction to the first report: P1–P3 use their own keypad (`typeBox`), which already marks the page busy on the right tap, so the gap here was at most 0.12 s (the speaker's 120 ms sync), not the 0.7 s of the shared `K.numpad`. The fix makes it 0, as in File1.
+
+## Decisions
+- **Row 2, the hand stays as it was:** from the 2nd reminder the hand still goes to the answer box (round 18's rule); the pulse is added to it, not in its place. Say if the hand should go (File1's G1 has no hand on the box at its reminders).
+- **Row 2, after the 3rd wrong try:** the one right key is lit and the hand goes to it (as before); the keypad does not pulse then.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261217r26b` in both HTML files (r26 was the first try, before the selector fix).
+
+## Card diff
+None: card.json is byte-identical. index.html and MT03A01_L02_S07.html differ from before only in the two `?v=` strings.
+
+## EAR-CHECK
+No VO change. Worth one listen: the Play tap - the Play sound, then the whoosh and the first line 0.3 s later.
+
+## Verification
+- Cover (row 1), P1 driven by script to its ones keypad, held 30 s, then the right key (rows 2–3): numbers above; 0 page errors, 0 4xx.
+- Mount sweep: all 13 slides (`?dev=1&slide=0…12`), 0 errors, 0 4xx.
+- `node --check app.js` OK; app.js, style.css, card.json stay CRLF; index.html and MT03A01_L02_S07.html are byte-identical (`cmp`).
+- Limits: played by script in headless Chrome at 1333×750, not by a person on a device; the sound is muted, so the Play sound's audibility is proven by the timing only.
+
+## Observations
+- The shared `K.numpad` and `HTO_MAT` modules in app.js are still older than File1's in other respects (File1's G2 rounds of 2026-12-16); this lesson does not use them.
+
 # MT03A01_L02_S07 — round 25: one [block +] box per column, smaller (2026-12-16)
 
 Source: the user's message of 2026-12-16 ("do the same in file2 as well where we have buttons"), after File1's G2 and T3 got one −/+ or + box per column under its column, smaller buttons and cards. File2 only. Nothing is committed or pushed. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

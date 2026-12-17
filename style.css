@@ -1969,6 +1969,13 @@ body.is-start .sg-sky{
 .pv-key.pv-ok:active{box-shadow:0 2px 0 #007E22;}
 .pv-key.pv-ok.off{opacity:.4;pointer-events:none;}
 .pv-key.pv-ok.pulse{animation:pvOkPulse 1.1s ease-in-out infinite;}
+/* (round 26 - File1 G1, lead review 2026-12-14 / SME 2026-12-15) a child who waits: the keypad pulses with every reminder (a few beats),
+   about its own scale (--pk: the bot pages' keypad stands at .9)
+   (.pv-pad.pvs-pad3.pv-pop.pulse: the P1-P3 keypad keeps .pv-pop after its slide-in, whose 3-class rule (line ~3862) would otherwise
+   beat the pulse - so the pulse is given the heavier selector too) */
+.pv-pad.pulse,.pv-pad.pvs-pad3.pv-pop.pulse{animation:pvPadPulse 1.15s cubic-bezier(.34,.62,.3,1) 3;}
+@keyframes pvPadPulse{0%,100%{scale:var(--pk,1);}30%{scale:calc(var(--pk,1) * 1.1);}58%{scale:calc(var(--pk,1) * .985);}}
+@media (prefers-reduced-motion:reduce){ .pv-pad.pulse,.pv-pad.pvs-pad3.pv-pop.pulse{animation:none;} }
 @keyframes pvOkPulse{0%,100%{scale:1;}50%{scale:1.1;}}
 .pv-key.hint-on{border:4px solid #00B132;box-shadow:0 5px 0 #A8E3B9,0 0 0 6px rgba(0,177,50,.25);}
 .pv-key.locked{opacity:.35;pointer-events:none;}
@@ -3763,6 +3770,17 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .mq-opts.pvs-mqrow.vb-cards.vb-art .mq-opt::before{content:"";position:absolute;left:-4px;top:-4px;height:calc(100% + 8px);aspect-ratio:216 / 96;z-index:-1;
   background:url("assets/codex/vb_cell.webp") 0 0 / 100% 100% no-repeat;filter:drop-shadow(0 5px 0 rgba(79,110,153,.55));}
 .mq-opts.in.pvs-mqrow.vb-cards.vb-art.vb-art-ok .mq-opt.correct::before,.mq-opts.in.pvs-mqrow.vb-cards.vb-art.vb-art-ok .mq-opt.pvs-reveal::before{background-image:url("assets/codex/vb_cell_ok.webp");}
+/* (MT03A01_L02_S07 round 27: "in the pages where we have options, Jab 2 wrong attempt krenge, to correct answer glow hota hain to
+   rectangle banta h or wo highloght hota h") the revealed cell's glow was the button's ring (pvsReveal + K.softGlow, box-shadow):
+   on the picture cells the button is an invisible box, wider than the battery, so a rectangle lit up round it. As the cans do
+   (.rk-cans ... hint-on{box-shadow:none !important}), no ring here; the cell's own picture glows instead - drop-shadow follows
+   its outline, terminal included - at pvsReveal's pace */
+.mq-opts.in.pvs-mqrow.vb-cards.vb-art .mq-opt.pvs-reveal,.mq-opts.in.pvs-mqrow.vb-cards.vb-art .mq-opt.hint-on{box-shadow:none !important;}
+.mq-opts.in.pvs-mqrow.vb-cards.vb-art .mq-opt.pvs-reveal::before{animation:vbCellGlow 1.3s ease-in-out .45s infinite;}
+@keyframes vbCellGlow{0%,100%{filter:drop-shadow(0 5px 0 rgba(79,110,153,.55)) drop-shadow(0 0 0 rgba(0,177,50,0));}
+  50%{filter:drop-shadow(0 5px 0 rgba(79,110,153,.55)) drop-shadow(0 0 14px rgba(0,177,50,.9));}}
+@media (prefers-reduced-motion:reduce){ .mq-opts.in.pvs-mqrow.vb-cards.vb-art .mq-opt.pvs-reveal::before{animation:none;
+  filter:drop-shadow(0 5px 0 rgba(79,110,153,.55)) drop-shadow(0 0 10px rgba(0,177,50,.75));} }
 .vb-cards.vb-art .vb-cbolt{display:none;}
 .vb-cards.vb-art .vb-cnum{left:-3px;font-size:72px;}   /* (round 20, point 9, G1: "Increase the font size of the option numbers" - was 56 px) */
 .vb-bot.vb-art.vb-zing .vb-body{animation:vbZingArt .5s ease-out 1;}
@@ -3820,7 +3838,11 @@ body.sw-away #swBuddy{opacity:0;pointer-events:none;transition:opacity .15s;}
 /* (point 4) the slot on its head where the battery goes in; a gulp when it does */
 .vb-slot{position:absolute;left:13%;top:-7px;width:30%;height:14px;z-index:3;border-radius:7px;background:#2C3E5C;border:3px solid var(--vb-line);box-sizing:border-box;
   box-shadow:inset 0 3px 0 rgba(0,0,0,.35);}
-.vb-bot.vb-gulp .vb-body{animation:vbGulp .5s cubic-bezier(.3,1.5,.5,1) 1;}
+/* (MT03A01_L02_S07 round 29: "see the slot made on top does not move (wiggle/pulse) with bot, it feels like its detached from the
+   bot") the gulp squashed .vb-body alone; the slot on its head (and the antenna, the arms) are the bot's, not the body's, so they
+   stood still over it (measured: 7.2 / 7.6 px off). The whole bot squashes now - the same keyframes, about the same middle (.vb-body
+   is inset:0), so the sum riding it (app.js rideAlong) still matches */
+.vb-bot.vb-gulp{animation:vbGulp .5s cubic-bezier(.3,1.5,.5,1) 1;}
 @keyframes vbGulp{0%,100%{scale:1;}30%{scale:1.04 .95;}60%{scale:.98 1.03;}}
 .vb-bot.vb-gulp .vb-screen{box-shadow:inset 0 0 0 3px rgba(127,211,255,.5),0 0 22px rgba(80,190,255,.55);}
 .vb-feedbox{position:absolute !important;left:0 !important;top:0 !important;width:0 !important;height:0 !important;min-width:0 !important;padding:0 !important;margin:0 !important;
