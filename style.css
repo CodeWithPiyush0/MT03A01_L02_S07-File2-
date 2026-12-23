@@ -3297,6 +3297,16 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .cw-scene .pvs-wline{background:#FFFFFF;box-shadow:0 2px 0 rgba(0,0,0,.15);}
 .cw-scene .pv-vc .pv-d.pv-qd{background:rgba(255,255,255,.92);}
 .cw-scene .cb-glint{z-index:61;}
+/* (round 32, point 1: "how more creative we can go in the cover page and make it interesting") the chalk stick that writes the sum
+   (placed by its middle), its chalk dust, the corner doodles that draw themselves, the chalk arrow ऊपर → नीचे; a numeral wipes in
+   under the chalk (clip-path - so it is a box of its own) */
+.cw-doodle{position:absolute;left:256px;top:122px;width:701px;height:358px;z-index:2;pointer-events:none;}
+.cw-doodle svg{position:absolute;inset:0;width:100%;height:100%;}
+.cw-stick{position:absolute;left:0;top:0;width:60px;height:13px;margin:-6.5px 0 0 -30px;border-radius:7px;z-index:8;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EA 55%,#D8D4C8 100%);box-shadow:0 2px 0 rgba(0,0,0,.16),0 5px 9px rgba(0,0,0,.2);}
+.cw-dust{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(255,255,255,.92);z-index:7;opacity:0;}
+.cw-arrow{position:absolute;overflow:visible;z-index:4;}
+.cw-scene .pvs-v{display:inline-block;}
 
 /* (SME 2026-12-09, point 12) a page being built takes no transition - what it hides at mount is hidden at once (app.js mountSlide) */
 #slideHost.pv-mounting, #slideHost.pv-mounting *{transition:none !important;}
@@ -3544,6 +3554,8 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .pv-pad.pvs-pad3{position:absolute;z-index:12;transition:opacity .22s;}
 .pv-pad.pvs-pad3.pv-hide{opacity:0 !important;pointer-events:none !important;}
 .pv-pad.pvs-pad3 .pv-key.locked{opacity:.3;}
+/* (round 32, point 3: "it will be two row keypad 1-5 and 6-0") the keypad's two rows: five keys across (1-5 / 6-0), the same keys */
+.pv-pad.pv-pad-3.pvs-pad5{grid-template-columns:repeat(5,84px);}
 /* (points 8 / 9) the cards in a row to the right of the sum; a wrong card only wiggles (no amber, no yellow) */
 .mq-opts.pvs-mqrow{right:auto;gap:22px;justify-content:flex-start;flex-wrap:nowrap;}
 .mq-opts.pvs-mqrow .mq-opt{width:200px;height:96px;font-size:56px;flex:none;}

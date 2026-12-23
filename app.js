@@ -7066,6 +7066,7 @@ const HTO = (function(){
                 th: k => el.querySelector(".pvh-th-" + k), col: k => el.querySelector(".pvh-col-" + k) };
     M.cx = k => colX[k] + colW[k] / 2;
     /* a block's place: centred in its column for however many there are; more than the column was sized for close up */
+    M.oPer = Math.min(g.oRow, Math.max(1, Math.floor((oW - 2 * pad + S.cg) / (S.G + S.cg) + 1e-6)));   // (round 33) the ones per row
     M.slot = (k, i, n)=>{
       if(k === "h"){ const fitRow = Math.max(1, Math.floor((hW - 2 * pad + S.gap) / (S.flatW + S.gap))), per = Math.max(Math.min(g.hRow, fitRow), Math.ceil(n / g.hRows));
         const rows = Math.ceil(n / per), r = Math.floor(i / per), c = Math.min(per, n - r * per);
@@ -7084,7 +7085,9 @@ const HTO = (function(){
         return { x: colX.t + (tW - gw) / 2 + c0 + col * step + (big && col >= 5 ? gx : 0), y: top + (inH - gh) / 2 + r * rh }; }
       if(k === "t"){ const step = n > 1 ? Math.min(S.rodW + S.rg, (tW - 2 * pad - S.rodW) / (n - 1)) : 0, gw = (n - 1) * step + S.rodW;
         return { x: colX.t + (tW - gw) / 2 + i * step, y: top + (inH - S.rodH) / 2 }; }
-      const fitRow = Math.max(1, Math.floor((oW - 2 * pad + S.cg) / (S.G + S.cg))), per = Math.min(g.oRow, fitRow);
+      /* (MT03A01_L02_S07 round 33: "the ones blocks is overlapping the dotted lines") the ones per row with a tolerance: T2's
+         column is exactly five cubes wide, but the division gave 4.999999999999999 - four to a row */
+      const per = M.oPer;
       const rows = Math.ceil(n / per), r = Math.floor(i / per), c = Math.min(per, n - r * per), gw = c * S.G + (c - 1) * S.cg;
       const rh = rows > 1 ? Math.min(S.cH + S.cg, (inH - S.cH) / (rows - 1)) : 0, gh = (rows - 1) * rh + S.cH;
       return { x: colX.o + (oW - gw) / 2 + (i % per) * (S.G + S.cg), y: top + (inH - gh) / 2 + r * rh };
@@ -9105,7 +9108,7 @@ const HTOS = (function(){
   /* (round 5, point 2: "when dragged blocks broken down, there is more space between new blocks and older blocks reduce space
      there") the broken ten's ring margin 8 → 6 and the gap that keeps it clear 28 → 12 */
   const BAR_H = 76, PLUS_W = 600, RING_M = 6, RG = RING_M + 6, CG_K = .5;   // (round 25) BAR_H 76: the per-column boxes, 56 px buttons (were one bar 104 tall)
-  const MCQ = { w: 200, h: 96, gap: 22 }, PAD = { w: 318, h: 358 };
+  const MCQ = { w: 200, h: 96, gap: 22 }, PAD = { w: 508, h: 192 };   // (round 32, point 3) PAD: the two-row keypad (PADS)
 
   /* the plan of a subtraction: column by column (इकाई first) the top digit once any exchange is made, the bottom digit,
      what is left, and whether the column borrows (and the lender's digit after it) */
@@ -9168,6 +9171,37 @@ const HTOS = (function(){
     return { cap, s: best.s, hRow: best.r, g, F: S.F, sum: S, tExtra, ph, A };
   }
 
+  /* (round 32, point 2: "in t1, t2, t3 we'll need to show the number in the left of the table, maintaining consistency as later
+     pages we have numbers on the left, currently we show it on the top and then bottom") the tutorials laid out as G1-P3: the
+     written sum on the LEFT (where the bot stands there), the table in the room right of it. The first number stands at its place
+     in the sum from the start and the second is written under it - nothing goes round the table any more. The sum level with the
+     table's middle, clear of Swiftie's corner (sw). Phases: A0 [table] · A [table, + boxes under it - the table smaller (k) to
+     make room] · B [table] · E [the → comes: the table fits above it (o.endY)]. Hundreds in one row, or two (the tens fold into
+     two rows with them, as on the bot pages) - whichever makes the blocks bigger */
+  function layoutSide(P, A, o){
+    const cap = caps(P), hc = cap.h, tExtra = cap.t > 10 ? RG : 0, EX = P.steps.some(s => s.lend);
+    const S = sumOf(o.F || 58, EX), GS = 48, GT = 22, sx0 = A.x0 + 8, x0 = sx0 + S.W + GS, w = A.x1 - x0;
+    const rows = [...new Set([hc, Math.ceil(hc / 2)])].filter(r => r >= 1), tRowsOf = r => r < hc ? 2 : 1;
+    const geo = (r, s)=> HTO.geom({ cap, hRow: r, tRows: tRowsOf(r), cgK: CG_K, tExtra }, s);
+    let best = null;
+    rows.forEach(r =>{ let lo = .3, hi = o.sMax || 2.4; const ok = s =>{ const g = geo(r, s); return g.W <= w && g.H <= A.h; };
+      if(!ok(lo)) return; for(let i = 0; i < 24; i++){ const m = (lo + hi) / 2; if(ok(m)) lo = m; else hi = m; }
+      if(!best || lo > best.s + 1e-6) best = { s: lo, r }; });
+    if(!best) best = { s: .3, r: rows[0] };
+    const g = geo(best.r, best.s), ph = {};
+    const at = (k, y0, h)=>({ x: x0 + (w - g.W * k) / 2, y: y0 + Math.max(0, (h - g.H * k) / 2), k });
+    const tB = at(1, A.y0, A.h), swY = A.sw ? A.sw.y - 8 : A.y1;
+    const c0 = Math.max(A.y0 + S.up, Math.min(swY - S.p1 - S.p2 - S.bh / 2, tB.y + g.H / 2 - S.H / 2 + S.up));
+    const sum = { x: sx0 + S.lead, ys: S.ys(c0) }, num = { x: sum.x, y: c0 }, top = c0 - S.up;
+    ph.B = { top: Math.min(tB.y, top), table: tB, num, sum };
+    ph.A0 = { top: ph.B.top, table: tB, num };
+    const kA = Math.min(1, (A.h - GT - BAR_H) / g.H), tA = at(kA, A.y0, A.h - GT - BAR_H);
+    ph.A = { top: Math.min(tA.y, top), table: tA, num, plus: { cx: x0 + w / 2, y: tA.y + g.H * kA + GT } };
+    const yE = o.endY || A.y1, kE = Math.min(1, (yE - A.y0) / g.H);
+    ph.E = tB.y + g.H <= yE ? ph.B : { top: ph.B.top, table: at(kE, A.y0, yE - A.y0), num, sum };
+    return { cap, s: best.s, hRow: best.r, tRows: tRowsOf(best.r), g, F: S.F, sum: S, tExtra, ph, A, side: true };
+  }
+
   /* ---- the table: HTO.mat in its layer TG, ONE row of blocks; the take-away, the regroup and the taps on it ---- */
   function table(TG, P, L, sc){
     const M = HTO.mat(TG, { cx: L.g.W / 2, y: 0, s: L.s, hRow: L.hRow, tRows: L.tRows, cap: L.cap, cgK: CG_K, tExtra: L.tExtra }), S = M.S, g = M.g;
@@ -9183,7 +9217,10 @@ const HTOS = (function(){
        its ring clear of the others - the ones' two rows above the rest, the tens' ten rods to the left of the rest */
     T.slot = (k, i, n)=>{
       if(!T.ringOn[k] || n <= 10 || k === "h" || (k === "t" && g.tRows > 1)) return M.slot(k, i, n);   // (round 6: two tens rows - the gap is between them)
-      if(k === "o"){ const p = M.slot(k, i, n); return { x: p.x, y: p.y + (i < 10 ? -RG / 2 : RG / 2) }; }
+      /* (round 33: "the ones blocks is overlapping the dotted lines") the broken ten's ten ones fill their own rows and the others
+         start on the next row - with four to a row the ten took rows of 4, 4, 2 and the next two shared that last row, on the ring */
+      if(k === "o"){ const per = M.oPer || 5, rr = Math.ceil(10 / per), nv = rr * per + (n - 10), p = M.slot(k, i < 10 ? i : rr * per + (i - 10), nv);
+        return { x: p.x, y: p.y + (i < 10 ? -RG / 2 : RG / 2) }; }
       const w = M.colW.t - 2 * g.pad - RG, step = Math.min(S.rodW + S.rg, (w - S.rodW) / (n - 1)), gw = (n - 1) * step + S.rodW + RG;
       return { x: M.colX.t + (M.colW.t - gw) / 2 + i * step + (i >= 10 ? RG : 0), y: M.y + M.head + g.pad + (g.inH - S.rodH) / 2 };
     };
@@ -9408,14 +9445,17 @@ const HTOS = (function(){
   /* ---- File1's keypad (point 9): its 3 x 4 pad - 1-9, then 0 in the middle (no back key, no tick: each digit is checked as
      it is typed) ---- */
   /* (round 8: "bring back the old keypad, I don't need 5x2 keypad"; round 9: "the design would be same as it was earlier, just we'll
-     play with size of table") File1's 3 x 4 pad exactly as before (1-9, then 0; keys 84 x 70): PAD3 is its size at scale 1 */
-  const PAD3 = { w: 3 * 84 + 2 * 12 + 2 * 16 + 2 * 4, h: 4 * 70 + 3 * 12 + 2 * 16 + 2 * 4 };
+     play with size of table") File1's 3 x 4 pad exactly as before (1-9, then 0; keys 84 x 70) */
+  /* (round 32, point 3: "In the pages where we have keypad, we need to change the layout of keypad, it will be two row keypad 1-5
+     and 6-0 so that in the right of keypad more space can be utilized, currently it feels bit empty in the right side") two rows -
+     1 2 3 4 5 / 6 7 8 9 0 - of the same keys (84 x 70, the same look); the hidden back / tick keys are gone. PADS: its size at
+     scale 1 */
+  const PADS = { w: 5 * 84 + 4 * 12 + 2 * 16 + 2 * 4, h: 2 * 70 + 12 + 2 * 16 + 2 * 4 };
   function keypad(par){
-    const el = add(par, "div", "pv-pad pv-pad-3 pv-pad-digits pvs-pad3 pv-hide"), keys = {};
-    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "✓"].forEach(dg =>{ const b = add(el, "button", "pv-key" + (dg === "⌫" ? " pv-back" : dg === "✓" ? " pv-ok" : ""));
-      b.type = "button"; b.textContent = dg === "⌫" || dg === "✓" ? "" : dg; b._k = dg; if(dg !== "⌫" && dg !== "✓") keys[dg] = b; });
+    const el = add(par, "div", "pv-pad pv-pad-3 pv-pad-digits pvs-pad3 pvs-pad5 pv-hide"), keys = {};
+    ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].forEach(dg =>{ const b = add(el, "button", "pv-key"); b.type = "button"; b.textContent = dg; b._k = dg; keys[dg] = b; });
     return { el, keys,
-      place(R){ const w = el.offsetWidth || PAD3.w, h = el.offsetHeight || PAD3.h; el.style.scale = R.k ? String(R.k) : ""; el.style.setProperty("--pk", R.k ? String(R.k) : "1"); setXY(el, R.x + (R.w - w) / 2, R.y + (R.h - h) / 2); },
+      place(R){ const w = el.offsetWidth || PADS.w, h = el.offsetHeight || PADS.h; el.style.scale = R.k ? String(R.k) : ""; el.style.setProperty("--pk", R.k ? String(R.k) : "1"); setXY(el, R.x + (R.w - w) / 2, R.y + (R.h - h) / 2); },
       reset(){ Object.values(keys).forEach(b => b.classList.remove("locked", "hint-on")); },
       only(dg){ Object.values(keys).forEach(b =>{ b.classList.add("locked"); b.classList.remove("hint-on"); }); keys[dg].classList.remove("locked"); keys[dg].classList.add("hint-on"); },
       open(on){ const was = el.classList.contains("pv-hide"); el.classList.toggle("pv-hide", on === false); if(on !== false && was) pop(el); },
@@ -9590,7 +9630,13 @@ const HTOS = (function(){
   /* (round 10: "move the keypad little down (little) and make it slightly smaller and put near the bot, then make the table
      slightly bigger (as bigger as possible)") the pad at x .9 (keys ~76 x 63 px), right beside the bot, its foot PAD_DROP px below
      the content area (into the floor strip); the table takes the bigger room left: the whole width above the pad, or right of it */
-  const PADK_MIN = .9, PAD_DROP = 22;
+  /* (round 32, point 3) the two-row pad: keys x 1.1 (about 92 x 77 px, were 76 x 63) - only 211 px tall, so the table above it
+     keeps nearly its whole size; it stands centred under the table, across the room right of the bot */
+  /* (round 33: "the keypad can get little smaller and it will just beside the the bot and we can increase the table siez as there
+     is space") x .95 (keys about 80 x 67 px, 483 x 182 in all), right beside the bot again (as round 10); the table above it */
+  /* (round 35: "move the keypad little upwards, just like uploaded reference") the pad no longer reaches into the floor strip: its
+     foot is level with the foot of the bot's wheels (JET under the bot), as in the user's picture - 112 px higher than round 34 */
+  const PADK = .95;
   function layoutBot(P, A, o){
     /* (round 5, point 6 "I said one row in hundred, I meant horizontally not vertically") the hundreds stand side by side in one
        row; (round 6, point 3: "In g1, g3, P1, P2, P3 ... arrange hundred blocks in two row, and make the blocks as big as possible")
@@ -9599,6 +9645,8 @@ const HTOS = (function(){
        go 2 + 1 as well (G2, G4) */
     /* (round 10: "if putting hundred blocks in one horizontal row will make the table bigger then go ahead (specially in g4) ...
        otherwise keep it in two row") keypad pages try one row too; it is taken only when it is clearly bigger (score x .95) */
+    /* (round 34: "do not make the blocks in three rows it look worse") round 33's third row of hundreds is gone again: the hundreds
+       stand as in round 32 (five: 3 + 2) */
     const cap = caps(P), hc = cap.h, rows = [hc >= 3 ? Math.ceil(hc / 2) : hc];
     if(o.right === "pad" && rows[0] < hc) rows.push(hc);
     const tExtra = cap.t > 10 ? RG : 0, EX = P.steps.some(s => s.lend);
@@ -9606,14 +9654,17 @@ const HTOS = (function(){
     /* (round 5, point 4) JET: the room under it - (round 21, row 7) now its wheel base and wheels (they reach 40 px below it) */
     const JET = 44;
     for(; F >= 44; F -= 2){ S = sumOf(F, EX); B = botBox(S); if(B.h + JET <= A.y1 - yTop) break; }
-    const bx = A.x0 + 6, by = Math.max(yTop, Math.min(A.y1 - B.h - JET, A.cy - (B.h + JET) / 2));
-    const R = { x0: bx + B.w + 30, x1: A.x1 }; R.w = R.x1 - R.x0;
+    /* (round 34: "revert the table style, like it was earlier, just make the table little bigger") the table itself as in round 32;
+       on the keypad pages it gets the spare margins: the bot 8 px further left (its handle 18 px from the stage edge, level with
+       Swiftie's circle), the table 8 px nearer the bot's handle and out to 18 px from the right edge (was 34) - 32 px more width */
+    const KP = o.right === "pad", bx = A.x0 + (KP ? -2 : 6), by = Math.max(yTop, Math.min(A.y1 - B.h - JET, A.cy - (B.h + JET) / 2));
+    const R = { x0: bx + B.w + (KP ? 22 : 30), x1: A.x1 + (KP ? 16 : 0) }; R.w = R.x1 - R.x0;
     const tRowsOf = r => r < hc ? 2 : 1;   // (round 6) two rows of hundreds - two rows of tens
     const geo = (r, s)=> HTO.geom({ cap, hRow: r, tRows: tRowsOf(r), cgK: CG_K, tExtra }, s);
-    const pw = PAD3.w * PADK_MIN, phh = PAD3.h * PADK_MIN, GAPK = 20, cw = 3 * MCQ.w + 2 * MCQ.gap, GAPC = 30, ROOMC = 40;
+    const pw = PADS.w * PADK, phh = PADS.h * PADK, GAPK = 20, cw = 3 * MCQ.w + 2 * MCQ.gap, GAPC = 30, ROOMC = 40;
     /* the second phase's size, as a share of the table at its B scale */
     /* (round 6) the keypad phase: the keypad beside the bot, the table either right of it (full height) or above it (full width) */
-    const PX0 = bx + B.w + 24, WB = A.x1 - PX0, PY = A.y1 + PAD_DROP - phh;
+    const PX0 = bx + B.w + 24, WB = R.x1 - PX0, PY = by + B.h + JET - phh;
     const kAbove = g => Math.min(1, (PY - GAPK - A.y0) / g.H, WB / g.W), kRight = g => Math.min(1, A.h / g.H, (WB - pw - GAPK) / g.W);
     const kPad = g => Math.max(kAbove(g), kRight(g));
     const k2 = g => o.right === "pad" ? kPad(g)
@@ -9645,7 +9696,7 @@ const HTOS = (function(){
       const table = { x: X0s + (Rsw - g.W) / 2, y: A.y0 + Math.max(0, (Hs - g.H) / 2), k: 1 }, rx = bx + B.w + 30, rw = A.x1 - rx;
       ph.B = { top: Math.min(table.y, by2), table, bot: botAt, sum };
       if(o.right === "mcq") ph.C = { top: ph.B.top, table, bot: botAt, sum, right: { x: rx + (rw - cw) / 2, y: by2 + B.h / 2 - MCQ.h / 2, w: cw, h: MCQ.h } };
-      if(o.right === "pad") ph.K = { top: ph.B.top, table, bot: botAt, sum, right: { x: rx + 10, y: Math.max(table.y + g.H + 14, Math.min(A.y1 - phh, sum.ys[2] - phh / 2)), w: pw, h: phh, k: PADK_MIN } };
+      if(o.right === "pad") ph.K = { top: ph.B.top, table, bot: botAt, sum, right: { x: rx + 10, y: Math.max(table.y + g.H + 14, Math.min(A.y1 - phh, sum.ys[2] - phh / 2)), w: pw, h: phh, k: PADK } };
       const t0 = o.closedA ? A.y0 + 8 : A.band + 16, H0 = A.y1 - t0, GN = 30, GT = 22;
       const mid = (extra, gaps)=>{ const k = Math.min(1, (H0 - S.bh - gaps - extra) / g.H, A.w / g.W), blk = S.bh + gaps + g.H * k + extra, t = t0 + Math.max(0, (H0 - blk) / 2);
         return { t, num: { x: A.cx - S.dw / 2, y: t + S.bh / 2 }, table: { x: A.cx - g.W * k / 2, y: t + S.bh + GN, k } }; };
@@ -9673,7 +9724,7 @@ const HTOS = (function(){
     if(o.right === "pad"){ const ka = kAbove(g), kr = kRight(g);
       const table = ka >= kr ? { x: PX0 + (WB - g.W * ka) / 2, y: A.y0 + Math.max(0, (PY - GAPK - A.y0 - g.H * ka) / 2), k: ka }
                              : { x: PX0 + pw + GAPK + (WB - pw - GAPK - g.W * kr) / 2, y: A.cy - g.H * kr / 2, k: kr };
-      ph.K = { top: ph.B.top, table, bot: botAt, sum, right: { x: PX0, y: PY, w: pw, h: phh, k: PADK_MIN } }; }
+      ph.K = { top: ph.B.top, table, bot: botAt, sum, right: { x: PX0, y: PY, w: pw, h: phh, k: PADK } }; }
     /* before the bot (G1-G3): the number over the table in the middle (A0), the + box under them (A) - under the open band, or
        (round 4, point 5: G1 / G2 "the instruction panel will close after introduction so that we can have space for table at
        top") the whole height once it has closed */
@@ -9722,7 +9773,7 @@ const HTOS = (function(){
     if(Wd && k < .999){ if(!K.reduce()) Wd.animate([{ scale: String(k) }, { scale: "1" }], { duration: 560, easing: "cubic-bezier(.45,.05,.35,1)" }); Wd.style.scale = "1"; }
     await C.wait(600); }
 
-  return { LEFT, RIGHT, AREA, BAR_H, MCQ, PAD, plan, caps, sumOf, botBox, layout, layoutBot, bot, table, written, keypad, fill, flyDigits, shatter, intro, closeBand };
+  return { LEFT, RIGHT, AREA, BAR_H, MCQ, PAD, plan, caps, sumOf, botBox, layout, layoutSide, layoutBot, bot, table, written, keypad, fill, flyDigits, shatter, intro, closeBand };
 })();
 
 /* a page's idle reminder: after IDLE_MS of quiet the last line plays again (with its animation). (user 2026-12-14: «for the
@@ -9800,7 +9851,9 @@ PVModules.HTO_VSUB = {
     const A = tut ? HTOS.AREA.tutFull : HTOS.AREA.main;
     const phases = mode === "practice" ? ["B"] : build ? ["A0", "A", "B"] : ["A0", "B"];
     const BOT = !!d.bot && !tut, right = answer === "mcq" ? "mcq" : answer === "type" ? "pad" : null;   // (round 3, point 6)
-    const L = BOT ? HTOS.layoutBot(P, A, { right, closedA: !!build }) : HTOS.layout(P, A, { phases, right, Fmax: tut ? 58 : 60, Fmin: tut ? 56 : 40 }), PH = L.ph;
+    /* (round 32, point 2) the tutorials: the sum on the left of the table (layoutSide) */
+    const L = BOT ? HTOS.layoutBot(P, A, { right, closedA: !!build }) : tut ? HTOS.layoutSide(P, A, { phases, F: 58, endY: HTOS.AREA.tut.y1 })
+            : HTOS.layout(P, A, { phases, right, Fmax: 60, Fmin: 40 }), PH = L.ph;
     const GB = BOT && mode === "guided";   // (round 20, point 8: G1-G3 - the bot and the whole sum from the start)
     const Wd = HTO.group(sc), TG = HTO.group(Wd); Wd.style.zIndex = "0"; TG.style.transformOrigin = "0 0";
     const T = HTOS.table(TG, P, L, sc), M = T.M;
@@ -10080,7 +10133,9 @@ PVModules.HTO_VSUB = {
       if(C.has("rule")) await say("rule");
       GameBus.emit("hto_sub_demo_done", { slide_id: slide.id, a: d.a, b: d.b });
       /* (round 4, point 2) the → comes last: the page shrinks above it first */
-      { const top = Math.min(PH.B.top, PH.B.table.y), bot = PH.B.sum.ys[2] + W.bh / 2 + 10, lim = HTOS.AREA.tut.y1;
+      /* (round 32, point 2) the sum on the left stays where it is; the table, on the right over the →, fits above it (phase E) */
+      if(L.side){ if(PH.E !== PH.B){ await go("E", 520); C.guard(); } }
+      else { const top = Math.min(PH.B.top, PH.B.table.y), bot = PH.B.sum.ys[2] + W.bh / 2 + 10, lim = HTOS.AREA.tut.y1;
         if(bot > lim){ const k = (lim - top) / (bot - top); Wd.style.transformOrigin = K.px(A.cx) + " " + K.px(top);
           if(!K.reduce()) Wd.animate([{ scale: "1" }, { scale: String(k) }], { duration: 520, easing: "cubic-bezier(.45,.05,.35,1)" });
           Wd.style.scale = String(k); try{ PVSFX.move(); }catch(e){} await C.wait(560); } }
@@ -10838,18 +10893,21 @@ PVModules.HTO_ROCKET = {
 })();
 /* [cover hto_write] (MT03A01_L02_S07 round 12, point 4: "in cover page, we don't need the similar bg of file1, as intro says
    «3 अंको की संख्या ऊपर नीचे लिख के घटाना सीखेंगे…» so we need something relevant to that and if kids are not needed then
-   don't use it") a chalkboard, and on it the lesson's own written sum (HTOS.written: the same digit boxes, place words, cut and
-   "+10" as the pages) written in step with the greeting (vo_landing, 9.8 s - the QA checklist's greeting, user 2026-12-14:
-   «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें ऊपर-नीचे लिखकर घटाना सीखेंगे।»; its words' times,
-   from the voice's word marks fitted to the clip's phrases: नमस्ते .28, मैं 2.0, तीन-अंकीय 3.84, घटाव 5.23, ऊपर-नीचे 7.16,
-   घटाना 8.25, end 9.46 s): first side by side, as a child first meets it - 452 (नमस्ते दोस्तों), − 128 (मैं हूँ स्विफ्टी);
-   their three digits nod (तीन-अंकीय); the minus nods (घटाव); then the second number moves UNDER the first, digit under digit,
-   and the three columns come (ऊपर-नीचे लिखकर); the line; the ones borrow a ten and the answer comes, ones first (घटाना
-   सीखेंगे). No children, no blocks.
+   don't use it") a chalkboard, and on it the lesson's own written sum (HTOS.written: the same digit boxes as the pages), written
+   in step with the greeting (vo_landing, 9.8 s: «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें
+   ऊपर-नीचे लिखकर घटाना सीखेंगे।»; its words' times: नमस्ते .28, मैं 2.0, तीन-अंकीय 3.84, घटाव 5.23, ऊपर-नीचे 7.16, घटाना 8.25,
+   end 9.46 s). (round 20, point 3) no column bands, no boy; Swiftie keeps the left corner.
+   (round 32, point 1: "In cover page we don't need to show the numbers horizontally, and don't need to show the carry/borrow and
+   its animaition, we will simply show the numbers and subtraction, also how more creative we can go in the cover page and make it
+   interesting") the sum is written straight into its columns - never side by side - and needs no exchange (586 − 234, the card's
+   landing_hero): no cut, no "+10". A chalk stick from the board's ledge writes it, each digit wiping in under the chalk with a puff
+   of chalk dust; the board's corner doodles draw themselves first:
+     नमस्ते दोस्तों - 586 · मैं हूँ स्विफ्टी - "−" and 234 under it, digit under digit · तीन-अंकीय - each column's two digits nod ·
+     घटाव - the minus nods, the chalk draws the line, the answer boxes come · ऊपर-नीचे - a chalk arrow from the top number down to
+     the bottom one · घटाना सीखेंगे - column by column, ones first: its two digits nod and the chalk writes the answer digit · the
+     answer turns green in a burst of light, the chalk goes back to the ledge, the doodle star twinkles.
    It restarts with the greeting, plays once, no sounds. Art: assets/codex/cover_board.webp (codex.md) when it exists, else the
-   board drawn in style.css (.cw-*).
-   (round 20, point 3: "Remove the dotted vertical rectangles behind the numbers" · "The boy character is not required, as it is not
-   used anywhere else in the HTML") no column bands and no boy (round 13 had added him). Swiftie keeps the left corner. */
+   board drawn in style.css (.cw-*). */
 (function(){
   const hero=CARD.landing_hero,gate=$("startGate");
   if(!hero||hero.kind!=="hto_write"||!gate||typeof gsap==="undefined"||typeof HTOS==="undefined")return;
@@ -10858,74 +10916,110 @@ PVModules.HTO_ROCKET = {
   const K=PVK,has=f=>Object.prototype.hasOwnProperty.call(ASSET_SIZES,f),ART="assets/codex/cover_board.webp",art=has(ART);
   const scene=document.createElement("div");scene.className="cb-scene cw-scene"+(art?" cw-art":"");
   scene.setAttribute("role","img");scene.setAttribute("aria-label",CARD.title.hi);
-  /* the drawn board's faint chalk marks in its corners */
-  const DOODLE='<svg viewBox="0 0 701 358" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22">'+
-    '<path d="M44 58h30M59 43v30M98 58h26"/><path d="M626 54l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>'+
-    '<path d="M44 296q36-24 72 0M62 280v-4M98 280v-4"/><path d="M612 292h40M612 306h40"/></g></svg>';
-  scene.innerHTML=art?'<img class="cb-art" src="'+ART+'" alt="">':'<i class="cw-board">'+DOODLE+'</i><i class="cw-tray"><b class="cw-chalk"></b><b class="cw-chalk cw-chalk2"></b><b class="cw-duster"></b></i>';
+  /* the board's chalk doodles in its corners (face px 701 x 358): a plus, a dash, a star, a smile and its eyes, two strokes -
+     each one draws itself (pathLength 1: the dash offset 1 -> 0) */
+  const DOODLE='<svg viewBox="0 0 701 358" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".26">'+
+    '<path pathLength="1" d="M44 58h30M59 43v30"/><path pathLength="1" d="M98 58h26"/>'+
+    '<path class="cw-star" pathLength="1" d="M626 54l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>'+
+    '<path pathLength="1" d="M44 282q36 26 72 0"/><path pathLength="1" d="M62 268v-7M98 268v-7"/><path pathLength="1" d="M612 292h40M612 306h40"/></g></svg>';
+  scene.innerHTML=(art?'<img class="cb-art" src="'+ART+'" alt="">':'<i class="cw-board"></i><i class="cw-tray"><b class="cw-chalk cw-chalk2"></b><b class="cw-duster"></b></i>')+
+    '<i class="cw-doodle">'+DOODLE+'</i>';
   card.insertBefore(scene,card.firstChild);
+  const doodles=[...scene.querySelectorAll(".cw-doodle path")],star=scene.querySelector(".cw-star");
   /* the sum's own layer: the pages' stage rules (.pv-stage: its children absolutely placed) at the scene's size */
   const stg=K.add(scene,"div","pv-stage cw-sum");
-  /* scene px (1213 x 630): the title over y 29-118; the board's face x 270-943, y 136-466; the Play button a circle at
-     (606,548) r70 under it. The sum is centred on x 606 and on the face: the first number's top at ROWTOP, one F over it for
-     the exchange marks, the answer row ending ~13 px over the face's foot. (round 13: "remove ikai, dahai, and saikra text" -
-     no place words over the columns; the sum moves up into their room) */
-  const A=+hero.a||452,B=+hero.b||128,P=HTOS.plan(A,B),F=50,SU=HTOS.sumOf(F),ROWTOP=200;
-  const x=606-SU.dw/2+SU.lead/2,ys=SU.ys(ROWTOP+SU.bh/2);
-  const KS=["h","t","o"],ans=k=>P.step(k).ans;
-  let W=null,tl=null,finished=false;
+  /* scene px (1213 x 630): the title over y 29-118; the board's face x 270-943, y 137-464, its ledge y 474-490; the Play button a
+     circle at (606,548) r70 under it. No exchange, so no room over the first number for its marks: the three rows (first box's top
+     to the answer box's foot) centred on the face, the sum centred on x 606 */
+  const A=+hero.a||586,B=+hero.b||234,P=HTOS.plan(A,B),F=56,SU=HTOS.sumOf(F,false);
+  const FACE={y0:137,y1:464},top0=(FACE.y0+FACE.y1)/2-(SU.p1+SU.p2+SU.bh)/2;
+  const x=606-SU.dw/2+SU.lead/2,ys=SU.ys(top0+SU.bh/2);
+  const KS=["h","t","o"],ans=k=>P.step(k).ans,REST={x:836,y:469,rotation:-4},ASIDE={x:872,y:300,rotation:-30};
+  const stick=K.add(stg,"b","cw-stick");
+  let W=null,tl=null,finished=false,arrow=null;
   const built=()=>{finished=true;if(!window.__sgCoverBuilt){window.__sgCoverBuilt=true;document.dispatchEvent(new Event("sg-cover-built"));}};
-  /* the borrowed ten: a "+10" chip from the lender's new value over to the borrower (Wr.carry without its sounds) */
-  const carry=(from,to)=>{const at=d=>({x:(d.parentElement._x||0)+d.offsetLeft+d.offsetWidth/2,y:(d.parentElement._y||0)+d.offsetTop});
-    const p0=at(W.box("a",from)),p1=at(W.box("a",to)),dx=p1.x-p0.x;
-    const c=K.add(stg,"b","pvs-ten","font-size:"+K.px(Math.round(F*.5)));c.textContent="+10";K.setXY(c,p0.x,p0.y-F*1.25);
-    gsap.timeline({onComplete:()=>c.remove()}).fromTo(c,{scale:.2,opacity:0},{scale:1.15,opacity:1,duration:.2,ease:"back.out(3)"})
-      .to(c,{keyframes:[{x:dx*.5,y:-F*.35,rotation:10,duration:.24,ease:"power1.out"},{x:dx,y:F*.6,rotation:0,scale:.9,duration:.22,ease:"power2.in"}]})
-      .to(c,{scale:1.3,opacity:0,duration:.15});};
+  /* a box's middle, scene px (its row is placed by left / top) */
+  const mid=d=>({x:(d.parentElement._x||0)+d.offsetLeft+d.offsetWidth/2,y:(d.parentElement._y||0)+d.offsetTop+d.offsetHeight/2});
+  const real=row=>KS.map(k=>W.box(row,k)).filter(e=>e&&!e.classList.contains("pvs-blank"));
+  const col=k=>[W.box("a",k),W.box("b",k)].filter(e=>e&&!e.classList.contains("pvs-blank"));
+  const ink=d=>d.querySelector(".pvs-v")||d;
+  const HIDE="inset(0% 100% 0% 0%)",SHOW="inset(0% 0% 0% 0%)";
+  /* the same specks every time (a seeded random) */
+  let seed=1;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  /* a few specks of chalk dust from (cx, cy): out a little, then falling as they fade */
+  const dust=(cx,cy,t)=>{for(let i=0;i<4;i++){const e=K.add(stg,"i","cw-dust"),dx=(rnd()-.5)*36,s=.5+rnd()*.7,fall=18+rnd()*16;
+    tl.fromTo(e,{x:cx,y:cy,opacity:0,scale:s},{x:cx+dx,y:cy+10+rnd()*14,opacity:.9,duration:.22,ease:"power1.out",immediateRender:false},t+i*.05)
+      .to(e,{y:"+="+fall,opacity:0,duration:.5,ease:"power1.in"},t+.22+i*.05);}};
+  /* the chalk's little scribble over (c.x, c.y) for dur s, and the dust it leaves */
+  const scribble=(c,t,dur)=>{tl.to(stick,{keyframes:[{x:c.x+4,y:c.y-6,duration:dur*.34},{x:c.x+22,y:c.y+4,duration:dur*.33},{x:c.x+10,y:c.y+14,duration:dur*.33}],ease:"sine.inOut"},t);
+    dust(c.x+6,c.y+16,t+dur*.4);};
+  const reach=(c,t)=>tl.to(stick,{x:c.x+24,y:c.y-16,rotation:-52,duration:.24,ease:"power2.out"},t-.24);
+  /* the chalk writes a box's numeral (or the minus): the box pops in, the numeral wipes in left to right under the chalk */
+  const write=(box,t,dur)=>{const c=mid(box),el=ink(box);dur=dur||.32;reach(c,t);
+    if(el!==box)tl.to(box,{opacity:1,scale:1,duration:.26,ease:"back.out(2.2)"},t-.08);
+    tl.fromTo(el,{clipPath:HIDE},{clipPath:SHOW,duration:dur,ease:"none",immediateRender:false},t);scribble(c,t,dur);};
+  const nod=(els,t,k)=>tl.to(els,{scale:k||1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t);
   /* a little burst of light round the finished answer */
   const burst=()=>{const r=W.q,cx=(r._x||0)+r.offsetWidth/2,cy=(r._y||0)+r.offsetHeight/2;
     for(let i=0;i<8;i++){const e=K.add(stg,"i","cb-glint"),a=i*Math.PI/4;
       gsap.timeline({onComplete:()=>e.remove()}).fromTo(e,{x:cx,y:cy,scale:.2,opacity:0,rotation:45},{x:cx+Math.cos(a)*150,y:cy+Math.sin(a)*58,scale:1,opacity:1,duration:.3,ease:"power2.out"}).to(e,{opacity:0,scale:.2,duration:.3});}};
+  /* the chalk arrow beside the sum: from the first number's middle, round, down to the second's ("ऊपर-नीचे") */
+  const makeArrow=()=>{const NS="http://www.w3.org/2000/svg",ah=SU.p1+12,e=document.createElementNS(NS,"svg");
+    e.setAttribute("class","cw-arrow");e.setAttribute("width","64");e.setAttribute("height",String(ah+16));e.setAttribute("viewBox","0 0 64 "+(ah+16));
+    e.innerHTML='<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".9">'+
+      '<path pathLength="1" d="M12 6C52 18 52 '+(ah-16)+' 16 '+ah+'"/><path pathLength="1" d="M30 '+(ah+2)+'L16 '+ah+'L24 '+(ah-11)+'"/></g>';
+    stg.appendChild(e);K.setXY(e,x+SU.dw+22,ys[0]-6);return e;};
   function build(){
     if(tl)tl.kill();
     if(W)W.all().forEach(e=>e.remove());
-    stg.querySelectorAll(".pvs-ten,.cb-glint").forEach(e=>e.remove());
-    W=HTOS.written(stg,P,{x,ys,F,heads:false});
-    const da=KS.map(k=>W.box("a",k)),db=KS.map(k=>W.box("b",k)).filter(e=>e&&!e.classList.contains("pvs-blank"));
-    /* side by side first: the rows start shifted to one line across the board (HY), and glide to their places in the sum */
-    const G=26,MW=.62*F,HY=(ys[0]+ys[1])/2,aL=606-(2*SU.dw+2*G+MW)/2,mL=aL+SU.dw+G,bL=mL+MW+G;
-    const off={a:{x:aL-x,y:HY-ys[0]},b:{x:bL-x,y:HY-ys[1]},m:{x:mL-(x-F*1.02),y:HY-ys[1]}};
-    gsap.set(W.a,off.a);gsap.set(W.b,off.b);gsap.set(W.minus,off.m);
-    gsap.set(da,{opacity:0,y:-46});gsap.set(db,{opacity:0,scale:.4});gsap.set([W.minus,W.q],{opacity:0});
-    gsap.set(W.line,{scaleX:0,transformOrigin:"0% 50%"});
+    stg.querySelectorAll(".cw-dust,.cb-glint,.cw-arrow").forEach(e=>e.remove());
+    seed=1;
+    W=HTOS.written(stg,P,{x,ys,F,heads:false});arrow=makeArrow();
+    const da=real("a"),db=real("b"),paths=[...arrow.querySelectorAll("path")];
+    gsap.set(da.concat(db),{opacity:0,scale:.5});gsap.set(da.concat(db).map(ink).concat(W.minus),{clipPath:HIDE});
+    gsap.set(W.q,{opacity:0});gsap.set(W.line,{scaleX:0,transformOrigin:"0% 50%"});gsap.set(arrow,{opacity:0});
+    gsap.set(doodles.concat(paths),{strokeDasharray:1,strokeDashoffset:1});gsap.set(stick,REST);
     finished=false;
     tl=gsap.timeline({paused:true,onComplete:built});scene._coverTimeline=tl;
-    /* "नमस्ते दोस्तों": 452; "मैं हूँ स्विफ्टी": − 128 beside it */
-    da.forEach((d,i)=>tl.to(d,{opacity:1,y:0,duration:.55,ease:"bounce.out"},.45+i*.16));
-    tl.to(W.minus,{opacity:1,duration:.3},2.1);
-    db.forEach((d,i)=>tl.to(d,{opacity:1,scale:1,duration:.4,ease:"back.out(2)"},2.3+i*.14));
-    /* "तीन-अंकीय" (3.84 s): each number's three digits nod in turn */
-    KS.forEach((k,i)=>{const t=3.9+i*.24,e=W.box("b",k);tl.to(da[i],{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t);
-      if(e&&!e.classList.contains("pvs-blank"))tl.to(e,{scale:1.16,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t+.1);});
-    /* "घटाव" (5.23 s): the minus nods */
-    tl.to(W.minus,{scale:1.35,duration:.16,yoyo:true,repeat:1,ease:"power1.out"},5.25);
-    /* "ऊपर-नीचे लिखकर" (7.16 s): the first number up, the second UNDER it - digit under digit */
-    tl.to(W.a,{x:0,y:0,duration:.55,ease:"power2.inOut"},7.05)
-      .to(W.b,{keyframes:[{y:off.b.y*.4+40,duration:.3,ease:"power1.out"},{x:0,y:0,duration:.45,ease:"power2.inOut"}]},7.15)
-      .to(W.minus,{x:0,y:0,duration:.6,ease:"power2.inOut"},7.2);
-    tl.to(W.line,{scaleX:1,duration:.35,ease:"power2.out"},7.9).to(W.q,{opacity:1,duration:.3},8.1);
-    /* "घटाना" (8.25 s): a column that cannot subtract borrows a ten - cut, "+10" across, cut - then the answer, ones first */
+    /* the doodles draw themselves */
+    doodles.forEach((p,i)=>tl.to(p,{strokeDashoffset:0,duration:.5,ease:"power1.inOut"},.05+i*.12));
+    /* "नमस्ते दोस्तों": 586, digit by digit; "मैं हूँ स्विफ्टी" (2.0 s): the minus, then 234 under it - digit under digit */
+    da.forEach((d,i)=>write(d,.5+i*.42));
+    write(W.minus,2.05,.22);
+    db.forEach((d,i)=>write(d,2.45+i*.42));
+    tl.to(stick,Object.assign({duration:.3,ease:"power2.inOut"},ASIDE),3.62);
+    /* "तीन-अंकीय" (3.84 s): each column's two digits nod in turn */
+    KS.forEach((k,i)=>nod(col(k),3.9+i*.26));
+    /* "घटाव" (5.23 s): the minus nods; the chalk draws the line under the sum; the answer boxes come */
+    nod(W.minus,5.25,1.35);
+    { const lx=W.line._x,lw=W.line.offsetWidth,ly=W.line._y;
+      tl.to(stick,{x:lx+20,y:ly-14,rotation:-52,duration:.25,ease:"power2.out"},5.55)
+        .to(W.line,{scaleX:1,duration:.45,ease:"power1.inOut"},5.8).to(stick,{x:lx+lw+14,duration:.45,ease:"power1.inOut"},5.8);
+      dust(lx+lw+6,ly+6,6.1); }
+    tl.to(W.q,{opacity:1,duration:.3},6.3).to(stick,Object.assign({duration:.3,ease:"power2.inOut"},ASIDE),6.35);
+    /* "ऊपर-नीचे" (7.16 s): the chalk arrow from the top number down to the bottom one; the two rows nod, top then bottom */
+    tl.set(arrow,{opacity:1},7.1).to(paths[0],{strokeDashoffset:0,duration:.5,ease:"power1.inOut"},7.12).to(paths[1],{strokeDashoffset:0,duration:.2,ease:"power1.out"},7.62);
+    nod(da,7.15,1.1);nod(db,7.5,1.1);
+    tl.to(arrow,{opacity:0,duration:.3},8.1);
+    /* "घटाना सीखेंगे" (8.25 s): column by column, ones first - its two digits nod, the chalk writes the answer digit */
     let t=8.3;
-    P.steps.filter(st=>st.lend).forEach(st=>{
-      tl.call(()=>W.amber(st.k),null,t).call(()=>W.mark(st.from,st.fromTop,true),null,t+.15)
-        .call(()=>carry(st.from,st.k),null,t+.6).call(()=>W.mark(st.k,st.top,true),null,t+1.05);t+=1.35;});
-    ["o","t","h"].forEach((k,i)=>tl.call(()=>W.set(k,ans(k)),null,t+i*.27));
-    tl.call(()=>{W.done();K.pop(W.q);burst();},null,t+.95).to({},{duration:.35},t+.95);
+    ["o","t","h"].forEach(k=>{const q=W.ans(k),c=mid(q);
+      nod(col(k),t,1.12);reach(c,t+.32);
+      tl.call(()=>{W.set(k,ans(k));const d=W.ans(k);d.innerHTML='<b class="pvs-v">'+ans(k)+'</b>';
+        gsap.fromTo(d.firstChild,{clipPath:HIDE},{clipPath:SHOW,duration:.3,ease:"none"});},null,t+.32);
+      scribble(c,t+.32,.3);t+=.62;});
+    /* the end: the answer green in a burst of light, the chalk back on the ledge, the star twinkles */
+    tl.to(stick,Object.assign({duration:.5,ease:"power2.inOut"},REST),t+.05)
+      .call(()=>{W.done();K.pop(W.q);burst();},null,t+.1)
+      .to(star,{scale:1.35,rotation:20,transformOrigin:"50% 50%",duration:.25,yoyo:true,repeat:1,ease:"power1.out"},t+.3)
+      .to({},{duration:.35},t+.85);
   }
   /* reduced motion: the finished board at once */
-  const final=()=>{if(tl)tl.kill();gsap.set([W.a,W.b,W.minus],{x:0,y:0});gsap.set([W.minus,W.q].concat(KS.map(k=>W.box("a",k)),KS.map(k=>W.box("b",k)).filter(e=>e&&!e.classList.contains("pvs-blank"))),{opacity:1,y:0,scale:1});
-    gsap.set(W.line,{scaleX:1});
-    P.steps.filter(st=>st.lend).forEach(st=>{W.mark(st.from,st.fromTop);W.mark(st.k,st.top);});KS.forEach(k=>W.set(k,ans(k)));W.done();built();};
+  const final=()=>{if(tl)tl.kill();stg.querySelectorAll(".cw-dust").forEach(e=>e.remove());
+    const bx=real("a").concat(real("b"));
+    gsap.set(bx,{opacity:1,scale:1});gsap.set(bx.map(ink).concat(W.minus),{clipPath:SHOW});
+    gsap.set(W.q,{opacity:1});gsap.set(W.line,{scaleX:1});gsap.set(doodles,{strokeDashoffset:0});gsap.set(stick,REST);if(arrow)gsap.set(arrow,{opacity:0});
+    KS.forEach(k=>W.set(k,ans(k)));W.done();built();};
   build();
   let restart=false;
   document.addEventListener("sg-greeting-start",()=>{if(!finished)restart=true;});
@@ -10936,7 +11030,7 @@ PVModules.HTO_ROCKET = {
     else if(scene._reviewHold||!active||document.hidden||(typeof GamePause!=="undefined"&&GamePause.paused))tl.pause();
     else if(matchMedia("(prefers-reduced-motion:reduce)").matches)final();
     else {if(restart){restart=false;build();}tl.play();}
-    if(!finished){const tt=tl.time();scene.dataset.phase=tt<3.9?"first":tt<7.05?"columns":tt<8.3?"second":"subtract";}else scene.dataset.phase="done";
+    if(!finished){const tt=tl.time();scene.dataset.phase=tt<2?"first":tt<3.85?"second":tt<7.1?"columns":tt<8.3?"updown":"subtract";}else scene.dataset.phase="done";
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

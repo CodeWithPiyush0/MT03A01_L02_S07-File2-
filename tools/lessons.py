@@ -519,7 +519,7 @@ card = {
     "theme": "toybox",
     "title": {"hi": "3-अंकीय संख्याओं का घटाव", "en": "Regroup & subtract 3-digit numbers vertically"},
     # deck page 2: the title over the hundred-flat, ten-rod and cube hero (blue / green / orange)
-    "landing_hero": {"kind": "hto_write", "a": 452, "b": 128},   # (round 12, point 4: the greeting's "ऊपर-नीचे लिखकर घटाना" - the sum written on a chalkboard; round 9 was "hto_break")
+    "landing_hero": {"kind": "hto_write", "a": 586, "b": 234},   # (round 12, point 4: the greeting's "ऊपर-नीचे लिखकर घटाना" - the sum written on a chalkboard; round 9 was "hto_break"; round 32, point 1: "don't need to show the carry/borrow" - a sum with no exchange, was 452 - 128)
     "skill_description_hi": "3-अंकीय संख्याओं को ऊपर-नीचे लिखकर घटाता है — पुनः समूहन (दहाई या सैकड़ा तोड़कर) के साथ और उसके बिना।",
     "phase_distribution": phase_n,
     "scaffold_rules": {"nudge_timeout_ms": {"tutorial": 12000, "guided": 12000, "practice": 12000, "independent": 12000},

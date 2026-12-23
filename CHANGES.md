@@ -1,3 +1,187 @@
+# MT03A01_L02_S07 — round 35: the keypad moved up, level with the bot's wheels (2026-12-23)
+
+Source: the user's message of 2026-12-23, with a reference picture of P2 (the keypad lifted out of the floor strip, its foot level with the bot's wheels, the table a little smaller above it). File2 only. Nothing is committed or pushed. Built on round 34 (not yet committed). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | P1, P2, P3 (keypad) | "move the keypad little upwards, just like uploaded reference" | ✅ | **Before (round 34):** the keypad's foot was 22 px below the content area, in the floor strip (P2: y 556–738).<br>**Now:** its foot is level with the foot of the bot's wheels, as in the picture, so it sits clear of the floor strip.<br>• P2: y 443–625 (113 px higher).<br>• P1 and P3: y 491–673 (65 px higher). Their bot is taller because of the exchange marks, so its wheels are lower.<br>Same size (0.95) and still right beside the bot.<br>**The table while typing** fits above the higher pad, so it is a little smaller then, as in the picture. Block scale, round 34 → 35:<br>• P1: 1.855 → 1.62 (−13%).<br>• P2: 1.475 → 1.40 (−5%).<br>• P3: unchanged.<br>It is unchanged before the pad comes and grows back after each digit, as before.<br>**Shots:** `r35/p7/00_key-wrong_o_2.png` (P2, compare with the picture), `r35/p6/00_key-wrong_o_1.png` (P1), `r35/p8/02_key-wrong_t_1.png` (P3). 0 errors. |
+
+## How I read the point (correct any)
+- **"little upwards, just like uploaded reference":** the height in the picture. The keypad's bottom edge is level with the bottom of the bot's wheels. I took the height from the picture and left the keypad's size as it was.
+- **Left edge:** in the picture the keypad starts a little further right, under the table's left edge. I kept it right beside the bot (round 33: "just beside the the bot"). Say if it should line up with the table instead.
+
+## Decisions (round 35)
+- The keypad's height now follows the bot (the foot of its wheels), not the floor line, so it stays level with the wheels on every keypad page.
+- This undoes round 10's "move the keypad little down" (the foot in the floor strip). The new picture asks for the opposite.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r35` in both HTML files.
+
+## Card diff (round 35)
+None. card.json is the same as at the end of round 32 (against commit 89ee8cb it still differs only by round 32's `landing_hero.a` and `.b`). index.html and MT03A01_L02_S07.html differ from round 34 only in the two `?v=` strings. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 35)
+No sound changed.
+
+## Verification (round 35)
+- **P1, P2, P3:** played through by script at 2.5× voice speed with one wrong digit per box. 0 errors. Each wrong digit still lights its column (round 31). The keypad is level with the wheels in every shot.
+- **Layout probe** (`r33/explore.py`): the pad positions and table scales above.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **P1's table while typing** is now the one most reduced (−13%). It is the tallest table (four hundreds in 2 + 2) and has the least room above the higher pad.
+- **The floor right of and under the pad** is now empty (the pad no longer stands in the floor strip).
+
+# MT03A01_L02_S07 — round 34: keypad pages — the round 32 table back, a little bigger (2026-12-23)
+
+Source: the user's message of 2026-12-23, on round 33. File2 only. Nothing is committed or pushed. Built on round 33 (not yet committed). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | P1, P2, P3 (keypad) | "in the keypad screens, do one thing revert the table style, like it was earlier, just make the table little bigger, do not make the blocks in three rows it look worse" | ✅ | **Reverted:** round 33's third row of hundreds is gone. The hundreds stand as in round 32: P2 and P3 3 + 2 (P3 3 + 1 after the exchange), P1 2 + 2. The table's own columns, gaps and look are exactly round 32's.<br>**A little bigger:** on the keypad pages the table gets 32 px more width. That is the only way it can grow, because it fills the width beside the bot.<br>• The bot moves 8 px left. Its handle is now 18 px from the stage edge, level with Swiftie's circle.<br>• The table starts 8 px nearer the bot's handle.<br>• The table reaches 18 px from the right edge (was 34).<br>**Sizes**, as block scale, round 32 → 34:<br>• **P1:** 1.805 → **1.86** (+3%); while typing 1.735 → **1.855** (+7%).<br>• **P2:** 1.395 → **1.475** (+6%), the same while typing.<br>• **P3:** 1.285 → **1.325** (+3%), the same while typing.<br>**Kept from round 33:** the smaller keypad (0.95) right beside the bot; it moves with the bot.<br>**Shots:** `r34/p6/00_key-wrong_o_1.png` (P1), `r34/p7/02_key-wrong_t_1.png` (P2), `r34/p8/02_key-wrong_t_1.png` (P3), `r34/snapB/slide7.png` (P2 before the pad). Round 32 for comparison: `r32/p8/02_key-wrong_t_1.png`. 0 errors. |
+
+## How I read the point (correct any)
+- **"revert the table style, like it was earlier":** the table as in round 32: the hundreds in two rows, the columns as they were. Round 33's other change, the smaller keypad beside the bot, stays.
+- **"little bigger":** the same table at a larger scale, using the margins that were still free. It does not use narrower columns or more rows.
+
+## Decisions (round 34)
+- **Only the keypad pages** (P1–P3) get the wider room and the bot 8 px further left. The G pages and T pages are unchanged.
+- **How much more is possible:**
+  - The tens and ones columns are mostly white (header text 70–81 px in a 173 px column). Making them a little narrower on the keypad pages would make P2 about 12% bigger in all, but P1 and P3 hardly at all, and the table would look a little different from round 32. Not done; say if you want it.
+  - Beyond that, the table could only grow with a smaller bot, or with the hundreds in more rows (which you turned down).
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r34` in both HTML files.
+
+## Card diff (round 34)
+None. card.json is the same as at the end of round 32 and round 33 (against commit 89ee8cb it still differs only by round 32's `landing_hero.a` and `.b`). index.html and MT03A01_L02_S07.html differ from round 33 only in the two `?v=` strings. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 34)
+No sound changed.
+
+## Verification (round 34)
+- **P1, P2, P3:** played through by script at 2.5× voice speed with one wrong digit per box. 0 errors. Each wrong digit still lights its column (round 31). The hundreds are in 2 rows in every shot, and the pad is beside the bot.
+- **Layout probe** (`r33/explore.py`): bot at x 32, pad at x 409, tables about 906 px wide (x 408–1314). The scales are as listed above.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** played by script in headless Chrome at 1333×750, not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **Round 33's P2 note is gone:** with the hundreds back in 2 rows, P2's opening table ends well above the floor strip again (`r34/snapB/slide7.png`).
+- **HTO_VFIX** (the find-and-fix page type) also uses the keypad layout, so it would get the same wider room. This lesson's card has no such page.
+- **Right of the pad** about 400 px of floor stay empty, as in round 33.
+
+# MT03A01_L02_S07 — round 33: the ones clear of the ring; a smaller keypad beside the bot, bigger tables (2026-12-23)
+
+Source: the user's message of 2026-12-23, with a screenshot of T2's 12 ones, the last 2 sitting on the dashed ring's border. File2 only. Nothing is committed or pushed. Built on round 32 (not yet committed). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T2, and every page with the dashed ring | "in t2 (or any other relevant pages) the ones blocks is overlapping the dotted lines," | ✅ | **Cause:** in T2 the ones-per-row count came out as 4.999999999999999 (a rounding error in the width maths) and was rounded down to 4. So the 10 ones inside the ring went 4 + 4 + 2, and the other 2 ones shared that third row, pushed only 6 px apart, onto the ring's border.<br>**Fix:**<br>• The per-row count now allows for the rounding error, so T2's ones go 5 to a row, as the room allows.<br>• The ring's 10 ones now always fill whole rows of their own, whatever the row width. The other ones start on a fresh row under the ring. So a ones column that fits only 4 to a row can no longer share a row across the border either.<br>**Which pages:** a probe of every page's rows found only T2 hit by the rounding. G2 (15 ones) and P1 (11 ones) also show the ring; they look as before: 5 to a row, 10 in the ring, the rest under it.<br>**Shots:** `r33/t2/07_vo_t2_now_o.png` (T2: two rows of 5 in the ring, 2 below, clear), `r33/t2/09_vo_t2_left_o.png`; `r33/ring4/05_vo_g2_now_o.png` (G2); `r33/ring6/03_vo_p1_lent_o.png` (P1). Before: the user's screenshot. 0 errors. |
+| 2 | P1, P2, P3 (keypad) | "and in the keypad screens, the keypad can get little smaller and it will just beside the the bot and we can increase the table siez as there is space" | ✅ | **Smaller:** the pad is drawn at 0.95 of its size (was 1.1): about 483 × 182 px (was 559 × 211), keys about 80 × 66 px (were 92 × 77). Still two rows, 1–5 / 6–0.<br>**Beside the bot:** its left edge is 24 px right of the bot (x 417), not centred under the table. Its foot stays in the floor strip, as before.<br>**Bigger tables**, as block scale from the layout probe, round 32 → 33:<br>• **P1:** before the pad comes, 1.805 (same); while typing, 1.735 → **1.805**, so the table no longer shrinks for the pad (876 × 492 px).<br>• **P2:** before the pad comes, 1.395 → **1.785** (+28%); while typing, 1.395 → 1.32 (−5%).<br>• **P3:** before the pad comes, 1.285 → **1.555** (+21%); while typing, 1.285 → 1.30.<br>**How P2 and P3 grow:** with 5 hundreds, the hundreds may now stand in 3 rows (2 + 2 + 1) as well as 2 rows or 1. That makes a taller, narrower table, which fills the height freed by the smaller pad. P1 has 4 hundreds and keeps its 2 + 2.<br>**Unchanged:** the wrong-key column light (round 31), the 3rd-try single lit key and the pad's pulse.<br>**Shots:** `r33/p6/00_key-wrong_o_1.png` (P1), `r33/p7/02_key-wrong_t_1.png` (P2), `r33/p8/02_key-wrong_t_1.png` (P3), `r33/snapB/slide7.png`, `r33/snapB/slide8.png` (P2, P3 before the pad). Before: `r32/p6/00_key-wrong_o_1.png`. 0 errors. |
+
+## How I read the points (correct any)
+- **R1, "any other relevant pages":** every page where ones are regrouped inside the dashed ring: T2, G2, P1. The fix is in the shared block placement, so it covers all of them.
+- **R2, "little smaller":** a small step, 1.1 → 0.95 (about 14% smaller). The keys stay bigger than round 31's 3 × 4 pad (76 × 63 px).
+- **R2, "just beside the bot":** the pad starts right of the bot, 24 px from it, as the 3 × 4 pad did before round 32.
+- **R2, "increase the table size":** the table takes the room the pad gave up, before and while typing.
+
+## Decisions (round 33)
+- **R1:** the fix is in the block placement code (the ones-per-row count, and the ring's rows). No page data changed.
+- **R2, the P2 trade:** P2's table is about 5% smaller while typing (1.395 → 1.32), in exchange for +28% before the pad comes. The 3-row hundreds win on P2 overall. If the lead would rather keep P2 at its old size while typing, the 3-row option can be turned off for that page.
+- **R2, the layout scoring:** the layout already preferred, by a small margin, not to put all the hundreds in one long row. That margin now applies only to the one-row option, so the new 3-row option is judged on block size alone.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r33` in both HTML files.
+
+## Card diff (round 33)
+None. card.json is the same as at the end of round 32 (against commit 89ee8cb it still differs only by round 32's `landing_hero.a` and `.b`). index.html and MT03A01_L02_S07.html differ from round 32 only in the two `?v=` strings. **Changed beyond the points:** none.
+
+## EAR-CHECK (round 33)
+No sound changed.
+
+## Verification (round 33)
+- **T2:** played through by script at 2.5× voice speed to the → button (live at 80.4 s), with a screenshot at each line. 0 errors.
+- **G2, G3 and P1, P2:** played through the same way, to check the ring on G2 and P1. 0 errors.
+- **P1, P2, P3:** played through with one wrong digit per box. 0 errors. The pad sits beside the bot in every shot, and each wrong digit still lights its column.
+- **Layout probe** (`r33/explore.py`): the block scales and table sizes above, read from `HTOS.layoutBot` in the page.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - Played by script in headless Chrome at 1333×750, not by a person on a device.
+  - The block scales come from the layout functions; the screenshots match them by eye, not by measurement.
+
+## Observations: noticed, NOT changed
+- **P2's opening:** while the instruction band is open (before the bot moves to the side), the taller table now reaches about y 712, into the floor strip. It is inside the page's content area (to y 716) and nothing covers it, but it touches the floor line (`r33/snapB/slide7.png`).
+- **P3 after the exchange:** 4 hundreds stay in a column sized for 5 in 3 rows, so a little space is left above and below them while typing.
+- **Right of the pad:** about 400 px of floor stay empty (the pad ends near x 900).
+- **P2 while typing:** the table's height is the limit, so the strip right of it (x 1140–1299) stays empty.
+
+# MT03A01_L02_S07 — round 32: the lead's three points — cover, T1–T3 layout, two-row keypad (2026-12-23)
+
+Source: the user's message of 2026-12-23 ("now I need few more changes suggested by lead"). File2 only. Nothing is committed or pushed. Built on commit 89ee8cb (round 31, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | cover | "In cover page we don't need to show the numbers horizontally, and don't need to show the carry/borrow and its animaition, we will simply show the numbers and subtraction, also how more creative we can go in the cover page and make it interesting" | ✅ | **Before:** 452 and − 128 were written side by side, then moved into a vertical sum; the ones borrowed a ten (cut, "+10", 12) before the answer 324 came.<br>**Now:**<br>• The sum is written straight into its columns from the start.<br>• It has no exchange (**586 − 234 = 352**), so nothing is cut and nothing carried.<br>**Creative layer**, all timed to the greeting's words:<br>• The board's corner doodles (plus, star, smile, strokes) draw themselves.<br>• A chalk stick lifts off the ledge and writes each digit. The digit wipes in under the chalk with a puff of chalk dust: 586 on «नमस्ते दोस्तों», then «−» and 234 on «मैं हूँ स्विफ्टी».<br>• Each column's two digits nod on «तीन-अंकीय».<br>• On «घटाव» the minus nods and the chalk draws the line; the answer boxes come.<br>• On «ऊपर-नीचे» a chalk arrow draws from the top number down to the bottom one.<br>• On «घटाना सीखेंगे» each column, ones first, nods and the chalk writes its answer digit.<br>• The answer turns green in a burst of light, the chalk goes back to the ledge and the star twinkles. Then the Play button comes, as before.<br>**Shots:** `r32/cover_after/cover_001.4.png` (586 being written), `cover_004.0.png` (− 234), `cover_007.5.png` (the line, ? boxes), `r32/cover_after2/cover_008.3.png` (the arrow), `cover_after/cover_010.0.png` (answer, ones first), `cover_after2/cover_013.0.png` (done, Play). Reduced motion: the finished board at once (`r32/cover_reduced.png`). 0 errors. |
+| 2 | T1, T2, T3 | "in t1, t2, t3 we'll need to show the number in the left of the table, maintaining consistency as later pages we have numbers on the left, currently we show it on the top and then bottom," | ✅ | **Before:** the first number stood above the table, then glided below it when the second number came.<br>**Now:** the written sum stands on the LEFT, as the bot's sum does on G1–P3, at the same 58 px digits. The table takes the room to its right.<br>• The first number is at its place in the sum from the start (after the full-screen task message shrinks onto it), and the second is written under it. Nothing moves round the table.<br>• While the + boxes are up (T1–T3 build), the table is a little smaller so they fit under it; it grows back after.<br>• At the end the table fits above the → button (T1 and T2 shrink a little; T3 already fits). The sum doesn't move.<br>• The sum is level with the table's middle and clear of Swiftie's corner.<br>**Shots:** `r32/t0/04_vo_t1_build_t.png` (286 left, + boxes under the table), `10_vo_t1_rm_t.png`, `end.png`; `r32/t1/07_vo_t2_now_o.png` (exchange marks on the left); `r32/t2/09_vo_t3_now_t.png` (12 tens), `end.png`. All three played through, 0 errors. |
+| 3 | P1, P2, P3 (keypad) | "In the pages where we have keypad, we need to change the layout of keypad, it will be two row keypad 1-5 and 6-0 so that in the right of keypad more space can be utilized, currently it feels bit empty in the right side" | ✅ | **Before:** a 3 × 4 pad (1–9, then 0) right beside the bot, about 280 × 320 px. The table above shrank to fit and left an empty strip right of the pad.<br>**Now:** two rows, **1 2 3 4 5 / 6 7 8 9 0**, with the same keys and look. The keys are bigger (about 92 × 77 px, were 76 × 63) and the pad is centred under the table, across the room right of the bot (about 559 × 211 px).<br>**Effect:** because the pad is short, the table above it keeps nearly its full size. P1, measured from the screenshots: the table while typing is about 832 × 467 px (was 643 × 360). P3's table is width-limited, so it stays the same size.<br>**Unchanged:** the wrong-key column light (round 31), the 3rd-try single lit key and the pad's pulse.<br>**Shots:** `r32/p6/00_key-wrong_o_1.png` (P1), `r32/p8/02_key-wrong_t_1.png` (P3); before: `r31/pw_6/00_key-wrong_o_1.png`. 0 errors. |
+
+## How I read the points (correct any)
+- **R1, "simply show the numbers and subtraction":** the vertical sum with its answer, worked column by column with no exchange. To make that honest, the cover's numbers change to a pair that needs no borrowing (586 − 234). If the lead wants the sum shown with no answer at all, that is a small change.
+- **R1, "how more creative":** I kept the chalkboard, chosen in round 12 because the greeting says «ऊपर-नीचे लिखकर», and made it come alive: chalk writing, dust, doodles and a ऊपर → नीचे arrow, with no new characters or objects. Other ideas, not built, are in Observations.
+- **R2:** "the number" means the whole written sum, both numbers and the answer row. It stands where the bot's sum stands on the later pages, without the bot.
+- **R3:** "more space can be utilized" means the wide, short pad fills the strip under the table that the narrow pad left empty, and the table above gets more height.
+
+## Decisions (round 32)
+- **R1:** `landing_hero` changed from 452 / 128 to 586 / 234 in tools/lessons.py. The cover stays silent (no new sounds). Rounds 13 and 20 still hold: no place words, no column bands, no boy.
+  - The corner doodles were only on the drawn-board fallback before; now they are on the picture board too.
+  - The smile doodle curved downward (a frown) in the old fallback path; it now curves up.
+- **R2:** new `HTOS.layoutSide`, used for every tutorial page.
+  - The hundreds go in one row or two, whichever makes the blocks bigger. T1–T3 take two rows here, and the tens fold into two rows with them, as on the bot pages.
+  - `HTOS.layout` (sum under the table) is now used by no page.
+- **R3, the round-8 history:** round 7 had a 5 × 2 pad and round 8 removed it at the user's request ("bring back the old keypad, I don't need 5x2 keypad"). This round's lead review asks for the two rows again, so they are back.
+  - The pad stays at the bottom, its foot into the floor strip (round 10: "move the keypad little down").
+  - It is centred under the table rather than flush against the bot. Say if it should start right beside the bot instead.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r32` in both HTML files.
+
+## Card diff (round 32)
+Against round 31's card.json: only `landing_hero.a` 452 → 586 and `landing_hero.b` 128 → 234 (row 1). index.html and MT03A01_L02_S07.html differ in the two `?v=` strings and that embedded card. **Changed beyond the points:** none.
+
+## EAR-CHECK (round 32)
+No sound changed. The cover is silent, as before.
+
+## Verification (round 32)
+- **Cover:** filmed at 10 moments of the greeting, plus 3 around the arrow; with reduced motion it shows the finished board at once (phase "done", answer 352). 0 errors.
+- **T1, T2, T3:** played through by script at 2.5× voice speed, with a screenshot at each line, to the → button. 0 errors. Round 31 still holds: T1's 286 is navy until «दो सैकड़े, आठ दहाइयाँ, छह इकाइयाँ» colours it, in step.
+- **P1, P2, P3:** played through with one wrong digit per box. 0 errors. The column of each wrong digit still lights (for example P1 o 3/3H, P2 h 5/5H, P3 t 5/5H).
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF); tools/lessons.py stays LF;
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - Played by script in headless Chrome at 1333×750, not by a person on a device.
+  - The before / after table sizes on the keypad pages come from screenshots, not the DOM.
+  - The cover's timing follows the greeting's word marks from round 12, and was checked by screenshot times, not by ear.
+
+## Observations: noticed, NOT changed
+- **More cover ideas, if the lead wants to go further (not built):**
+  - Swiftie comes to the board and writes the sum with the chalk.
+  - The lesson's bot rolls in under the board, its battery filling as the answer is written.
+  - The blocks of 586 stand on the ledge, and 234 of them hop away as the answer comes.
+- **The answer row on the cover** ends navy after its green flash (W.done), as on the pages.
+- **Beside the keypad** about 150–180 px of floor stay free on each side, from the screenshots. The pad could grow into it, but larger keys would make the table smaller while typing.
+
 # MT03A01_L02_S07 — round 31: T1–T3 numbers start navy; a wrong digit lights its column (2026-12-23)
 
 Source: the user's message of 2026-12-23. File2 only. Nothing is committed or pushed. Built on top of commit 908f5cd (rounds up to 30, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
