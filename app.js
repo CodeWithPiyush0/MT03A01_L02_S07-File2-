@@ -9310,7 +9310,11 @@ const HTOS = (function(){
         (digits[i] == null ? (q ? "?" : "") : '<b class="pvs-v">' + digits[i] + '</b>') + '</span>').join("");
       return e; };
     const dA = String(P.a).split(""), dB = String(P.b).padStart(3, " ").split("").map(c => c === " " ? null : c);
-    const Wr = { F, bw, bh, W, a: mk(dA, "pvs-a"), b: mk(dB, "pvs-b"), q: mk([null, null, null], "pvs-q", true) };
+    /* (round 31: "in t1, t2, t3, no need to color the numbers in the starting, it will be normal blue color text just like other
+       text, it will get colored when the VO says") o.plain: the two numbers start navy; a digit takes its place's colour (.pvs-said)
+       the first time it is lit on its own - as a line names its place (litOne) - and keeps it */
+    const pl = o.plain ? " pvs-plain" : "";
+    const Wr = { F, bw, bh, W, a: mk(dA, "pvs-a" + pl), b: mk(dB, "pvs-b" + pl), q: mk([null, null, null], "pvs-q", true) };
     Wr.minus = add(par, "div", "pv-op pvs-minus", "font-size:" + px(F * 1.1)); Wr.minus.textContent = "−";
     Wr.line = add(par, "i", "pv-vc-line pvs-wline", "width:" + px(W + F * 1.25));
     /* the rows at x, ys (a - b - answer); aTo: the first number alone (above the table, then into the sum) */
@@ -9371,7 +9375,7 @@ const HTOS = (function(){
     const realD = r => [...Wr[r].querySelectorAll(".pv-d")].filter(d => !d.classList.contains("pvs-blank"));
     const litEl = d =>{ const ex = d.querySelector(".pvs-ex"); return ex && ex.lastElementChild ? ex.lastElementChild : d; };
     const litOne = (d, on)=>{ const ex = d.querySelector(".pvs-ex"); if(ex) [...ex.children].forEach(b => b.classList.remove("pvs-lit"));
-      d.classList.remove("pvs-lit"); if(on !== false) litEl(d).classList.add("pvs-lit"); };
+      d.classList.remove("pvs-lit"); if(on !== false){ litEl(d).classList.add("pvs-lit"); d.classList.add("pvs-said"); } };
     /* (round 4, point 3: "when it says «X में से Y घटाने पर Z बचे» highlight the main number not the borrowed number, the
        borrowed number will only get highlight when we have to subtract") a whole number lights its digits as written; a
        digit lit alone (its column being subtracted) lights its new value */
@@ -9801,7 +9805,7 @@ PVModules.HTO_VSUB = {
     const Wd = HTO.group(sc), TG = HTO.group(Wd); Wd.style.zIndex = "0"; TG.style.transformOrigin = "0 0";
     const T = HTOS.table(TG, P, L, sc), M = T.M;
     const BT = BOT ? HTOS.bot(Wd, L.bot, String(P.a - P.b).length) : null; if(BT) BT.place(L.bx, L.by);
-    const W = HTOS.written(Wd, P, { x: PH.B.sum.x, ys: PH.B.sum.ys, F: L.F }); if(BT) BT.ride = W.all();   // (round 5: the sum shakes with the bot)
+    const W = HTOS.written(Wd, P, { x: PH.B.sum.x, ys: PH.B.sum.ys, F: L.F, plain: mode === "tut" }); if(BT) BT.ride = W.all();   // (round 5: the sum shakes with the bot; round 31: T1-T3 start navy)
     const V = HTOS_lines(C, CU, W, T), cue = V.cue, say = V.say, sayIf = V.sayIf, cueIf = V.cueIf, replay = V.replay;
     const S = build ? HTO.sources(Wd, KINDS, HTOS.BAR_H, { split: true }) : null;   // (round 25) one [block +] box per column
     const pad = answer === "type" ? HTOS.keypad(Wd) : null;
@@ -9985,7 +9989,7 @@ PVModules.HTO_VSUB = {
           pulse: ()=> tries < 3 && !pad.el.classList.contains("pv-hide") ? pad.el : null });   // (round 26: the keypad pulses with every reminder; after the 3rd try its one key is lit instead)
         I.busy = true;
         HTO.waiting(C, ()=> !fin, ()=> I.busy);
-        const close = ()=>{ fin = true; I.stop(); W.cur(k, false); pad.open(false); pad.reset(); T.calm(k); };
+        const close = ()=>{ fin = true; I.stop(); W.cur(k, false); pad.open(false); pad.reset(); T.active = null; T.calm(k); };
         pad.on((dg, key)=> safe((async ()=>{
           if(!C.alive() || fin || I.busy || key.classList.contains("locked") || !HTO.quiet()) return;
           stopNudge(); pad.el.classList.remove("pulse"); try{ PVSFX.tap(); }catch(e){}
@@ -9994,9 +9998,12 @@ PVModules.HTO_VSUB = {
               await BT.charge(1, K.centre(W.ans(k), sc), sc); }
             else { W.set(k, want); try{ _tone([660, 990], "sine", .25, .07); }catch(e){} close(); key.classList.remove("vb-keyok"); }
             await C.wait(300); res(); return; }
-          I.busy = true; tries++; W.flash(k, dg); await miss();
+          /* (round 31: "in the numpad screens, in case of wrong attempt, the respective incorrect blocks/column should also highlgihted so
+             that kid focus where he need to make correct") from the wrong tap its column lights - what is left of it pulses, its head
+             word glows - and stays lit (T.active: a line's replay lights it again) until the right digit is in (close) */
+          I.busy = true; tries++; W.flash(k, dg); T.active = k; T.light(k, true); await miss();
           if(tries === 1) await cue("wr1", [[.2, ()=> T.beat(k, k === "o" ? 70 : 100)]]);
-          else if(tries === 2) await cue("wr2_" + k, [[at("wr2_" + k, KINDS.indexOf(k), .25), ()=>{ T.light(k, true); T.beat(k, k === "o" ? 70 : 100); }], [.985, ()=> T.light(k, false)]]);
+          else if(tries === 2) await cue("wr2_" + k, [[at("wr2_" + k, KINDS.indexOf(k), .25), ()=>{ T.light(k, true); T.beat(k, k === "o" ? 70 : 100); }]]);
           else { pad.only(want); await cue("wr3", [[.3, ()=> K.repulse(pad.keys[want])]]); }
           setSwMood("point"); I.busy = false; W.cur(k, true); I.arm(); })()));
         W.cur(k, true);
@@ -10153,7 +10160,7 @@ PVModules.HTO_VSUB = {
     async function task(){
       const F0 = 100, S0 = HTOS.sumOf(F0, false), bh0 = S0.bh, top0 = A.cy - (bh0 / 2 + S0.p1 + S0.p2 / 2) / 2;
       const ys0 = S0.ys(top0 + bh0 / 2), x0 = A.cx - (S0.dw - 1.05 * F0) / 2;
-      const W0 = HTOS.written(Wd, P, { x: x0, ys: ys0, F: F0 }); W0.q.remove();
+      const W0 = HTOS.written(Wd, P, { x: x0, ys: ys0, F: F0, plain: true }); W0.q.remove();   // (round 31: navy - no place is named here)
       const parts = [W0.a, W0.minus, W0.b, W0.line]; parts.forEach(e => e.classList.add("pv-hide", "pvs-task"));
       const ab = CU.ab_task, off = ab ? Math.min(.985, (ab[3] != null ? ab[3] : .6) + .03) : .6;
       const lights = ab ? [[ab[0], ()=> W0.lit("a", true)], [ab[1], ()=>{ W0.lit("a", false); W0.lit("b", true); }], [off, ()=> W0.lit("b", false)]] : [];

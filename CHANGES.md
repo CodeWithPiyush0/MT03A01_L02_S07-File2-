@@ -1,3 +1,56 @@
+# MT03A01_L02_S07 — round 31: T1–T3 numbers start navy; a wrong digit lights its column (2026-12-23)
+
+Source: the user's message of 2026-12-23. File2 only. Nothing is committed or pushed. Built on top of commit 908f5cd (rounds up to 30, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1, T2, T3 | "in t1, t2, t3, no need to color the numbers in the starting, it will be normal blue color text just like other text, it will get colored when the VO says "X saikra, Y dahai and Z ikai", with sync of VO," | ✅ | **Before:** both numbers were blue / green / orange from the moment they appeared, both on the full-screen task message and over the table.<br>**Now:** both numbers start in the lesson's navy text colour (#012F76). Each digit takes its place colour the moment the voice names its place, and keeps it.<br>• The first number changes on the line that names its places: T1 «… दो सैकड़े, आठ दहाइयाँ और छह इकाइयाँ हैं।»; T2 and T3, the build line.<br>• The second number changes on the subtraction line's «…, एक सैकड़ा, पाँच दहाइयाँ और दो इकाइयाँ होती हैं।».<br>The timing comes from the cues the digits were already lit (yellow) on, so it follows the voice.<br>**Measured** (clip time when each digit starts to change, h / t / o):<br>• T1 first number: 2.05 / 3.21 / 4.40 s. The old yellow light came at 1.96 / 3.14 / 4.39 s.<br>• T1 second number: 5.46 / 6.52 / 7.58 s.<br>• T2 first number: 0.76 / 2.27 / 3.53 s; second: 6.36 / 7.62 / 8.66 s.<br>• T3 first number: 0.85 / 2.57 / 4.12 s; second: 6.39 / 7.36 / 8.62 s.<br>Before its line, every digit read navy.<br>**Shots:** T1 286 navy during the intro (`t1_after/01_vo_t1_intro.png`), coloured after the line (`03_vo_t1_build_h.png`); T3 sum coloured (`t3_after/05_vo_t3_rm_o.png`). 0 errors. |
+| 2 | P1, P2, P3 (the keypad pages) | "also in the numpad screens, in case of wrong attempt, the respective incorrect blocks/column should also highlgihted so that kid focus where he need to make correct" | ✅ | **Before (from the code):**<br>• 1st wrong digit: that column's blocks beat once.<br>• 2nd: the column lit only while the «wr2» line played.<br>• 3rd: no column light.<br>**Now:** from the first wrong digit, that column stays lit: every block still in it pulses and its head word (सैकड़ा / दहाई / इकाई) glows. This is the lesson's existing column light. It stays on through the wrong-answer line, every try, and goes off the moment the right digit is in.<br>**Measured** (sampled every 80 ms; pulsing blocks / blocks left, H = head glows), 3 wrong taps per box:<br>• P1 ones: o 3/3H from the 1st wrong tap through «wr1», «wr2_o», «wr3_digit» → o 0/3 once 3 is in.<br>• P1 tens: t 3/3H. P1 hundreds: h 2/2H.<br>• P2: o 1/1H, t 2/2H, h 5/5H.<br>• P3: o 5/5H, t 5/5H, h 2/2H.<br>In every case the other two columns stayed dark. A box typed right first time lights nothing.<br>**Shots:** P3 tens (`pw_8/02_key-wrong_t_1.png`), P2 hundreds (`pw_7/04_key-wrong_h_1.png`). 0 errors. |
+
+## How I read the points (correct any)
+- **R1, which numbers:** the two numbers of the sum on T1–T3: the full-screen task message and the copy over the table. The task message names no places, so its numbers stay navy all through it. The copy over the table is coloured as the lines name the places.
+- **R1, "normal blue color text":** the navy (#012F76) of the minus sign, the line under the sum and the lesson's other text.
+- **R1, left as before:**
+  - the answer row, which was never place-coloured;
+  - G1–G3 and P1–P3, which were not named, so their numbers still start coloured (checked: no plain rows there).
+- **R2, "the respective incorrect blocks/column":** the column of the box being typed, meaning the blocks left in it and its head word.
+- **R2, "highlighted":** lit from the wrong tap until the digit is right, not only while the feedback line plays. If it should light only during the line, that is a one-line change.
+
+## Decisions (round 31)
+- **R1, how it works:** a sum can start plain (`HTOS.written(…, {plain})`). The page's sum is plain on T pages (`mode === "tut"`), and the task message is plain too; `task()` runs only on T pages.
+  - A digit takes its colour the first time it is lit on its own (`litOne` marks it `pvs-said`).
+  - CSS keeps an unmarked digit navy: `.pvs-vc.pvs-plain .pvs-d:not(.pvs-said)`.
+  - Lines that light a whole number at once (the task line, «… में से …») don't colour it; only a line that names a place does.
+- **R1, the class name:** `pvs-said`. The first try used `pvs-on`, which an older rule already uses for a yellow box (style.css: `.pvs-vc .pv-d.pvs-on:not(.pvs-blank)`). It left yellow boxes round the digits, so it was renamed before this was written.
+- **R2, how it works:** at a wrong tap, typeBox sets `T.active = k` and lights the column (`T.light(k, true)`).
+  - When a line's light-up ends, it re-lights `T.active`, so a reminder replay keeps the column lit.
+  - `close()` (the right digit) clears `T.active` and calms the column.
+  - The beat on «wr1» and «wr2» stays, on top of the pulse. The 3rd try's single lit key and the «wr3» line are unchanged.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r31` in both HTML files.
+
+## Card diff (round 31)
+`card.json` is byte-identical (no line, cue or timing changed). index.html and MT03A01_L02_S07.html differ only in the two `?v=` strings. **Changed beyond the points:** none.
+
+## EAR-CHECK (round 31)
+No sound changed.
+
+## Verification (round 31)
+- **Colour logs:** T1, T2 and T3 played through by script at 2.5× voice speed. Every 80 ms the log records each digit's computed colour, its lit state and the clip with its time, as in row 1. The 0.2 s colour fade spans about 0.6 s of clip time at that speed.
+- **Wrong-tap logs:** P1, P2 and P3 played through with 3 wrong digits per box, as in row 2.
+- **Plain check:** on slides 0–8 after 4 s, the `.pvs-plain` count is 4 on T1–T3 and 0 on G1–P3. The first number is navy on T1–T3 and blue / green / orange on G1–P3.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:** the `node` syntax check of app.js is OK; app.js and style.css stay CRLF (0 bare LF); card.json is unchanged; index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - Played by script in headless Chrome at 1333×750, not by a person on a device.
+  - The pulse is a moving effect, so the screenshots show only the head glow clearly; the pulsing blocks are proven by the DOM log.
+  - The idle reminder during a wrong-tap wait was not waited out. It goes through the same line light-up, which re-lights `T.active`.
+
+## Observations: noticed, NOT changed
+- **The cover animation** (the start screen before T1) has its own copy of a sum with coloured digits. It is not on a T page and was not asked about.
+- **On the task message** the digits stay navy from start to end, because no place is named there.
+- **On G1–G3 and P1–P3** the numbers still start coloured. If they should follow T1–T3, the same switch can be turned on there.
+
 # MT03A01_L02_S07 — round 30: the speaker back with Swiftie after a wrong attempt (2026-12-17)
 
 Source: the user's message of 2026-12-17 ("the QA bug we fixed in my last commit, if any of the bug is common in my file2 then let me know" → "ok go ahead and fix it in file2"). File2 only. Nothing is committed or pushed. Built on top of the uncommitted rounds 26–29 and the animated-clips restore. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

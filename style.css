@@ -3481,6 +3481,9 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .pvs-vc .pv-d.pvs-d{position:relative;flex:none;}
 .pvs-vc .pv-d.pvs-blank{border-color:transparent !important;background:none !important;box-shadow:none !important;}
 .pvs-a .pvs-dh,.pvs-b .pvs-dh{color:#1E56B8;} .pvs-a .pvs-dt,.pvs-b .pvs-dt{color:#2E7D0F;} .pvs-a .pvs-do,.pvs-b .pvs-do{color:#C46A00;}
+/* (round 31: "in t1, t2, t3, no need to color the numbers in the starting, it will be normal blue color text just like other text, it will
+   get colored when the VO says") a tutorial's two numbers start navy; a digit takes its place's colour (.pvs-said) as a line names its place */
+.pvs-vc.pvs-plain .pvs-d:not(.pvs-said){color:#012F76;}
 .pvs-v{font-weight:800;transition:color .2s;}
 /* an exchanged digit: struck through, its new value written above (CBSE's 4̸ 3 / 5̸ 15) */
 .pvs-v.pvs-x,.pvs-ex b.pvs-x{position:relative;color:#9AA9BF;text-decoration:none;}
