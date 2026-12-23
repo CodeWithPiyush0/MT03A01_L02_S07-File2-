@@ -7,14 +7,17 @@
 const GamePause = (function(){
   const _st = window.setTimeout.bind(window), _ct = window.clearTimeout.bind(window);
   const T = new Map(); let seq = 1e7, paused = false, anims = [], media = [], ctxs = [];
+  /* (round 36) who holds the pause: "tab" (the page hidden) and / or "dev" (the dev menu's pause button, DevPause below) - the game
+     carries on only when neither does, so coming back to the tab never undoes a dev pause */
+  const why = new Set();
   const arm = (id, t)=>{ t.at = performance.now(); t.real = _st(()=>{ T.delete(id); t.fn(...t.args); }, t.ms); };
   window.setTimeout = function(fn, ms, ...args){
     if(typeof fn !== "function") return _st(fn, ms);
     const id = ++seq, t = { fn, args, ms: Math.max(0, +ms || 0), at: 0, real: 0 };
     T.set(id, t); if(!paused) arm(id, t); return id; };
   window.clearTimeout = function(id){ const t = T.get(id); if(t){ _ct(t.real); T.delete(id); } else _ct(id); };
-  function pause(){
-    if(paused) return; paused = true; const now = performance.now();
+  function pause(by){
+    why.add(by || "tab"); if(paused) return; paused = true; const now = performance.now();
     T.forEach(t =>{ _ct(t.real); t.ms = Math.max(0, t.ms - (now - t.at)); });
     try{ anims = document.getAnimations().filter(a => a.playState === "running"); anims.forEach(a => a.pause()); }catch(e){ anims = []; }
     media = [...document.querySelectorAll("audio, video")].concat(typeof voEl !== "undefined" ? [voEl] : [],
@@ -23,8 +26,8 @@ const GamePause = (function(){
     ctxs = [typeof _juiceAC !== "undefined" ? _juiceAC : null, typeof _actx !== "undefined" ? _actx : null].filter(c => c && c.state === "running");
     ctxs.forEach(c =>{ try{ c.suspend(); }catch(e){} });
   }
-  function resume(){
-    if(!paused) return; paused = false;
+  function resume(by){
+    why.delete(by || "tab"); if(!paused || why.size) return; paused = false;
     ctxs.forEach(c =>{ try{ c.resume(); }catch(e){} }); ctxs = [];
     media.forEach(m =>{ try{ m.play().catch(()=>{}); }catch(e){} }); media = [];
     anims.forEach(a =>{ try{ if(a.playState === "paused") a.play(); }catch(e){} }); anims = [];
@@ -32,6 +35,49 @@ const GamePause = (function(){
   }
   document.addEventListener("visibilitychange", ()=>{ if(document.hidden) pause(); else resume(); });
   return { pause, resume, get paused(){ return paused; } };
+})();
+/* [dev pause] user 2026-12-23: "add a pause and resume button in the dev menu". Dev menu only (?dev=1 / ?nav=1) - without it this
+   is null and nothing here runs, so a child never gets it. The button (buildDevNav) holds the whole game where it is: GamePause
+   above (timers with the time they had left, CSS / WAAPI animations, the voice, the sounds, the music, WebAudio), plus what a
+   hidden page stops by itself but a visible one does not:
+   - animation-frame callbacks are held, and handed back on resume;
+   - interval ticks (blinks, twinkles, clanks) are skipped;
+   - the clock (performance.now, Date.now, the frame time) stops, so a frame-driven move or the idle reminder's count carries on
+     from where it was instead of jumping by the paused time;
+   - GSAP's timeline is paused (it keeps its own frame loop);
+   - a clip asked to start waits for resume; CSS animations that start meanwhile wait (html.dev-paused, style.css);
+   - taps, drags and keys on the game are ignored (the dev menu still works).
+   Resume: everything carries on from where it stopped. A slide change from the dev menu resumes first. */
+const DevPause = (function(){
+  const q = new URLSearchParams(location.search); if(!(q.has("dev") || q.has("nav"))) return null;
+  let held = false, t0p = 0, t0d = 0, off = 0, gs = false;
+  const pn = performance.now.bind(performance), dn = Date.now;
+  performance.now = ()=> (held ? t0p : pn()) - off;
+  Date.now = ()=> Math.round((held ? t0d : dn()) - off);
+  const _raf = window.requestAnimationFrame.bind(window), _caf = window.cancelAnimationFrame.bind(window);
+  const R = new Map(); let rseq = 1e8;
+  const armR = (id, r)=>{ r.real = _raf(ts =>{ if(held){ r.real = 0; return; } R.delete(id); r.cb(ts - off); }); };
+  window.requestAnimationFrame = function(cb){ const id = ++rseq, r = { cb, real: 0 }; R.set(id, r); if(!held) armR(id, r); return id; };
+  window.cancelAnimationFrame = function(id){ const r = R.get(id); if(r){ if(r.real) _caf(r.real); R.delete(id); } else _caf(id); };
+  const _si = window.setInterval.bind(window);
+  window.setInterval = function(fn, ms, ...args){ if(typeof fn !== "function") return _si(fn, ms); return _si(()=>{ if(!held) fn(...args); }, ms); };
+  const _play = HTMLMediaElement.prototype.play, waiting = [];
+  HTMLMediaElement.prototype.play = function(){ if(!held) return _play.apply(this, arguments);
+    const m = this; return new Promise((ok, no)=> waiting.push(()=>{ try{ _play.call(m).then(ok, no); }catch(e){ no(e); } })); };
+  const nav = e =>{ const n = document.getElementById("devNav"); return !!(n && e.target && e.target.nodeType === 1 && n.contains(e.target)); };
+  ["pointerdown", "pointerup", "pointermove", "mousedown", "mouseup", "mousemove", "click", "dblclick", "contextmenu",
+   "touchstart", "touchmove", "touchend", "keydown", "keyup", "keypress"].forEach(t => window.addEventListener(t, e =>{
+    if(!held || nav(e)) return; e.stopImmediatePropagation(); if(e.cancelable && !/^key/.test(t)) e.preventDefault(); }, { capture: true, passive: false }));
+  function hold(on){
+    on = !!on; if(on === held) return held;
+    if(on){ t0p = pn(); t0d = dn(); held = true; document.documentElement.classList.add("dev-paused"); GamePause.pause("dev");
+      try{ gs = !!(window.gsap && !gsap.globalTimeline.paused()); if(gs) gsap.globalTimeline.pause(); }catch(e){ gs = false; } }
+    else { off += pn() - t0p; held = false; document.documentElement.classList.remove("dev-paused"); GamePause.resume("dev");
+      try{ if(gs) gsap.globalTimeline.resume(); }catch(e){} gs = false;
+      waiting.splice(0).forEach(f => f());
+      R.forEach((r, id)=>{ if(!r.real) armR(id, r); }); }
+    return held; }
+  return { hold, get held(){ return held; } };
 })();
 const CARD = JSON.parse(document.getElementById('cardData').textContent);
   const AUDIO_EXT = (CARD.assets && CARD.assets.audio_ext) || "ogg";  // Ogg/Opus (every lesson's audio since 2026-10-06; Chrome/Edge/Firefox, Safari 18.4+)
@@ -6528,8 +6574,10 @@ function buildDevNav(){
   const leaveStart = ()=>{ const sg = $("startGate"); if(sg) sg.classList.add("hidden"); document.body.classList.remove("is-start"); document.body.classList.add("loaded"); const bl = $("bootLoader"); if(bl) bl.remove(); };
   const sync = ()=>{ const i = cur(); const s = CARD.slides[i]; if(document.activeElement !== sel) sel.value = i;
     lbl.textContent = (i+1) + "/" + CARD.slides.length + (s ? " · " + s.id : ""); };
-  const go = (i)=>{ i = Math.max(0, Math.min(i, CARD.slides.length - 1)); leaveStart(); mountSlide(i); sync(); };
-  land.onclick = ()=>{ beginNavigation(); clearHost(); state.replayAudio = null;
+  /* (round 36) a slide change from the menu resumes a dev pause first (DevPause, at the top), so the new slide plays */
+  const unhold = ()=>{ if(DevPause && DevPause.held){ DevPause.hold(false); paintPause(); } };
+  const go = (i)=>{ unhold(); i = Math.max(0, Math.min(i, CARD.slides.length - 1)); leaveStart(); mountSlide(i); sync(); };
+  land.onclick = ()=>{ unhold(); beginNavigation(); clearHost(); state.replayAudio = null;
     const sg = $("startGate"); if(sg){ sg.classList.remove("hidden"); document.body.classList.add("is-start"); } };
   first.onclick = ()=> go(0); prev.onclick = ()=> go(cur() - 1); next.onclick = ()=> go(cur() + 1); last.onclick = ()=> go(CARD.slides.length - 1);
   /* Game parts are nested in the main slide menu, not a second toolbar. */
@@ -6555,6 +6603,15 @@ function buildDevNav(){
     if(value.startsWith("game:")){
     const [a,p]=value.slice(5).split(".");window.PV_GAME_JUMP=a==="final"?{part:"final"}:{i:+a,part:p};go(gi);
   }else go(parseInt(value,10));};
+  /* (user 2026-12-23: "add a pause and resume button in the dev menu") ⏸ holds the game where it is - voice, steps, timers,
+     animations, sounds - and the game ignores taps; "▶ resume" carries on from there (DevPause, at the top). Not remembered:
+     a reload always starts running */
+  const pauseB = mk("", ""); pauseB.classList.add("dev-nav-pause");
+  function paintPause(){ const on = !!(DevPause && DevPause.held); pauseB.textContent = on ? "\u25B6 resume" : "\u23F8";
+    pauseB.title = on ? "resume the game from where it stopped (dev only)" : "pause the game where it is (dev only)";
+    pauseB.classList.toggle("on", on); pauseB.setAttribute("aria-pressed", on ? "true" : "false"); }
+  pauseB.onclick = ()=>{ if(DevPause) DevPause.hold(!DevPause.held); paintPause(); };
+  paintPause();
   const mute = mk("", "mute / unmute all sound (dev only)"); mute.classList.add("dev-nav-mute");
   const paintMute = ()=>{ mute.textContent = window.__devMute ? "\u{1F507}" : "\u{1F50A}"; mute.classList.toggle("on", !!window.__devMute); };
   mute.onclick = ()=>{ devSetMute(!window.__devMute); paintMute(); };
@@ -6566,7 +6623,7 @@ function buildDevNav(){
     frame.setAttribute("aria-pressed", on ? "true" : "false"); try{ localStorage.setItem("devFrame169", on ? "1" : ""); }catch(e){} };
   frame.onclick = ()=> setFrame(!document.documentElement.classList.contains("dev-frame169"));
   { let on = false; try{ on = localStorage.getItem("devFrame169") === "1"; }catch(e){} setFrame(on); }
-  bar.append(land, first, prev, sel, lbl, next, last, mute, frame);
+  bar.append(land, first, prev, sel, lbl, next, last, pauseB, mute, frame);
   document.body.appendChild(bar);
   setInterval(sync, 300); sync();
 }

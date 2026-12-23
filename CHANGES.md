@@ -1,3 +1,45 @@
+# MT03A01_L02_S07 — round 36: a pause / resume button in the dev menu (2026-12-23)
+
+Source: the user's message of 2026-12-23. File2 only. Nothing is committed or pushed. Built on commit b2f6107 (rounds 32–35, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | dev menu (every page, `?dev=1` / `?nav=1` only) | "add a pause and resume button in the dev menu" | ✅ | **The button:** **⏸** between ⏭ and the mute button. Pressed, it holds the whole game where it is and turns into a green **"▶ resume"**. Pressed again, everything carries on from where it stopped.<br>**What is held:**<br>• the voice, sound effects and music;<br>• every step and wait (timers keep the time they had left), and the 12 s idle reminder;<br>• CSS, WAAPI and GSAP animations, and frame-driven motion (Swiftie's sprite, the rockets, the music fade);<br>• the clock, so a move does not jump on resume.<br>Taps, drags and keys on the game are ignored while held; the dev menu still works.<br>**Slide change while paused** (⌂, ⏮, ◀, ▶, ⏭ or the list): it resumes first, then the new slide plays as normal.<br>**Proof (headless Chrome, `?dev=1`):**<br>• P2, the cover and P4 (rockets) were paused mid-line: the voice stood still (P2 at 3.17 s for 5 s), the clock stood still, and the screen did not change by one pixel over 4–5 s.<br>• Taps on the game reached nothing.<br>• After resume, the voice carried on from the same point and the page moved to its next line.<br>• Pause then ▶ next went on to the next slide exactly as a plain ▶ does.<br>Shots: `r36/bar_paused.png`, `r36/bar_running.png`, `r36/p7/1_paused_a.png` and `2_paused_b.png` (identical). 0 errors. |
+
+## How I read the point (correct any)
+- One toggle button (pause ⇄ resume), dev menu only, as the mute and 16:9 buttons are. A child never sees it.
+- "Pause" means the whole game stands still, not only the sound (the mute button already does that).
+- Not remembered across reloads (unlike mute and 16:9): a reload always starts running.
+
+## Decisions (round 36)
+- **Built on the existing hidden-tab pause** (GamePause, round of 2026-10-23), so a dev pause freezes exactly what a tab switch freezes. Additions for a visible page live in `DevPause`, which exists only with `?dev=1` / `?nav=1`. Without it, `DevPause` is null and the clock, frame and interval functions are the browser's own (checked).
+- **GamePause now records who holds the pause** (the hidden tab and / or the dev button). Coming back to the tab no longer resumes a dev pause; the hidden-tab behaviour for children is unchanged (checked: hidden → paused, back → runs).
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r36` in both HTML files.
+
+## Card diff (round 36)
+None. card.json is the same as in commit b2f6107. **Changed beyond the point:** none.
+
+## EAR-CHECK (round 36)
+No sound changed.
+
+## Verification (round 36)
+- **Pause probe** (`r36/pause.py`, `?dev=1`): P2, the cover and P4, each paused mid-line for 4–5 s, tapped on, resumed, then paused again and ▶ next. Voice time, clock, GSAP state and screenshots logged. 0 errors.
+- **Next check** (`r36/nextcheck.py`): P5 reached directly, by ▶, and by pause then ▶ starts its voice at the same moment.
+- **Tab check** (`r36/tabcheck.py`):
+  - without the dev menu, `DevPause` is null, the functions are native and there is no button; the tab pause works as before;
+  - with it, a dev pause survives hiding and showing the tab, and a hidden tab stays paused after a dev pause and resume.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:** tested by script in headless Chrome (the tab switch simulated with a visibilitychange event), not by a person on a device.
+
+## Observations: noticed, NOT changed
+- **A pause in the first moment of a clip** (while it is still loading) would end that clip's wait early on resume: the browser rejects the pending start, and the game's fallback moves on after 1.2 s. This is the same as switching tab at that moment (round of 2026-10-23), and it lasts only milliseconds for local files.
+- **Animated GIFs** in the page (if any are on screen) keep playing while paused; the browser can't pause them. Swiftie shows his still pose while paused.
+
 # MT03A01_L02_S07 — round 35: the keypad moved up, level with the bot's wheels (2026-12-23)
 
 Source: the user's message of 2026-12-23, with a reference picture of P2 (the keypad lifted out of the floor strip, its foot level with the bot's wheels, the table a little smaller above it). File2 only. Nothing is committed or pushed. Built on round 34 (not yet committed). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

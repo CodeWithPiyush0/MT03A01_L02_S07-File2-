@@ -2757,6 +2757,12 @@ body.spk-done .audio-chip,body.spk-done .tut-audio,body.spk-done .sg-vo,
 .dev-nav-frame.on{background:#c79a12;color:#1d1a10;}
 .dev-nav-frame.on:hover{background:#e0b021;}
 html.dev-frame169 #devNav{z-index:2147483600;}   /* the dev menu stays above the frame, so its own button is never darkened */
+/* (user 2026-12-23: "add a pause and resume button in the dev menu") the dev menu's pause toggle - green "▶ resume" while the game is
+   held; while held, a CSS animation that starts waits as well (DevPause in app.js holds the rest) */
+.dev-nav-pause{font-size:14px;font-weight:700;padding:5px 9px;}
+.dev-nav-pause.on{background:#2f8f5b;}
+.dev-nav-pause.on:hover{background:#38a86b;}
+html.dev-paused *, html.dev-paused *::before, html.dev-paused *::after{animation-play-state:paused !important;}
 /* user 2026-11-20 (as File6, "increase little space between the words of title"): the cover title's words a little further apart */
 .sg-title.sg-wall .sgw-t,.sg-title.sg-wall .sgw-b{word-spacing:.12em;letter-spacing:0;}   /* (no letter-spacing: it split a word's top line - «संख्या ओं» - lead review 2026-12-03) */
 
