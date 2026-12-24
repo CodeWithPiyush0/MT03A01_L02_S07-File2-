@@ -1,3 +1,140 @@
+# MT03A01_L02_S07 — round 45: SME feedback (chalk cover, the SME's new VOs, T1 story1 + a full shop, any-block rule, game help) (2026-12-24)
+
+Source: the user's message of 2026-12-24 ("SME game me few more feedbacks", points 1–4 and a second 4), plus the user's six answers about the block rule. File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit 9ede721 (rounds 32–44). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots and probes are in the session scratchpad, `r45/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | Cover | "In cover page, no need of box for text, just white text will be written with chowk animation" | ✅ | The digit boxes are gone. The sum is written on the board in white chalk, stroke by stroke: 586, then "−" and 234, the line, then "???" (one path per stroke with a chalk-grain filter). The chalk stick's tip follows each stroke and leaves a little dust at its end. Before: `r45/before/cover.png` (tiles). After: `r45/cov2/sheet.png` (a frame every 0.5 s) and `r45/cov2/c019.png` (the end: 586 / −234 / line / ??? in white chalk, Play button below). 0 errors. |
+| 2 | all | "The sme have updated (trimed) or restructured many VOs so implement the new VOs with sync of animation" | ✅ | All 40 of the SME's clips are in, processed with the round-21 recipe. Each was transcribed offline and its card text set to what is said: 30 lines changed wording, 9 kept it, 1 is new (`vo_t1_story1`). Every cue (number lights, amber, place lights, idle start) was recomputed from the new clips. Sync checked by film:<br>• **cover:** the writing follows the new greeting (tl ≈ vo − 0.1 s, `r45/cov2`);<br>• **T1:** the shop follows the new story clip and story1 lights its numbers as they are said (`r45/t1a`).<br>Build: "146 VO lines · 0 not on disk yet". Manifest: 146 clips, all RECORDED. |
+| 3 | T1 | "In t1, Need new VO when we show the table (numbers) after wiping the shop scene, "vo_t1_story1: बचे हुए खिलोनों की संख्या पता करने के लिए, हमे दो सौ छियासी मे से एक सौ बावन घटाने होंगे।"" | ✅ | When the shop has gone and the sum 286 − 152 stands on the card, the new line plays: «बचे हुए खिलौनों की संख्या पता करने के लिए, हमें दो सौ छियासी में से एक सौ बावन घटाने होंगे।» (6.9 s, the SME's own recording). 286 lights as «दो सौ छियासी» is said and 152 as «एक सौ बावन» (`lit_story1`). Then the page goes on as before: the wipe, the table (`r45/t1a`: 286 lit at ~15 s, 152 at ~16 s, table at ~19 s). |
+| 4 | T1 | "also we need to show the number of toys in a way that feels they are too many without making it look clutterd as currently the toys are countable so it might create confusion for kid" | ✅ | The shelves are stocked full: 81 toys (was 18), in tidy rows, one kind per shelf (teddies, balls, cars in front of blocks). Each shelf is two rows deep, the back row smaller and a little shaded. They come on in one sweep from the left (about 1 s). The right half of every shelf (42 toys, 152/286 of each row) streams into the bag; 39 stay. Probe `r45/toys.py`: 81 toys at 4 s, 39 left at 9 s. Shots: `r45/t1_full.png`, `r45/t1a/sheet.png`. The delivered codex art (ts_shop, ts_bag, toys) is still used. |
+| 5 | T1 | "also only number will highlight on the shop and that cart (bag), no need of extra box on number" | ✅ | The sign's plate and the bag's label have no box now (computed background transparent, no border). 286 and 152 stand on the sign and the bag as white numbers with a brown edge. When said, only the digits turn yellow and glow. When they fly into the sum, they turn from white to the sum's navy on the way. |
+| 6 | G3–P3 | "We need to apply one new rule for removing the blocks from g3 to last page, when we need to remove blocks from ones then only ones blocks pulse and it only those are tapable, but now I want user can tap ny other blocks also, but only required column's blocks will pulse, we're doing this because we want user can commit mistake and learn from it" | ✅ | On G3, P1, P2 and P3 every column takes taps; only the required column pulses. Probes `r45/rule.py` with scripted taps on all four pages: each wrong-column tap was caught (`pv_block_wrong`) and every right tap removed one block. 0 errors. |
+| 7 | G3–P3 | "in first two wrong tap of block, the blocks will wiggle" | ✅ | A wrong tap wiggles the tapped block (your answer 1), with the soft wrong sound and Swiftie's try-again face. No line plays. Probes: attempts 1 and 2 on G3 / P1 / P3 gave a wiggle animation on that block and no VO (`r45/g3run`, `r45/p1run`, `r45/p3run`). |
+| 8 | G3–P3 | "in 3rd wrong attempt the VO will play "ikai/dahai/saikra hataiye" (which is currently play in case of inactivity" | ✅ | The 3rd wrong tap plays the step's inactivity reminder, the same line the idle timer plays. After it the other columns take no more taps for that step (your answer 2). Probes: G3's ones step played the reminder from «पहले इकाइयाँ घटाइए।» and left only the ones' tap layer; P1's tens step played «अब दहाइयाँ घटाइए।» and left only the tens' layer. |
+| 9 | G3, P1, P3 | "also in case of where we have to break one block and move to next column then, if we need to break one hundred block and we tap on it then it will count as one wrong attempt of block, as we're tapping the outside of required column" | ✅ (fixed after your test) | **Corrected the same day** after your test ("in p1 … when I tap on tens block then it trigger wrong attempt"; "in p3 … hand nudge will be on the hundred blocks"). In a borrowing, the column to borrow from is the one to tap: it pulses, the hand points at it, and a tap on its block brings that block over and breaks it. A tap on any other column is a wrong one; on the 3rd the reminder plays, the other columns stop taking taps, and the block comes over by itself. Probes (`r45/p1a`, `r45/p1b`, `r45/p1h`, `r45/p3h`, `r45/g3h`):<br>• **G3:** the hundreds pulse (4) and the hand is on a hundred. Tens / ones / tens taps gave wrong attempts 1–3; the 3rd played the reminder, left only the hundreds' layer, and the hundred broke by itself (4→3 hundreds, 3→13 tens).<br>• **P3:** the hundreds pulse (5) and the hand is on a hundred (`r45/p3h/p3h_break.png`). Tens and ones taps were wrong; a hundred tap broke it (5→4, 1→11).<br>• **P1:** a tens tap straight away borrows the ten (1→11 ones), with no wrong attempt. Otherwise the first ones tap says «एक दहाई के बंडल को इधर लाइए।»; the tens then pulse, the ones stop, and the hand goes to the tens. After that, ones or hundreds taps are wrong; the 3rd played the reminder and the ten came over by itself. |
+| 10 | P4–P6 | "in game, 2nd wrong attempt me no vo should play" | ✅ | WA2 still shows that column's borrowing with its two digits lit, but plays no line. «फिर से सोचिए।» (`vo_vs_think`) is gone from P4–P6. Probe `r45/rk.py` on P4: after WA1 no VO, after WA2 no VO; the WA2 shot shows the borrowing (`r45/rkrun/wa2.png`). |
+| 11 | P4–P6 | "and for options font size will same as table's text" | ✅ | Each can's digit is now the table's size. Computed on P4, P5 and P6: can 63px, table 63px (was 46px vs 71px) (`r45/fs.py`). |
+| 12 | P4–P6 | "increase space between table and options, also move the options litle upwards as its nearly touching the ground" | ✅ | The gap between the table and the cans is doubled (28 → 56 px of layout) and the cans stand 28 px higher, clear of the bottom edge. Before: `r45/before/p4.png` (cans at the bottom edge). After: `r45/p4_after.png`, `r45/p6_after.png`. |
+| 13 | P4–P6 | "and no need of VO for inactive in game, but only in case of 3rd wrong ateempt, then only can play inactive VO" | ✅ | Idle before the 3rd wrong try: the cans breathe (pulse) but no line plays. From the 3rd wrong try, idle plays the reveal line. Probe `r45/rk.py` on P4:<br>• 15 s idle with 0 wrong: no VO, 3 cans pulsing;<br>• 15 s idle after WA2: no VO;<br>• WA3: «सही अंक चार है।»;<br>• 15 s idle after WA3: «सही अंक चार है।» again. |
+
+## How I read the points (correct any)
+- **1:** "white text … with chowk animation" means the numbers are hand-written on the board in chalk as you watch, with no boxes. The sum's layout is kept (586 over −234, the line, ???), and it is still never answered on the cover.
+- **2:** "implement the new VOs with sync of animation" means:
+  - every one of the 40 files replaces its clip;
+  - the card's text becomes what the SME now says (the shown text must match the VO);
+  - every animation that follows a line is re-timed to the new take.
+  Where a take dropped a sentence, the animation for that sentence goes too (see Changed beyond the points).
+- **3:** story1 plays once the shop has gone and the numbers stand on the card, before the table comes. The user's spelling slips were fixed in the text: खिलोनों → खिलौनों, हमे → हमें, मे → में. The recording itself is as the SME made it.
+- **4:** "too many" without clutter means full shelves of small, neat, same-kind rows, not a heap. The real counts stay on the sign and the bag.
+- **6–9 ("from g3 to last page"):** the pages after G3 where blocks are removed: G3, P1, P2, P3. P4–P6 have no blocks. The rule was settled by your six answers:
+  1. the tapped block wiggles;
+  2. after the 3rd wrong tap the other columns are not tappable, as before;
+  3. ~~in a break step the required column is the subtracted one~~ (corrected after your test: the column to borrow from);
+  4. «अभी इसकी ज़रूरत नहीं हैं।» is replaced by a plain wrong tap;
+  5. ~~the tens pulse and a hundred tap is wrong~~ (corrected: the hundreds pulse, the hand is on them, and tens / ones taps are wrong);
+  6. ~~a tap on a pulsing ten brings the hundred~~ (corrected: a tap on a hundred breaks it); on the 3rd wrong tap it breaks by itself, and P1 works the same way for its ten.
+- **Count:** the three tries are counted per step: each column's take-away, and each break step. P1's borrowing sits inside its ones step. I treated the take-away after it as a new step with a fresh count, as G3's separate break and take-away steps have.
+- **10–13 ("in game"):** the rocket pages P4–P6.
+
+## Decisions (round 45)
+- **Transcription:** each SME clip was transcribed locally with the ffmpeg whisper filter (large-v3-turbo model), entirely offline; no audio or text left the machine. Transcripts and the old-vs-new comparison are in `r45/tx/`. Whisper's slips were corrected from context and the old texts (no one has listened yet), for example "449" for «चार सौ उनतालीस» (it does the same on the old T3 clip). Those lines are on the EAR-CHECK list.
+- **Processing:** `tools/build_vo.py --from vo_source/sme_r45`, the round-21 recipe:
+  - trim, with pauses pulled to 0.4 s;
+  - ×1.028 tempo, 0.28 s lead and 0.36 s tail;
+  - −18.5 LUFS;
+  - Ogg/Opus 48 kHz mono 32 kbps.
+  Some new lengths: `vo_landing` 6.14 s, `vo_t1_story` 9.36 s, `vo_t1_story1` 6.95 s, `vo_t1_sub` 4.48 s, `vo_p4_prompt` 6.56 s.
+- **Source files:**
+  - the SME's 40 mp3s were moved from the untracked `assets/voiceover/updated_voiceovers/` to `vo_source/sme_r45/`, byte-checked, so they don't ship inside assets;
+  - the 39 replaced oggs and the 2 dropped ones are backed up in `vo_source/replaced_r45/`;
+  - the 10 Edge stand-in sources moved to `vo_source/replaced_r45/edge_tts/`. All 10 were re-recorded by the SME, so the manifest now marks every clip RECORDED.
+- **Dropped clips:** `vo_vs_think` «फिर से सोचिए।» (row 10) and `vo_vs_nope` «अभी इसकी ज़रूरत नहीं हैं।» (your answer 4). Both are out of the card and assets, with backups kept.
+- **Block rule details (app.js `wrongZones`, `childOpenAny`, `removeCol`):**
+  - **Wrong tap:** the block wiggles (9 px shake), with the soft wrong sound and Swiftie's try-again face. Telemetry `pv_block_wrong {slide_id, want, attempt}`.
+  - **3rd wrong tap:** the step's idle reminder plays (`replay(PV_IDLE)`, the same call the idle timer makes). The other columns' tap layers go, then a pending break happens by itself.
+  - **Borrowing (corrected):** the column to borrow from takes the tap and is never a wrong column while a borrowing is pending. It pulses and the hand points at it: in G3/P3's break step from the start, and in P1 from «एक दहाई के बंडल को इधर लाइए।» on, when the ones stop pulsing. In P1 a tens tap borrows at any time before the borrowing, as before round 45.
+  - **While a line plays:** taps are ignored, as before.
+  - **First-try score:** a wrong block tap does not count against it. P1's «एक दहाई के बंडल …» tap still does, as before.
+  - The old page path, without `anyBlock`, is unchanged (T1–T3, G1–G2).
+- **Rocket layout:**
+  - the table-to-cans gap is 56 px (was 28) and the cans' foot room 36 px (was 8);
+  - so the table's digit size F is 63 px (was ~71). The cans' digits use F.
+- **Cover:**
+  - numerals are 80 px high, drawn as stroke paths in a 60 × 90 box (0–9, "?", "−"), 10.5 px chalk lines with a turbulence-grain filter;
+  - each stroke draws by its dash (offset L+1, gap L+4, so no dot shows before a stroke starts);
+  - timeline: 586 from 0.36 s, "−" 1.48 s, 234 from 1.72 s, the column nods from 3.6 s, the line 4.92 s, "???" from 5.42 s, the chalk back on the ledge 6.4 s, the star 6.6 s;
+  - contracts kept: `sg-cover-built` (the Play button waits for it), reduced motion shows the final board, it restarts with the greeting, and `dataset.phase` is still set.
+- **Shop:**
+  - front rows 60 px toys (36 px step), back rows 50 px (32 px step, 11 px up);
+  - the sale streams the toys 0.03 s apart, each with a slightly different arc, and the bag gives a little every 6th toy;
+  - the "?" hop is a 0.5 s wave.
+- **Cache:** `style.css?v=` and `app.js?v=` are now `20261224r45b` in both HTML files (`r45b`: the borrowing fix, so a browser that loaded `r45` fetches it again).
+
+## Card diff (round 45)
+Recursive diff against the pre-round snapshot `r45/snap/card.json`; every difference maps to a row:
+- **Row 2:**
+  - 30 `assets.audio_text` lines changed to the SME's wording;
+  - 18 `assets.audio_last` values recomputed;
+  - number, amber and place cues recomputed on T1, T2, T3 and P4: `ab_*`, `lit_story`, `lit_intro`, `story_beats`, `sub`, `subPlaces`.
+- **Row 3:** `vo_t1_story1` added (audio, audio_text, T1 `audio.story1`) and T1 `data.cues.lit_story1` added.
+- **Rows 6–9:** `data.anyBlock: true` on G3, P1, P2 and P3; `audio.nope` gone from P1–P3; the `vo_vs_nope` asset is gone.
+- **Row 10:** `audio.wr2` gone from P4–P6; the `vo_vs_think` asset is gone.
+
+**Changed beyond the points:**
+- **T1–T3 `_sub` lines:** the new takes keep only the first sentence, so `subPlaces` (the place-by-place lights for the dropped second sentence) is empty now. The lights-off cue left over is harmless.
+- **P3 `ab_regroup_t` is gone:** the new «एक सैकड़ा यहाँ लाकर दस दहाइयों में बदलिए।» has no «X में से Y», so the amber light falls back to 0.4 of the line.
+- **P4–P6 `ab_correct*` and P5/P6 `ab_prompt` are gone:** the new lines name no numbers, so there is nothing to light.
+- **lessons.py:** «आप » was added to the filler words, so «अब आप छह में से दो दहाइयाँ हटाइए।» lights the tens column, not whole numbers.
+- **Cover:** the «ऊपर-नीचे» arrow is gone, because the greeting no longer says «ऊपर-नीचे लिखकर».
+- **Rocket table:** digits are 63 px (was ~71), a consequence of row 12's bigger gap in the same space.
+- **Manifest:** `lesson_vo_manifest.xlsx` regenerated: 146 clips (+story1, −think, −nope), all RECORDED.
+- **app.js ASSET_SIZES** regenerated (249 files) for the new clip sizes.
+- **Not changed:** codex.md. The shop, cover and rocket art it lists are still used as before.
+
+## EAR-CHECK (round 45)
+All 40 clips are the SME's own recordings. What needs a person's ear is whether **the card text matches what is said**, since the texts came from a machine transcript, and whether the processing clipped anything. Most worth hearing:
+- **`vo_landing`:** whisper heard «नमस्ते दोस्त»; the card says «दोस्तों».
+- **T3 «चार सौ उनतालीस» clips** (whisper wrote "449"): `vo_t3_intro`. The T3 take-away lines: `vo_t3_rm_o`, `vo_t3_cant_t`, `vo_t3_rm_t`, `vo_t3_rm_h`.
+- **«चुन लिया / चुन ली»:**
+  - whisper heard «चुन लिया» on `vo_vs_correct_m`, `vo_p5_correct_late` and `vo_p6_correct`, and «चुन ली» on `vo_p6_correct_late`;
+  - «अंक चुन लिया» on `vo_p4_correct` and `vo_p4_correct_late`.
+- **`vo_p2_zero_h`:** whisper wrote "1-3 सैकडा"; the card says «एक भी सैकड़ा».
+- **`vo_p3_regroup_t`** and **`vo_t1_story1`** (both new wording).
+- **Everything else:** one listen-through of all 40 clips in place is recommended; the SME's originals are in `vo_source/sme_r45/`.
+
+## Verification (round 45)
+- **Cover film** (`r45/coverfilm.py`): before `r45/before/cover.png`; after `r45/cov2`, 20 frames every 0.5 s, each labelled with phase / tl / vo time. 0 errors.
+- **T1 film** (`r45/t1a`): shop, full shelves, 286 glowing on cue, the bag's 152 with no box, the stream, "?", the digits flying white→navy, story1's two lights, the wipe, the table. 0 errors. Toy counts: `r45/toys.py`.
+- **Block rule** (`r45/rule.py`, scripted taps on the real tap layers, events logged):
+  - **G3:** the ones step (two runs), the break step (by tap and by 3 wrong taps), the tens step;
+  - **P1:** need, borrow, fresh count, the tens step's 3rd wrong; after the fix, a tens tap straight away, the wrong path to the auto-borrow, and the hand's column while idle;
+  - **P2:** wrong taps and the zero-hundreds step;
+  - **P3:** the break step and the tens and hundreds steps.
+  - Every page played to its last digit, with 0 errors.
+- **Rocket** (`r45/rk.py`): P4's ladder and idle as row 13; P4/P6 shots; font sizes on P4–P6 (`r45/fs.py`).
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "146 VO lines · 0 not on disk yet".
+- **Limits:**
+  - all of this is by script in headless Chrome with muted audio; no person has played it on a device or heard the new clips in place;
+  - the VO texts rest on a machine transcript (see EAR-CHECK);
+  - sync was judged from labelled frame strips and cue times, not by listening;
+  - P5 and P6's rocket ladder was not run separately; it is the same code as P4, and their font size and layout were measured.
+
+## Observations: noticed, NOT changed
+- **Gender agreement:** «आपने सही संख्या चुन लिया» (`vo_vs_correct_m`, `vo_p5_correct_late`, `vo_p6_correct`) should be «चुन ली» (संख्या is feminine); `vo_p6_correct_late` says «चुन ली». Kept as spoken, since the shown text must match the VO. A re-take would fix it.
+- **Wording across the game:** P4 says «अंक» («सही अंक चुन लिया»), while P5 and P6 say «संख्या». All three ask for one digit.
+- **Wrong block taps** are telemetry only (`pv_block_wrong`); they do not lower the page's first-try result. If they should, that is a one-line change.
+- **The rocket table is a little smaller** (63 px digits) to make room for the bigger gap.
+- **Auto-borrow on P1:** if the child makes 3 wrong taps before ever tapping a one, the reminder plays and the ten comes over without «एक दहाई के बंडल को इधर लाइए।» being said. The ten's flight and the next line («अब ग्यारह में से आठ इकाइयाँ हटाइए।») carry it.
+- **P1 before the need line:** the ones pulse (the order line says «पहले इकाई घटाइए…»), but the idle hand already points at the tens, as before round 45.
+- **An old comment:** the rocket's header comment in app.js (a round-3 note) still lists «फिर से सोचिए।» as help 1. It was already out of date before this round; it is a code comment only.
+
 # MT03A01_L02_S07 — round 44: activate the simplified shop scene (2026-12-24)
 
 Source: user's request, "add it in the scene". File2 only. No staging, commit or push.
