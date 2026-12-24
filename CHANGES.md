@@ -1,3 +1,468 @@
+# MT03A01_L02_S07 — round 44: activate the simplified shop scene (2026-12-24)
+
+Source: user's request, "add it in the scene". File2 only. No staging, commit or push.
+
+## Checklist
+
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | "add it in the scene" | ✅ | The real T1 story now loads assets/codex/ts_shop.webp at 640 × 470, with the delivered bag and 18 toy sprites. Actual local-HTML capture: output/shop-integration/local-index.html-stocked.png. |
+| 2 | T1 | Preserve the existing story sequence | ✅ | Both HTML entry points, local and HTTP: 286 appears, 10 of the 18 representative toys are sold, 8 remain, bag label shows 152, and the shop exits into the written subtraction. Capture: local-index.html-sold.png. No manual asset injection in these checks. |
+
+## How I read the point
+
+Activate the approved simplified shop artwork in the existing T1 scene, including the bag/toys shown in its preview, using the lesson's existing optional-art hooks.
+
+## Decisions
+
+- Ran tools/gen_asset_sizes.js to register the delivered files and current on-disk asset sizes. This also enables the previously delivered optional orange P6 can through its existing hook; no new rocket logic was added.
+- Added the six toy-shop pictures to T1's per-slide preload dependencies, so the story waits for them before mounting instead of relying on background loading.
+- Both HTML entry points use app.js/style.css cache version 20261224r44 and remain byte-identical. No stylesheet, card, lesson-source or VO-script content changed.
+
+## Card diff
+
+None. Maths, story timings, interactions, VO and scene layout are unchanged. Changed beyond the point: none.
+
+## EAR-CHECK
+
+No audio changed. Playback tests ran muted, retaining the narration clock.
+
+## Verification
+
+- Both named and index HTML files passed the actual T1 sequence under file:// and HTTP, with 18 loaded toy images, the correct shop image, readable 286/152, the sale animation and transition out.
+- HTTP mount sweeps: 13/13 slides for each HTML entry point; 0 page exceptions and 0 HTTP 4xx/5xx responses.
+- JS syntax, referenced script/audio files, CRLF in app.js/style.css/card.json, identical HTML pair, and preserved card/stylesheet/lesson-source/VO-script hashes passed.
+- Read stocked and sold scene screenshots. Report: output/shop-integration/qa.json.
+- Limits: scripted headless Chrome at 1333 × 750; not a full manual device play-through.
+
+## Observations
+
+None.
+
+# MT03A01_L02_S07 ? round 43: simplify toy-shop decoration (2026-12-24)
+
+Source: user's request, "its too detailed, simplify it, remove extra decorative elements". File2 shop asset only; code unchanged.
+
+## Checklist
+
+| # | page | change | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | Simplify the shop and remove extra decoration | ? | Removed bunting, bows, gold piping, curls, leaf motifs, diamonds, dots and patterned trim. Kept plain teal framing, coral/ivory awning, apricot posts and honey-wood sign/shelves. Preview: output/imagegen/shop-simplified/scene-preview.png. |
+
+## How I read the point
+
+Keep the pleasing palette, use broad simple shapes, and let the toys provide the visual interest.
+
+## Decisions
+
+Edited with built-in ImageGen. Replaced assets/codex/ts_shop.webp, 1280 ? 940, alpha, quality 88, 63,508 bytes. Preserved shelf tops at y514/y698 and bottom sill y884. Previous decorated version backed up to _archive_v1/generated_assets/round42/ts_shop.webp. Prompt: output/imagegen/shop-simplified/prompt.json.
+
+## Card diff
+
+None. Changed beyond the point: none.
+
+## EAR-CHECK
+
+N/C: no audio changed.
+
+## Verification
+
+Checked dimensions, transparency and file budget. Inspected the actual TOYSHOP browser preview with all 18 toy sprites. Code-file hashes remain unchanged. Limits: preview enabled assets only in browser memory; manifest activation is still pending.
+
+## Observations
+
+None.
+
+# MT03A01_L02_S07 ? round 42: more inviting storybook toy shop (2026-12-24)
+
+Source: user's request, "the shop looks too basics and does not feels visually appealing to me, change the artstyle or do something that will look better and kid find it interesting to play". File2 asset only; code files unchanged. Nothing staged, committed or pushed.
+
+## Checklist
+
+| # | page | change | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | Make the shop more visually appealing and interesting to children | ? | Replaced ts_shop.webp with a painted storybook facade: teal woodwork, coral/ivory fabric awning, gold piping, patterned pilasters and festive bunting. Comparison: output/imagegen/shop-redesign/before-after.jpg. |
+| 2 | T1 | Retain room for the toy display and number | ? | Same 1280 ? 940 transparent canvas, two empty shelves and three display rows. Shelf top registration y514 / y698; bottom sill y884. Sign is blank wood. A temporary browser preview loads the new picture with all 18 existing toys and the readable 286 plate: scene-preview.png. |
+
+## How I read the point
+
+Improve the art direction of the shop itself while retaining the lesson's toy/number placement and 2D storybook character. Decorative bunting and painted trim enrich the facade; the display bays stay calm and empty in the asset.
+
+## Decisions
+
+Used built-in ImageGen to redesign the existing shop using its guide. A second edit removed an unwanted inset sign plate. Registered the shelf surfaces to the existing coordinates during export. Final WebP quality 88, 192,532 bytes, real alpha. Previous picture backed up to _archive_v1/generated_assets/round41/ts_shop.webp. Prompts and report: output/imagegen/shop-redesign/.
+
+## Card diff
+
+None. Only the requested shop art was replaced; no maths, mechanics, audio, text, bag, toy or can asset changed. Changed beyond the point: none.
+
+## EAR-CHECK
+
+N/C: no audio changed.
+
+## Verification
+
+Inspected the before/after image and an actual TOYSHOP.make browser preview with all 18 toy sprites and the page-drawn number plate. Verified exact dimensions, alpha, size below 250 KB, and unchanged SHA-256 hashes for app.js, style.css and both HTML files. Limits: asset manifest activation remains pending, as in round 41; preview availability was enabled in browser memory only, without saving code changes.
+
+## Observations
+
+None.
+
+# MT03A01_L02_S07 ? round 41: new toy-shop and space-can art (2026-12-24)
+
+Source: user's request, "read [codex.md](codex.md) again and generate new assets"; the round-39 asset brief with round-40 toy-shop geometry. File2 only. Existing instruction to leave code files unchanged retained. Nothing staged, committed or pushed.
+
+## Checklist
+
+| # | page | change (verbatim from brief) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | "The toy shop's front" | ? | assets/codex/ts_shop.webp, 1280 ? 940, 46,962 bytes; two empty shelves and a plain sign. Shelf top scan at y514 and y698?699; bottom ledge y884. |
+| 2 | T1 | "A paper shopping bag with a rope handle" | ? | ts_bag.webp, 340 ? 380, 19,952 bytes; open top and plain label area. |
+| 3 | T1 | "A small brown teddy bear" / "A beach ball" / "A toy building block" / "A little toy car" | ? | ts_teddy.webp / ts_ball.webp / ts_block.webp at 116 ? 130; ts_car.webp at 130 ? 130. Bottom-aligned, flat 2D, no text; face only on teddy. |
+| 4 | P6 | "The same fuel can ... warm orange body" | ? | rk_can_space.webp, 240 ? 300, 7,956 bytes; orange body and empty number zone. Alpha silhouette matches existing rk_can.webp pixel-for-pixel (0 differing alpha values). |
+| 5 | integration | Manifest/cache update and in-lesson browser checks | N/C | Not run because these steps change JavaScript/HTML, contrary to the user's existing asset-only instruction. The files are delivered but not activated. |
+
+## How I read the point
+
+Generate only the seven newly requested assets. Retain the flat 2D art style and existing lesson code. Do not recreate delivered art, bot pictures or mascots.
+
+## Decisions
+
+Built-in ImageGen generated each asset separately. Guides controlled the shop/bag layout; the existing blue can was the recolor reference. WebP quality 88, real alpha on all seven files. Shelf registration was adjusted during export. Originals remain in the generator output library. Prompts and export report: output/imagegen/round39/. No code/cache version changed.
+
+## Card diff
+
+None. No lesson mechanics, VO, text, animation, or card data changed. Changed beyond the point: none.
+
+## EAR-CHECK
+
+N/C: no audio changed.
+
+## Verification
+
+Visual inspection of generated and exported artwork. Exact dimensions, real alpha, bottom placement and file budgets checked for all seven; every file is below 250 KB. Four code-file SHA-256 hashes (app.js, style.css and both HTML entry points) match their pre-task values. Preview: output/imagegen/round39/asset-preview.jpg. Limits: actual in-lesson placement remains untested until manifest activation is authorized.
+
+## Observations
+
+None beyond the pending integration above.
+
+# MT03A01_L02_S07 — round 40: T1's toy shop fills the card, moves smoothly, and is less cluttered (2026-12-24)
+
+Source: the user's message of 2026-12-24 (after round 39). File2 only; File1 was not touched. Nothing is committed or pushed. Built on rounds 37–39, still uncommitted (on top of commit 3c15a5d). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots and probes are in the session scratchpad, `r40/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | "see I want image in full screen (full rectangular area)" | ✅ | The scene now fills the card's whole inside, (62, 62) 1209 × 626, edge to edge. The card's own clip gives it the card's rounded corners. Round 39's framed 860 × 540 picture, with its white border, rounded corners and shadow, is gone (`r40/film2/sheet.png`; full size: `r40/film2/f013.png`, `f018.png`). Swiftie and the speaker chip stay in front of the bottom-left corner, as on every page. Everything in the story keeps to their right. |
+| 2 | T1 | "and smooth animation/transition" | ✅ | All motion is now transform and opacity only, on soft easings:<br>• **in:** the scene fades in and settles over 0.9 s. The shop rises, the awning unrolls, and the sign eases down (no bounce). The toys come onto the shelves one by one, 0.05 s apart (`r40/film5/sheet.png`, a frame every 0.15 s).<br>• **the bag** glides in over 0.85 s and settles.<br>• **the sale:** each toy flies on a smooth arc and tilts only slightly (round 39 spun them 330°). It shrinks and fades as it drops in behind the bag's front, 0.16 s after the one before; the last is in before «अब कितने …» (`r40/film2`, frames at 6.2–7.7 s).<br>• **out:** each digit of 286 and 152 glides into its own box of the sum while the scene fades away under them, and the boxes appear around the digits as they land. Round 39 flew each number whole onto three boxes, which showed a ghosted "22866" for a moment: before `r40/film3/sheet.png`, after `r40/film4/sheet.png` (a frame every 0.12 s). |
+| 3 | T1 | "also the scene should not be cluttered so make it in a good way" | ✅ | Fewer, bigger things, and nothing that doesn't tell the story:<br>• **removed:** the sun, the two little toy icons on the sign, and the picture's frame;<br>• **toys:** 18 (3 rows of 6), 1.25 times bigger, instead of 24 (3 rows of 8);<br>• **window:** two shelves, with the third row standing on the window's frame (round 39 drew a shelf right on the frame, a doubled line);<br>• **sizes:** the shop is now 640 × 470 (was 560 × 384) and the bag 170 × 190 (was 136 × 152), with a soft shadow under the bag;<br>• **"?":** centred in the space the sold toys leave;<br>• **setting:** a calm sky with two clouds, one hill, the pavement (`r40/film2/f018.png`). |
+
+## How I read the points (correct any)
+- **1:** "full screen (full rectangular area)" means the card's whole inside: its rectangle is the area the old picture sat in. The browser's full screen was not meant, so the card's frame, Swiftie and the speaker chip stay as on every page. Swiftie stands in front of the scene's bottom-left corner, where there is only pavement and hill.
+- **2:** "animation/transition" covers the motion inside the scene and the two changes of view: the card to the scene, and the scene to the sum.
+- **3:** "not cluttered … in a good way" means fewer, bigger parts, a clear layout, and no decoration that does not tell the story. The story itself is unchanged: shop, 286 toys, a bag, 152 sold, "?".
+
+## Decisions (round 40)
+- **Scene geometry:** (62, 62) 1209 × 626 in the stage, the card's inside. The frame is (52, 52) 1229 × 646 with a 10 px border, measured by `r40/card.py`. The page's clip, `inset(62px round 24px)`, rounds the scene's corners.
+- **Layout** (in the scene's px):
+  - the pavement starts at y 500;
+  - the shop is at x 230 and the bag at x 955;
+  - the clouds are at x 70 and 980;
+  - Swiftie's corner (x < 160, y > 450) is kept free.
+- **Counts:** 18 toys. 10 are sold: 152/286 of 18, rounded, taken 4 / 3 / 3 from the right of each shelf, top shelf first. 8 are left.
+- **Motion:**
+  - The flying digits move by `x` / `y` / `scale`; round 39 moved them by `left` / `top`.
+  - A toy's size sits on an inner box, so the animation never fights the CSS. GSAP 3.12 folds a CSS `scale` into its own transform.
+  - Each toy's arc runs across on `power1.inOut`, rises on `power2.out` and falls on `power2.in`.
+  - The scene fades out over 0.8 s while the digits glide for 0.95 s on `power3.inOut`.
+- **Timing:** the beats are unchanged (`story_beats`, `lit_story`). The sale has from the «बिक गए» beat (4.67 s) to «अब कितने» (7.57 s). The 10 toys leave 0.16 s apart, each flying 0.78 s, so the last lands about 2.6 s in.
+- **Robustness:** as round 39. Each step first ends the one before; `finish()` leaves it all done. Without GSAP, or with reduced motion, each state appears on its cue. A blocked clip still runs every step.
+- **Sounds:** unchanged, only the lesson's existing pop and swish.
+- **Cache:** `style.css?v=` and `app.js?v=` are now `20261224r40` in both HTML files.
+
+## Card diff (round 40)
+- **None.** card.json is byte-identical to the pre-round snapshot, and lessons.py was not touched. index.html differs from its snapshot only in the cache version.
+
+**Changed beyond the points:**
+- **codex.md's round-39 toy-shop section** now has the round-40 sizes. Without the update, Codex would paint to sizes the page no longer uses.
+  - New sizes: `ts_shop` 1280 × 940, `ts_bag` 340 × 380, `ts_teddy` / `ts_ball` / `ts_block` 116 × 130, `ts_car` 130 × 130.
+  - It also gives the new sign, window, shelf and label coordinates, and says the sun and the sign's icons are gone.
+  - Its two guide pictures were rendered again at those sizes: `codex_guides/ts_shop_guide.png`, `codex_guides/ts_bag_guide.png`. The marked zones match the page's measured ones: plate x 450–830 / y 22–134, window inside x 132–1148 / y 364–884, shelves at y 514 and 698, label x 40–300 / y 172–316.
+- **The yellow light on a number** no longer grows by 6%; only its colour lights. GSAP now owns that element's transform.
+
+## EAR-CHECK (round 40)
+No new VO or sound file. Round 37's 10 Edge stand-ins, incl. `vo_t1_story`, which this scene follows, still need a person to hear them.
+
+## Verification (round 40)
+- **T1 films** (`r40/film.py`, round 39's film probe with a start time):
+  - the whole story, a frame every 0.5 s (`r40/film2`);
+  - the opening, a frame every 0.15 s (`r40/film5`);
+  - the handoff to the sum, a frame every 0.12 s, before the per-digit change (`r40/film3`) and after it (`r40/film4`).
+- **T1 run** to its → at 2.5× (`r31/tcol.py`): nav live at 53.7 s, with 0 errors.
+- **Story clip blocked** (`r39/edge.py block`):
+  - every step runs, and the 6 flying digits appear;
+  - the scene is removed, the sum shows and is wiped;
+  - the next line starts at 5.7 s, with 0 errors.
+- **Reduced motion** (`r40/rq.py`): each state appears at its clip time, with 0 errors:
+  - the shop at 0.3 s;
+  - 18 toys at 1.4 s;
+  - the bag at 4.0 s;
+  - 8 toys left at 4.8 s;
+  - the "?" at 7.7 s;
+  - the scene gone at 9.9 s.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - all of this is by script in headless Chrome; no person has played it on a device;
+  - smoothness was judged from frame strips, not from watching it at full frame rate;
+  - the codex picture paths are untested, since none of those files exists yet.
+
+## Observations: noticed, NOT changed
+- **The 18 toys** are still a picture of "many", not 286; the sign and the bag carry the real counts (as in round 39).
+- **Swiftie** stands in front of the scene's bottom-left corner. If she should step away during the story, as she does on the game pages, that is a small change, but it was not asked for.
+- **The card's grid background** shows for about 1 s before the scene fades in, while the story clip starts, and again under the sum after the scene goes.
+- **The `.pvs-story` / `.pvs-sn` CSS** from before round 39 is still in style.css, unused.
+
+# MT03A01_L02_S07 — round 39: T1's story as an animated toy shop; P6's cans; new art in codex.md (2026-12-24)
+
+Source: the user's message of 2026-12-24 (after round 38). File2 only; File1 was not touched. Nothing is committed or pushed. Built on rounds 37–38, still uncommitted (on top of commit 3c15a5d). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots and probes are in the session scratchpad, `r39/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | "in t1, for context we added story, but there is no visuals, only text present there, I want to present it visually, we can show toy's shop, to make it more better, with proper animation" | ✅ | The story is now an animated toy shop, in step with the clip's four sentences (`r39/t1a/sheet.png`, normal speed, a frame every 0.7 s):<br>• **«एक दुकान में …»:** the scene fades in, the shop rises, the awning unrolls and the sign drops in (1.7 s);<br>• **«… दो सौ छियासी खिलौने थे»:** 24 toys pop onto three shelves and 286 pops onto the sign, lit yellow while said (2.4 s);<br>• **«उनमें से …»:** a shopping bag slides in (5.2 s);<br>• **«… एक सौ बावन खिलौने बिक गए»:** 152 pops onto the bag's label (lit) and 13 toys hop into the bag, one after another (5.9–7.9 s);<br>• **«अब कितने खिलौने बचे?»:** the 11 toys left hop in a wave and a "?" bubble pops up (8.6 s);<br>• **«आइए, इसे घटाते हैं।»:** 286 and 152 fly down into the sum's two rows as the shop fades out, then the minus and the line come (11.4–12.1 s).<br>Then the page goes on as before: the wipe, the first number to the table. T1 played to its → with 0 errors (`r31/tcol.py`, 2.5×). |
+| 2 | T1 | "and no need text other than numbers there" | ✅ | The scene's only text is 286, 152 and "?". The story's Hindi text (`story_hi`) is gone from the card and the page. |
+| 3 | P6 | "in the game part at p6, there is blue fuel box which is matching with the sky/space color and not visually looks good so fix it as well" | ✅ | On P6 the cans are warm orange, with a soft light round them and a brown outline on the number. They stand out against the dark sky and the blue ocean (`r39/canfx/cans.png`: the old cans against four options; `r39/p6/sheet.png`). They stay orange as the right can flies into the rocket (`r39/p6/fly.png`), and the right one still turns green. P4 and P5 keep their blue cans (`r39/warm.py`: the class `rk-warm` on 0 / 0 / 3 cans on P4 / P5 / P6). |
+| 4 | codex.md | "if u need new assets add it in the codex file, but for now create it using css" | ✅ | Everything is CSS now. codex.md has a new **round 39** section listing 7 optional pictures, with sizes, rules and guides: `ts_shop`, `ts_bag`, `ts_teddy`, `ts_ball`, `ts_block`, `ts_car`, `rk_can_space`. Two new guide pictures were rendered from the CSS stand-ins at 2×, with the page's zones marked: `codex_guides/ts_shop_guide.png` and `ts_bag_guide.png`. The page already uses each picture once it is in `ASSET_SIZES`; until then the CSS stays. |
+
+## How I read the points (correct any)
+- **1:** "toy's shop … with proper animation" is read as one scene that acts out each sentence of the story VO as it is said. It ends by handing its two numbers to the sum, so the child sees where 286 − 152 comes from.
+- **Counts:** the shelves cannot show 286 toys, so they show 24. The toys sold are 13: 152/286 of 24, rounded. The numbers on the sign and the bag carry the real counts.
+- **2:** "no text other than numbers" covers the scene; the "?" is kept as a symbol (it asks «अब कितने खिलौने बचे?»). The sum that follows is numbers too.
+- **3:** only P6 is changed, as asked. P4 has grass behind its cans and P5 white clouds, so blue reads well there.
+
+## Decisions (round 39)
+- **Scene size and place:** 860 × 540, in the tutorial card a little right of its middle, clear of Swiftie's corner.
+- **Drawing:** the shop is CSS: a striped awning with a scalloped edge, a wooden sign, a wall, and a window with three shelves. The toys are CSS too: teddies, beach balls, star blocks and cars in several colours. Behind them are a sky, sun, clouds, hill and pavement.
+- **Timing:** the scene's steps follow the clip.
+  - The sentence starts are a new cue, `story_beats` (0.326 / 0.622 / 0.811), computed in lessons.py from the clip's pauses of 0.5 s or more. Without the clip, it falls back to the text's estimate.
+  - The number lights use the existing `lit_story`.
+- **Robustness:**
+  - each step first brings the one before to its end;
+  - if the clip fails, every step still runs and the page goes on: with the clip blocked, the next line started at 5.7 s with no errors (`r39/edge.py block`);
+  - with reduced motion, each state simply appears on its cue (`r39/edge.py reduce`).
+- **The sum after the story** is centred at the tasks' size (100 px), as on pages without a story. It was 92 px under the text before.
+- **Sounds:** only the lesson's existing effects: a pop as the shelves fill and as the "?" comes, and a swish as the bag comes. No new sound file.
+- **P6 can:** a CSS filter on the can picture: `hue-rotate(178deg) saturate(1.3) brightness(1.08)` plus a white and warm drop-shadow. It was chosen from four options on the real P6 background (`r39/canfx`).
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261224r39` in both HTML files.
+
+## Card diff (round 39)
+- **T1:** `story_hi` removed (row 2); `data.cues.story_beats` added (row 1). Nothing else changed (recursive diff: 2 differences).
+
+**Changed beyond the points:** none. Left in, unused: the `.pvs-story` / `.pvs-sn` CSS (the story text's styles).
+
+## EAR-CHECK (round 39)
+No new VO or sound file. Round 37's 10 Edge stand-ins (incl. `vo_t1_story`, which this scene follows) still need a person to hear them. If `vo_t1_story` is re-recorded, rebuilding recomputes `story_beats` from the new clip.
+
+## Verification (round 39)
+- **T1 film** (`r39/film.py`): normal speed, a frame every 0.7 s for 16.8 s, plus full-size frames at the shelves filling, toys hopping, the "?" and the numbers flying.
+- **T1 run** to its → at 2.5× (`r31/tcol.py`), with 0 errors; the shop is gone by the next line.
+- **Edge cases** (`r39/edge.py`): the story clip blocked, and reduced motion.
+- **P6** (`r37/rk.py`, wrong / wrong / wrong / right): the cans, WA2, the right can's digit and flight, and the lift-off.
+- **P4–P6 can class** (`r39/warm.py`).
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - all of this is by script in headless Chrome; no person has played it on a device;
+  - the codex picture paths are written to the stand-ins' numbers but untested, since none of those files exists yet.
+
+## Observations: noticed, NOT changed
+- **The story VO** says «खिलौने बचे?», and the sum's answer row comes only later. The shop's "?" is the only answer prompt here, which fits the line.
+- **The scene's 24 toys** are a picture of "many". A child counting the shelves gets 24, not 286; the numbers on the sign and bag carry the real counts.
+- **P4 and P5 keep blue cans.** If one look across all three game pages is wanted, the orange can (or Codex's `rk_can_space`) could go on all three.
+- **The replay chip during the story** replays the clip with its number lights only; the shop's one-time animation does not run again (as with every page's one-time steps).
+
+# MT03A01_L02_S07 — round 38: T2 takes any block; the game's rocket, tower, panel and cans (2026-12-24)
+
+Source: the user's message of 2026-12-24 (after round 37). File2 only; File1 was not touched. Nothing is committed or pushed. Built on round 37, which is still uncommitted (on top of commit 3c15a5d). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots and probes are in the session scratchpad, `r38/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T2 | "user should be able to remove any blocks not specific one" | ✅ | T2's `data.only` is gone (card). A probe played T2 to its → and always tapped the **first** pulsing block, never the last. Each tap took the block it hit: ones 12 → 6, tens 6 → 4, hundreds 3 → 1, and the exchange also took the first ten. 0 errors (`r38/t2`, nav live at 49.9 s). |
+| 2 | T2 | "also all blocks should have pulse not specific" | ✅ | At every tap, the number of pulsing blocks equalled the number of blocks left in the column, e.g. "o live 12 pulsing 12" … "h live 2 pulsing 2" (`r38/t2` auto log). |
+| 3 | P4–P6 | "in the game part, no need to show swifty outside of rocket" | ✅ | On all three pages Swiftie is at the rocket's window from the first frame (window face opacity 1), and her corner self is never shown. Her opacity, measured every frame: 0 for the whole P4 → P5 and P5 → P6 changes (`r38/ghost.py`), and 0 on each page after 13 s (`r38/geo.py`). She no longer flies in after the question (P4) or comes out at the start (P5, P6). |
+| 4 | P4 | "the tower and lounchpad are overlapping" | ✅ | The tower stands clear, left of the pad. Its lattice's centre line is at x 36 (about 25–47 visible); the pad starts at x 70, its leg at about 78 (`r38/geo.py`; `r38/p4a/01_after_w0.png`, against `r38/before9/01_after_w0.png`). |
+| 5 | P4–P6 | "the options are touching the table" | ✅ | The cans' top is at y 584 or lower, even at the top of their bob; the panel's base ends at 556. That is at least 28 px clear (36 at rest), where before it was about 4 px. |
+| 6 | P4–P6 | "table size will be dynamic, it will resize as per need, when carry/borrow come it should get bigger" | ✅ | When the borrowing is shown (WA2), the panel grows upward; its base, the rows and the cans stay put. Measured (`r38/grow.py`):<br>• P4: top 137 → 71, the marks' top at 101;<br>• P6 (two stacked marks): top 137 → 16, the marks' top at 55;<br>• P5 has no borrowing, so it stays as it is.<br>Shots: `r38/p4a/02_after_w1.png`, `r38/p6/03_after_r2.png`. |
+| 7 | P4–P6 | "there are whitespace in the table so we can reduce it" | ✅ | The panel hugs the sum: **419 × 409** (it was 832 × 554). That is the sum's 338 px width plus 40 px each side, and its rows plus 22 px above and below. No room is kept for the marks until they come. |
+| 8 | P4–P6 | "also we can increase rocket size" | ✅ | The rocket is **250 × 477** (it was 190 × 363), standing at (146, 185). The pad, tower, sky dock, station and their shadows grow with it (× 1.32), so it still stands, lands and floats as before. Shots: P4 → P5 landing `r38/p4r/end.png`, P5 → P6 `r38/p5/end.png`, P6 ending `r38/p6e/sheet.png`. |
+
+## How I read the points (correct any)
+- **1, 2:** "not specific" drops round 20's T2 rule ("Only the required blocks are tappable"). Now any block of the column being worked on pulses and takes a tap. Still one tap = one block, and the column stops once the sum's count is taken (6 ones, 2 tens, 2 hundreds).
+- **3:** "outside of rocket" is her corner self. The camera's push-in on the window at P5 / P6's start went too: it was there to show her coming out. P4's crane shot stays.
+- **4:** the tower moved, not the pad; the pad stays under the rocket.
+- **5–7:** the panel's size follows the sum. It grows only for the borrow marks (WA2), upward, so the cans never move.
+- **Digit size:** one size on P4–P6, as in round 37. It is the biggest that lets P6's grown panel fit with the cans clear below: **71 px** (was 75).
+- **8:** "increase" is read as about a third bigger (250 wide).
+
+## Decisions (round 38)
+- **Rocket 250 wide.** Bigger would bring its nose near the top edge and the pad's feet to the bottom edge.
+- **Scaling:** every dock's size and its "deck under the nozzle" row are scaled by the same factor (`SC = RW / 190`). The docks keep their places on the rocket's centre line. The panel and cans are centred in the room right of the pad (`RK2.PR`).
+- **The cans' boxes are 150 px**, the can's own width. The options' general `min-width: 224px` had made each box wider than its can, with the can at its left. That put the row 38 px left of the panel, which shows once the panel is compact. The cans are now centred under it (centres 723 / 921 / 1119; the panel's centre is 921.5).
+- **Page start keeps `sw-away` on a rocket page** instead of taking it off for the page to put back. That off-and-on showed the corner Swiftie for 150 ms, fading out, at every P5 / P6 start (there since round 4).
+- **P5 / P6 timing:** the panel now shows 450 ms after the page opens (the push-in and fly-out took about 2.3 s).
+- **The grow:** 0.5 s, with a slight overshoot, and no sound.
+- **Left in, unused:** the engine's `T.only` path (no card sets it now), `.rk2-swfly` and `SFX.whee`.
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r38` in both HTML files.
+
+## Card diff (round 38)
+- **T2:** `data.only: true` removed (rows 1, 2). Nothing else in the card changed (recursive diff against the pre-round card: 1 difference).
+
+**Changed beyond the points:** none. Three engine changes follow from the rows and are listed under Decisions: the cans' box width (rows 5–7), page start's `sw-away` (row 3), and P5 / P6's camera push-in removed (row 3).
+
+## EAR-CHECK (round 38)
+No new VO or sound this round. Round 37's 10 Edge stand-ins still need a person to hear them before delivery.
+
+## Verification (round 38)
+- **Before / after:** P4, before and after the change, with two wrong cans (`r37/rk.py`, `r38/before9`, `r38/p4a`).
+- **Option pages:** P4 three wrong cans then the right one (WA3 reveal: the right can green, the others faded); P5 and P6 two wrong then the right one. P4's right can was shot through the fuel flight, and the P6 ending through the lift-off, deep space and fly-off.
+- **Geometry probes:**
+  - `r38/geo.py`: the panel, cans, rocket, tower and pad boxes and Swiftie's opacity on P4–P6;
+  - `r38/grow.py`: the panel before and after WA2;
+  - `r38/ghost.py`: the corner Swiftie's opacity every frame across page changes. P3 → P4 is her fading out as P4 comes in; P6 → end screen is her coming back.
+- **T2:** `r38/t2/tcol.py` with an `auto.js` that taps the first pulsing block, run to the →, with 0 errors.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **Limits:**
+  - all of this is by script in headless Chrome; no person has played it on a device;
+  - the panel's grow and the bigger rocket were judged from still shots, not watched in motion.
+
+## Observations: noticed, NOT changed
+- **The audio chip** (the replay button beside the corner Swiftie) is hidden with her, so it is now off on all of P4–P6. Before, it showed during each page's intro and went with her into the rocket. A replay button on the game pages would need its own place.
+- **P6's WA2** runs about 6 s of animation (the grow, then two exchanges) before «फिर से सोचिए।». A can tapped in that time is not taken.
+- **The tower's picture** reaches past the stage's left edge (only its empty part; the lattice is at x 36). On screens wider than 16:9 the world carries on there, so nothing shows cut.
+- **The row of cans** (546 px) is wider than the compact panel (419 px); both are centred on one line.
+- **T2's take-away line** «अब इनमें से छह इकाइयाँ हटाते हैं।» still says "we remove" (round 37's observation).
+
+# MT03A01_L02_S07 — round 37: the user's 14 points of 2026-12-24 (cover, T1–T3, options, keypad, game, story, full screen) (2026-12-24)
+
+Source: the user's message of 2026-12-24, with 4 pictures:
+- the game's three question screens: 832 − 371 "? 6 1" (options 5 / 4 / 3); 897 − 230 "6 6 ?" (options 0 / 1 / 7); 723 − 458 "2 ? 5" (options 3 / 6 / 7);
+- one wrong-attempt layout (WA2).
+
+Also the user's answers to the six questions asked first. File2 only; File1 was only looked at. Nothing is committed or pushed. Built on commit 3c15a5d (round 36, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots are in the session scratchpad, `r37/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | cover | "cover page, use only one color of text, and keep the answer as "?"" | ✅ | All six digits are navy: `rgb(1, 47, 118)` is the only colour found on the cover's digits at 3, 6, 9.5 and 14 s. The answer row stays "???" to the end (`r37/cover/cover_14.png`). The answer is never written; the green and the burst are gone. |
+| 2a | T1–T3 | "t1 to t3, hand nudge is getting cut" | ✅ | Swiftie's hand now draws in an unclipped twin of the scene layer. T1's hand on the + box shows whole, cuff and all (`r37/t0b/04_vo_t1_build_t.png`; it was cut at the card's edge, `r37/t0/03_vo_t1_build_t.png`). The T2 / T3 nudge hand on the + boxes is also whole (`r37/idle_t2/nudge0.png`). |
+| 2b | T1–T3 | "block appearance should be same as file1 (file8)"; the user: "when we add the block, its goes from the the plus button instead it should just appear on the table, just like my file1" | ✅ | A new block pops in at its own place at the column's end, as File1's `T.addBlock` does. The others close up round it; nothing flies from the + button (`T.addHere`, used by Swiftie's build on T1 and the child's on T2, T3, G1, G2). Shots: `r37/t0b/0*_vo_t1_build_*.png`. |
+| 3 | T2 | "in t2, every action will be performed by kid, and when we break tens blocks to ones then show hand nudge and kid will tap on it and then it will go inside ones column and break and user will tap on ones blocks to remove" | ✅ | T2 now runs: «… नहीं घटाई जा सकतीं» → **«तो एक दहाई पर टैप करके उसे इकाइयों में बदलिए।»** with the hand on the ten to bring at once (`r37/idle_t2z/nudge1.png`). The child taps it; that ten goes into the ones column and breaks (`r37/t1c/07_vo_g2_opened_o.png`). Then «ये एक दहाई, दस इकाइयों में बदल गई।» (G2's recorded line) and «अब यहाँ बारह इकाइयाँ हो गईं।». The child then takes the six ones away (`hand: []`); only those six pulse and take taps. The whole page played through by script to its → (`r37/t1c`, 15 lines, 0 errors). T3 does the same with a hundred (the user's answer): «तो एक सैकड़े पर टैप करके उसे दहाइयों में बदलिए।» → tap → «ये एक सैकड़ा, दस दहाइयों में बदल गया।» → «अब तेरह दहाइयाँ हो गईं।» (`r37/t2c/08`–`10`). |
+| 4 | T1–T3 | "the table size of t1, t3 should be exactly same as t1, no need to move or resize the table in t1 and t2, and t3" | ✅ | One frame for all three pages: **731 × 508 at (469, 70)**. That is T1's table as it stood with the + boxes under it. It is the same in every phase (A0, A, B, E: no glide, no scale) on T1, T2 and T3, with the + boxes always at y 600 (`r37/side.py`). T2 and T3 draw their blocks as big as fits inside it, and their columns fill it. The end → sits under the table without moving it (`r37/t2c/end.png`). |
+| 5a | T1–T3 | "for inactivity VO while adding blocks should be "ikai/dahai/saikra bnaiye"" | ✅ | While the child builds (T2, T3), the idle reminder is **«सैकड़ा / दहाई / इकाई बनाइए।»** for the column the next block goes in, and that + box pulses. T2, holding at the + boxes, played `vo_mk_h` 12 s after the build line (`r37/idle_t2.txt`). T1's build is Swiftie's own (no idle). |
+| 5b | T1–T3 | "for carry show the hand nudge on the blocks that needs to be transferred to next column" | ✅ | In the exchange step (T2, T3), the hand points at the ten or hundred to bring: at once with the tap line, and again with every idle reminder, the 1st too. Probe: placed at 22.0 s, again at 49.4 s (`r37/idle_t2z`). |
+| 6 | G1–P3 | "In g1, to p3 instruction panel should have only "ghataiye" text," | ✅ | `prompt_hi` is «घटाइए।» on G1, G2, G3, P1, P2 and P3 (card). |
+| 7 | G1–G3 (options) | "the option's number is appearing first then battery image shows which is bug, in case of correct option the battery goes inside the bot and the number will break with animation at their required palces, currently its breaking on the center of bot" | ✅ | **Together:** the power-cell pictures are fetched and decoded from the page's start (`pvWarm`), and the cards open only once they are in (2.5 s at the most). Number and battery come up together.<br>**On the right card:** its number breaks off the battery where it stands, and each digit flies to its own answer box. At the same time the empty battery goes into the bot's slot (the gulp), then the bot charges. Nothing breaks in the bot's screen any more. Shots: `r37/g1/00_tap_r254_0.png` (digits on the way, empty battery to the slot), `…_2.png` (254 in place). |
+| 8 | pages where blocks are added | "in all the pages where we have to add blocks for inactivity the VO should play "ikai/dahai/saikra bnaiye"," | ✅ | As 5a, on every page where the child adds blocks: T2, T3, G1, G2 (G3 and P1–P3 add none). G1 probe: `vo_mk_h` after 12 s at the + boxes. |
+| 9 | P1–P3 (keypad) | "in case of inactivity no need to show hand nudge pulse of keypad is enough" | ✅ | The idle reminders show no hand. The keypad pulses with each one (after a 3rd wrong try, its one right key). P1 held 62 s at the keypad: no nudge hand at any time after the ask line, and the pad pulse came with the reminder (`r37/idle_p1`). |
+| 10 | P4–P6 (game) | "remove instruction, panel, and due to parallax effect when I move mouse the background also move which should not happen, make the main addition box bigger, remove label (ikai, dahai), and decorative element(dot) of the box/table, utilize as much space as possible, the option will be below the table, use the same color (only one color for different digit) for text" | ✅ | • **No instruction band** on P4–P6 (`.prompt-band` display none, probe).<br>• **No pointer parallax:** the listener is gone.<br>• **Bigger panel:** 832 × 554 (was 440 × ~400), filling the room right of the rocket. Its digits are **75 px** (were 58), one size on all three pages.<br>• **No labels, no dots.**<br>• **Every digit navy:** borrow marks too (written `mono`).<br>• **The cans in a row under the panel.**<br>Shots: `r37/snap2/slide10.png`, `slide11.png`. |
+| 11 | P4–P6 (game) | "The table should look like this (uploaded image) these images have three questions for three screens, and one screenshot have layout for wrong attempt — WA1 - Wiggle + sound (wrong) · WA2 - see the screenshot · WA3 - Correct answer reveal and rest option will get disabled" | ✅ | **The questions, as the pictures:**<br>• P4 "? 6 1", cans 5 / 4 / 3;<br>• P5 "6 6 ?", cans 0 / 1 / 7;<br>• P6 "2 ? 5", cans 3 / 6 / 7.<br>The right can's digit flies into the "?".<br>**WA1:** the can wiggles, the rocket coughs, the wrong sound; no line.<br>**WA2:** «फिर से सोचिए।», the borrowing drawn on the sum, and the "?" column's two digits lit yellow; they stay lit until the next tap.<br>• P4: 8→7, 3→13; lit 7 and 3.<br>• P6: 7→6, 2→1→11, 3→13; lit 11 and 5 (`r37/rk11/03_after_w2.png`, as the user's screenshot).<br>• P5 (no borrowing): lit 7 and 0.<br>**WA3:** «सही उत्तर … है।». The right can glows green, the others fade and take no taps, and the child taps it (`r37/rk9b/03_after_w2.png`).<br>Probes on P4, P5 and P6 (`r37/rk.py`) ran each page to the next; 0 errors. |
+| 12 | P1–P3 (keypad) | Standardised VO: "कितनी इकाइयाँ बचीं? सही अंक पर टैप कीजिए।" / "कितनी दहाइयाँ बचीं? सही अंक पर टैप कीजिए।" / "कितने सैकड़े बचे? सही अंक पर टैप कीजिए।" | ✅ | Each column's answer digit is asked with its own line (`vo_ask_o` / `vo_ask_t` / `vo_ask_h`). They replace «कितने बचे? इस डिब्बे में सही अंक लिखिए।». P1 probe: `vo_ask_o` played before the ones digit. |
+| 13 | T1 | Story: "एक दुकान में 452 खिलौने थे। उनमे से 128 खिलौने बिक गए। अब कितने खिलौने बचे? आइए, इसे घटाते हैं।"; the user: keep 286 − 152 | ✅ | T1 opens on the story over the big sum: «एक दुकान में 286 खिलौने थे। उनमें से 152 खिलौने बिक गए। अब कितने खिलौने बचे? आइए, इसे घटाते हैं।», spoken with the numbers as words (`vo_t1_story`). 286 lights in the story and the sum as it is said, then 152 does (`r37/story4/slide0.png`). Then the story goes with the wipe, and the page carries on as before. It replaces «दो सौ छियासी में से एक सौ बावन घटाना है। …» (`vo_t1_task`). |
+| 14 | Play button | "when we click on play button the entire file should play in full screen mode" | ✅ | The Play tap now asks for full screen on a desktop browser too (it was phones and tablets only). Headless desktop Chrome (no touch): the Play tap called `requestFullscreen` on the page, and `document.fullscreenElement` was set (`r37/fs.py`). Still skipped inside an embedding page or a host app's WebView, as before. |
+
+## How I read the points (correct any)
+- **2b:** the user's answer settles it. The look of the blocks is already File1's (the same art); what changes is how a new block comes: it appears in place, with no flight.
+- **3:** the exchange becomes the child's tap, with the hand already on the block. The ones' take-away is the child's too. T3's exchange works the same way (the user's answer).
+- **4:** "t1, t3 … same as t1" is read as T2 and T3 the same as T1. Its "table size" is the frame (outer box). Inside it each page's blocks are as big as fit, so T3's (four hundreds, thirteen tens) are smaller than T1's.
+- **5a / 8:** the reminder names the column the next block goes in (hundreds first, as the child builds), not all three.
+- **9:** only the idle reminders lose the hand. The hand that taps the answer box as each ask line plays stays: it is the instruction, not an idle reminder.
+- **10:** "remove instruction, panel" is read as the instruction band. The "main addition box" is the panel with the sum; the "dot" is its three coloured lights.
+- **11:** single-digit cans and one "?" per screen, as in the pictures.
+  - **WA2:** «फिर से सोचिए।» (the user chose "borrow marks + highlight"). The marks are the sum's whole borrowing, and the lit digits are the "?" column's top (as it stands after borrowing) and bottom.
+  - **WA3:** keeps the reveal line, and the child taps the glowing can (as on G1–G3).
+- **1:** "one color of text" is read as the sum's digits; they were blue / green / orange. The title and the chalk minus and line keep their colours (see Observations).
+
+## Decisions (round 37)
+- **New VO lines are Edge stand-ins** (hi-IN-SwaraNeural, the user's choice), marked STAND-IN in `lesson_vo_manifest.xlsx` (147 clips, 10 to record). See EAR-CHECK.
+- **Lines no longer used** moved to `vo_source/replaced_r37/` (not deleted): `vo_t1_task`, `vo_vs_ask_box`, `vo_t2_open_o`, `vo_t3_open_t`, `vo_p4_h2`, `vo_p5_h2`, `vo_p6_h2`. Every VO id in the card is on disk, and no VO file on disk is unused.
+- **T2's "opened" line reuses G2's recorded `vo_g2_opened_o`.** The text is the same, so there is no new clip.
+- **The tutorial frame** is computed from T1's numbers on every tutorial page, so T1 stays the reference if its numbers ever change. The frame is T1's phase-A box (606 − 22 − 76 px of height for the table, clear of the → at 584).
+- **The tutorial hand** draws in an unclipped twin of the scene layer (`.pv-stage.pv-free`), only on the tutorial card. It may cross the card's border by its cuff (see Observations).
+- **The game's digit size** is the biggest that fits the panel with room for the most borrow marks any game page shows (P6's two stacked marks). The sum is centred in the panel with its own marks' room above it.
+- **The cover** keeps the chalk, the doodles, the arrow, the nods and the star. At «घटाना सीखेंगे» each column's digits nod, then its "?". With reduced motion it shows the finished board with "???".
+- **Cache.** `style.css?v=` and `app.js?v=` are now `20261223r37` in both HTML files.
+
+## Card diff (round 37)
+Every change maps to a row:
+- **T1:** `audio.task` → `audio.story` (`vo_t1_story`); new `story_hi`; `cues.ab_task` → `cues.lit_story` (row 13).
+- **T2:**
+  - `audio.open_o` → `audio.tap_o` (`vo_t2_tap_t`) + `audio.opened_o` (`vo_g2_opened_o`);
+  - `data.hand` `["o"]` → `[]` (row 3);
+  - `audio.mk_h/t/o` (row 5a).
+- **T3:** `audio.open_t` → `audio.tap_t` + `audio.opened_t`; `audio.mk_*` (rows 3, 5a).
+- **G1, G2:** `audio.mk_*` (row 8).
+- **G1–P3:** `prompt_hi` «घटाइए।» (row 6).
+- **P1–P3:** `audio.ask_box` → `audio.ask_o/t/h` (row 12).
+- **P4–P6:** `audio.h2` gone; `audio.wr1` → `audio.wr2` (the same `vo_vs_think`); new `data.ask`; `data.options` single digits; `cues.h2` gone (row 11).
+- **assets:** `audio` / `audio_text` / `audio_last` follow the clips (consequence).
+
+**Changed beyond the points:** none. Left unused, not removed: `takeaway()` in lessons.py (it made the old h2 cues) and the mount's `toLocal` in app.js (it served the + fly).
+
+## EAR-CHECK (round 37): 10 synthesized stand-ins, a person must hear each before delivery
+All are Edge TTS (hi-IN-SwaraNeural, rate −8%), finished like the other clips (`vo_source/edge_tts/<id>.mp3` kept), and marked STAND-IN in the manifest:
+
+| id | line | length |
+|---|---|---|
+| `vo_t1_story` | एक दुकान में दो सौ छियासी खिलौने थे। उनमें से एक सौ बावन खिलौने बिक गए। अब कितने खिलौने बचे? आइए, इसे घटाते हैं। | 12.2 s |
+| `vo_t2_tap_t` | तो एक दहाई पर टैप करके उसे इकाइयों में बदलिए। | 4.1 s |
+| `vo_t3_tap_h` | तो एक सैकड़े पर टैप करके उसे दहाइयों में बदलिए। | 4.1 s |
+| `vo_t3_opened_t` | ये एक सैकड़ा, दस दहाइयों में बदल गया। | 3.8 s |
+| `vo_mk_h` | सैकड़ा बनाइए। | 1.8 s |
+| `vo_mk_t` | दहाई बनाइए। | 1.7 s |
+| `vo_mk_o` | इकाई बनाइए। | 1.7 s |
+| `vo_ask_o` | कितनी इकाइयाँ बचीं? सही अंक पर टैप कीजिए। | 4.7 s |
+| `vo_ask_t` | कितनी दहाइयाँ बचीं? सही अंक पर टैप कीजिए। | 4.7 s |
+| `vo_ask_h` | कितने सैकड़े बचे? सही अंक पर टैप कीजिए। | 4.6 s |
+
+Until they are recorded, T1, T2, T3, G1, G2 and P1–P3 mix the SME's recorded voice with the Edge voice on the same page.
+
+## Verification (round 37)
+- **T1–T3:** played through by script (`r31/tcol.py` with `auto.js`, which now taps a pulsing block), each to its →, with 0 errors.
+- **Hold probes** (`r37/idle.py`): the T2 + boxes, the T2 exchange tap, the G1 + boxes and the P1 keypad, each held 34–62 s. They logged the clips, the nudge hand and the pulses.
+- **Frame probe** (`r37/side.py`): the T1–T3 table box in every phase.
+- **Options:** G1 was built by script and its right card tapped, with 5 shots through the animation. P4, P5 and P6 each had three wrong taps and then the right one (`r37/rk.py`).
+- **Cover** (`r37/cover.py`): 4 times and the digit colours. **Full screen** (`r37/fs.py`): a real pointer tap on Play in desktop Chrome.
+- **Mount sweep:** 28/28 lines (both HTML files, 14 indices), no errors.
+- **Files:**
+  - the `node` syntax check of app.js is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - `node tools/gen_asset_sizes.js` lists 243 files.
+- **Limits:**
+  - all of this is by script in headless Chrome; no person has played it on a device;
+  - the new clips have not been listened to by a person (EAR-CHECK);
+  - real full screen needs a real tap in a real browser, and headless only showed the request and the flag.
+
+## Observations: noticed, NOT changed
+- **T2's take-away line** «अब इनमें से छह इकाइयाँ हटाते हैं।» says "we remove", but the child now removes them (point 3). «… हटाइए।» would fit; it needs a new recording.
+- **The game's prompt lines** («… घटाइए और सही संख्या चुनिए।»), P5's «शाबाश! आपने सही संख्या चुन ली।» and the reveal lines («सही उत्तर चार सौ इकसठ है।») speak of the whole number. The child now picks one digit (अंक). They were left as recorded.
+- **The cover's title** keeps the shell's colour, and the chalk minus and line stay white on the board. If "one colour" was meant for all the text, the title can turn navy too.
+- **The tutorial hand** on the + boxes is now whole, so its cuff reaches over the card's border by about 30 px. Keeping it inside the card would need a smaller table (against point 4).
+- **The ask lines' idle reminder** plays from its last sentence («सही अंक पर टैप कीजिए।»), by round 21's rule ("Inactivity me jo last sentence ho, wo play ho").
+- **Full screen:** once the child leaves it (Esc, or the system's back gesture), the game does not ask again until the next Play tap.
+
 # MT03A01_L02_S07 — round 36: a pause / resume button in the dev menu (2026-12-23)
 
 Source: the user's message of 2026-12-23. File2 only. Nothing is committed or pushed. Built on commit b2f6107 (rounds 32–35, committed by the user). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C.

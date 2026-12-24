@@ -1,0 +1,70 @@
+[
+  {
+    "mode": "local",
+    "entry": "index.html",
+    "background": "url(\"file:///F:/CG%20Game/FLN/Grade3/MT03A01_L02_S07%20(File2)/assets/codex/ts_shop.webp\")",
+    "shop": {
+      "width": 640,
+      "height": 470
+    },
+    "toys": 18,
+    "bag": "assets/codex/ts_bag.webp",
+    "number": "286",
+    "remainingAfterSale": 8,
+    "storySceneRemoved": true,
+    "mounts": 0,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "local",
+    "entry": "MT03A01_L02_S07.html",
+    "background": "url(\"file:///F:/CG%20Game/FLN/Grade3/MT03A01_L02_S07%20(File2)/assets/codex/ts_shop.webp\")",
+    "shop": {
+      "width": 640,
+      "height": 470
+    },
+    "toys": 18,
+    "bag": "assets/codex/ts_bag.webp",
+    "number": "286",
+    "remainingAfterSale": 8,
+    "storySceneRemoved": true,
+    "mounts": 0,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "http",
+    "entry": "index.html",
+    "background": "url(\"http://127.0.0.1:54981/assets/codex/ts_shop.webp\")",
+    "shop": {
+      "width": 640,
+      "height": 470
+    },
+    "toys": 18,
+    "bag": "blob:http://127.0.0.1:54981/ff58fcce-b1e1-42ec-a48e-edfbda1361f7",
+    "number": "286",
+    "remainingAfterSale": 8,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "http",
+    "entry": "MT03A01_L02_S07.html",
+    "background": "url(\"http://127.0.0.1:54981/assets/codex/ts_shop.webp\")",
+    "shop": {
+      "width": 640,
+      "height": 470
+    },
+    "toys": 18,
+    "bag": "blob:http://127.0.0.1:54981/e3473524-3db5-4737-a184-59c5e2237bc3",
+    "number": "286",
+    "remainingAfterSale": 8,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  }
+]

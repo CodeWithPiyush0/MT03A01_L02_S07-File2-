@@ -1,0 +1,13 @@
+{
+  "asset": "assets/codex/ts_shop.webp",
+  "width": 1280,
+  "height": 940,
+  "bytes": 192532,
+  "alpha": true,
+  "quality": 88,
+  "style": "illustrated storybook with teal, coral, gold and painted details",
+  "backup": "_archive_v1/generated_assets/round41/ts_shop.webp",
+  "scenePreview": "output/imagegen/shop-redesign/scene-preview.png",
+  "codeFilesUnchanged": true,
+  "activation": "Not run; preview enabled assets temporarily in browser memory only"
+}

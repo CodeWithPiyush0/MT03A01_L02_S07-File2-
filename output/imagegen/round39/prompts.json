@@ -1,0 +1,67 @@
+[
+  {
+    "name": "ts_shop",
+    "size": [
+      1280,
+      940
+    ],
+    "refs": [
+      "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/codex_guides/ts_shop_guide.png"
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. Reference is a precise LAYOUT GUIDE, NOT artwork to retain. Remove every annotation, colored line, marker, plate and number. Create a toy-shop FRONT elevation only, straight-on, canvas aspect1280:940. Match exact placement: wooden signboard x340?940 y0?156 with plain honey-brown middle x450?830 y22?134 for number plate later. NO white label or inset plate on sign. Red-and-white striped awning across ENTIRE WIDTH x0?1280 y132?296, scalloped lower edge. Warm cream/peach storefront wall under it. Big wooden-framed display window with LIGHT CREAM plain opaque inside x132?1148 y364?884. EXACTLY TWO empty horizontal wooden shelves: first shelf's flat top y514, second shelf's flat top y698. Window's bottom inner ledge at y884 supports third row. Each shelf runs x132?1148 and is about24px thick; no dividers. All THREE spaces for toys empty, quiet and light. No toys painted in shop. Full shop base meets canvas bottom y940; no pavement, ground, shadows, sun, sky, clouds, icons, text, shop name, numbers or additional decorations. Only outer empty area above/around shop transparent. Keep geometry, shelf heights and sign coordinates faithful to guide. Flat simple shapes, soft warm wood color, no realistic wood grain."
+  },
+  {
+    "name": "ts_bag",
+    "size": [
+      340,
+      380
+    ],
+    "refs": [
+      "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/codex_guides/ts_bag_guide.png"
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. Reference is a layout guide. Reproduce ONLY the shopping bag and rope handle, removing ALL annotation text, colored outlines, markers and the white label rectangle. Front-facing warm kraft-paper shopping bag, canvas aspect340:380. Rounded simple bag body, rope loop handle near top centered170. OPEN top with visible quiet dark-tan opening around x170,y124 for toys to drop in. Handle rises to top y0, bag stands exactly on bottom y380. Front label zone x40?300 y172?316 must remain one even plain tan paper surface: NO label, plate, border, logo, decorative mark or number. Whole bag inside canvas, fills most width. Flat 2D children's-book style, not a realistic 3D paper bag; minimal two-tone folds only near edges."
+  },
+  {
+    "name": "ts_teddy",
+    "size": [
+      116,
+      130
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. One small BROWN TEDDY BEAR TOY sitting and facing us. Canvas aspect116:130. Round ears, rounded head, small cream muzzle and tummy, short arms, seated feet. Only this toy has a face: tiny friendly dark eyes and simple stitched nose/smile, no clothes or bow. Flat vector children's-book toy with two-tone warm brown shapes, no realistic fur or 3D volume. Centered, fills most canvas, sitting base exactly at bottom y130 so it stands on a shelf. No loose objects, ground, pedestal or shadow. Do not crop ears or paws."
+  },
+  {
+    "name": "ts_ball",
+    "size": [
+      116,
+      130
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. One round BEACH BALL TOY with bold RED, WHITE and YELLOW curved panels. Canvas aspect116:130. Flat 2D vector children's-book icon, clean silhouette, minimal subtle shading, not glossy or 3D-rendered. No face or text. Centered, diameter about108px, resting exactly on bottom y130 for a shelf, leaving transparent space above. Entire ball inside canvas. No ground or shadow."
+  },
+  {
+    "name": "ts_block",
+    "size": [
+      116,
+      130
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. One TOY BUILDING BLOCK, a simple cube with a single FIVE-POINT STAR on its broad front face. Canvas aspect116:130. Flat 2D isometric drawing using three plain colored polygon faces; cheerful yellow front, orange side, light cream-yellow top, simple blue star centered on front. This is a drawn cube, NOT a 3D-rendered shiny object. No letters or numbers, no extra symbols, no face. Entire cube centered filling most canvas, lower corner rests exactly at bottom y130. No ground, backdrop or shadow."
+  },
+  {
+    "name": "ts_car",
+    "size": [
+      130,
+      130
+    ],
+    "prompt": "Use case: illustration-story. Production raster game asset for an educational lesson for 8-year-olds. Strictly FLAT 2D children's-book/vector illustration matching the supplied simple guide: clean bold shapes, restrained soft gradients, small light inner shadow, friendly warm colors, no hard black outlines. NOT 3D rendering, no glossy plastic rendering, photorealism, dramatic light, bevel-heavy material or realistic texture. Transparent background with real alpha ONLY outside subject; subject interior fully opaque. No text, letters, numerals, logos, flags, brand marks or ground shadow. No extra scenery, people, mascots or faces except teddy's simple face. One small TOY CAR seen from the SIDE, facing RIGHT. Canvas square130:130. Simple cheerful red body, yellow roof accent, two small light-blue windows and two dark-blue wheels with cream hubs. No face, eyes, text, brand, road, driver or extra decoration. Flat 2D children's-book icon with simple shapes, no perspective distortion or 3D rendering. Car fills most width and is centered horizontally; wheels rest exactly at canvas bottom y130, transparent space above car. Full toy inside canvas, do not crop bumpers."
+  },
+  {
+    "name": "rk_can_space",
+    "size": [
+      240,
+      300
+    ],
+    "refs": [
+      "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/rk_can.webp"
+    ],
+    "prompt": "Use case: precise-object-edit. Recolor this EXACT existing blue fuel-can asset to its orange space-game version. Preserve canvas aspect240:300, exact silhouette, location, cap, collar, edges, shading, left highlight and every detail. Change ONLY the BLUE BODY and its blue rim to warm ORANGE #FF8A1F, darker orange rim, pale-orange left highlight. Dark blue-gray cap/collar remain pixel-identical. NO new bevels, no 3D restyling, no change of pose or size. Number zone centered(122,172),156x84, remains fully solid, plain even orange, no label/plate/text/numerals/holes. Body's entire interior must be OPAQUE, not a frame. True transparent alpha outside the can's silhouette only. No glow, surrounding shadow or extra objects; game adds glow and numbers. Preserve existing simple illustrated style."
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "name": "ts_shop",
+    "path": "assets/codex/ts_shop.webp",
+    "width": 1280,
+    "height": 940,
+    "bytes": 46962,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "ts_bag",
+    "path": "assets/codex/ts_bag.webp",
+    "width": 340,
+    "height": 380,
+    "bytes": 19952,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "ts_teddy",
+    "path": "assets/codex/ts_teddy.webp",
+    "width": 116,
+    "height": 130,
+    "bytes": 5994,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "ts_ball",
+    "path": "assets/codex/ts_ball.webp",
+    "width": 116,
+    "height": 130,
+    "bytes": 4580,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "ts_block",
+    "path": "assets/codex/ts_block.webp",
+    "width": 116,
+    "height": 130,
+    "bytes": 3446,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "ts_car",
+    "path": "assets/codex/ts_car.webp",
+    "width": 130,
+    "height": 130,
+    "bytes": 5406,
+    "alpha": [
+      0,
+      255
+    ]
+  },
+  {
+    "name": "rk_can_space",
+    "path": "assets/codex/rk_can_space.webp",
+    "width": 240,
+    "height": 300,
+    "bytes": 7956,
+    "alpha": [
+      0,
+      255
+    ]
+  }
+]

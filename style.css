@@ -1812,6 +1812,13 @@ body.is-start .sg-sky{
    File8 - so the clip moved from the card to the scene layer: .pv-stage is the 1333 x 750 stage at 0,0, and the card's inner edge
    is 62 px in on every side (card 52 + border 10), inner radius 34 - 10 = 24) */
 .tut-card.tc-pv .pv-stage{clip-path:inset(62px round 24px);}
+/* (MT03A01_L02_S07 round 37, point 2: "t1 to t3, hand nudge is getting cut") the hand's own layer (app.js freeLayer): the scene layer's
+   twin, unclipped, over it */
+.tut-card.tc-pv .pv-stage.pv-free{clip-path:none;z-index:3;}
+/* (round 37, point 13) T1's story over the sum: navy as the other text; its two numbers light (yellow) as the line says them */
+.pvs-story{position:absolute;box-sizing:border-box;text-align:center;font-family:var(--font-hi);font-weight:700;font-size:40px;line-height:1.55;color:#012F76;padding:6px 10px;}
+.pvs-story .pvs-sn{display:inline-block;padding:0 .18em;border-radius:.25em;transition:background .15s,box-shadow .15s,scale .15s;}
+.pvs-story .pvs-sn.on{background:#FFE58A;box-shadow:0 0 0 .12em rgba(255,214,90,.75);color:#7A4A00;scale:1.08;}
 .stage.tut .nav-btn,.stage.tut .nav-btn.active{bottom:76px;}   /* (user build 4: "the next button is getting out of the main rectangular area" - the pill wholly inside the card, 14px above its inner bottom edge, below the content area's 590) */
 /* the first screen's scene is each game's own village art (assets/bg_landing_soft2.webp - a new name, so no browser keeps the old room): shown whole-width and
    cropped top / bottom (not stretched into the 2.5:1 card), and the old room art's lamp glow + lens flare are off */
@@ -3898,3 +3905,85 @@ body.sw-away #audioChip{opacity:0;pointer-events:none;transition:opacity .15s;}
 .pv-pad.pvs-pad3.pv-pop{animation:pvsPadIn .4s cubic-bezier(.22,1,.36,1) both;}
 @keyframes pvsPadIn{0%{opacity:0;translate:0 24px;}100%{opacity:1;translate:0 0;}}
 @media (prefers-reduced-motion:reduce){ .pv-pad.pvs-pad3.pv-pop{animation:none;} }
+/* (MT03A01_L02_S07 round 37, points 10 / 11) the game pages (app.js HTO_ROCKET): no instruction band; the bigger panel without its three
+   dots; every digit navy (written mono) - its borrow marks too; the cans in a row under the panel */
+body.no-band .prompt-band{display:none !important;}
+.rk2-panel.rk3-panel::after{content:none;display:none;}
+.pvs-vc.pvs-mono .pvs-d{color:#012F76;}
+.pvs-vc.pvs-mono .pvs-ex b:not(.pvs-x):not(.pvs-lit){background:#EEF3FB;border-color:#5B79A8;color:#012F76;}
+.mq-opts.rk-cans.rk-row{flex-direction:row;align-items:flex-start;justify-content:center;gap:48px;}
+/* (round 38) the cans' boxes are their own 150 px (the options' min-width of 224 made each box wider than its can, the can at its left - the row
+   sat 38 px left of the panel above it): the row of cans centred under the panel */
+.mq-opts.rk-cans.rk-row .mq-opt{min-width:150px;}
+/* (round 39: "in t1, for context we added story, but there is no visuals, only text present there, I want to present it visually, we can
+   show toy's shop, to make it more better, with proper animation, and no need text other than numbers there") T1's story as a picture:
+   a toy shop drawn in CSS (TOYSHOP in app.js). (round 40: "I want image in full screen (full rectangular area) and smooth
+   animation/transition also the scene should not be cluttered so make it in a good way") it fills the card's whole inside; a calm sky,
+   one hill, the pavement; one shop, its sign carrying only the number; 18 bigger toys; the bag. Codex's pictures (codex.md, ts_*)
+   take over its parts once they are in ASSET_SIZES */
+.ts-scene{position:absolute;overflow:hidden;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(#A6DBFF 0%,#D4EFFF 60%,#E9F7FF 100%);will-change:opacity,transform;}
+.ts-scene *{box-sizing:border-box;}
+.ts-scene > *,.ts-shop > *,.ts-bag > *{position:absolute;display:block;}
+.ts-cloud{height:46px;border-radius:26px;background:#FFFFFF;opacity:.9;animation:tsDrift 16s ease-in-out infinite alternate;}
+.ts-cloud::before,.ts-cloud::after{content:"";position:absolute;border-radius:50%;background:#FFFFFF;}
+.ts-cloud::before{left:16%;bottom:14px;width:42%;aspect-ratio:1;}
+.ts-cloud::after{left:48%;bottom:10px;width:30%;aspect-ratio:1;}
+@keyframes tsDrift{to{translate:44px 0;}}
+.ts-hill{left:-120px;width:calc(100% + 240px);height:220px;border-radius:50% 50% 0 0/120px 120px 0 0;background:linear-gradient(#C3E8A2,#ABDB84);}
+.ts-ground{left:0;width:100%;height:130px;background:repeating-linear-gradient(90deg,transparent 0 150px,rgba(120,90,50,.07) 150px 153px),#F1E7D5;border-top:10px solid #DECDAE;}
+.ts-shop{width:640px;height:470px;background-size:100% 100%;will-change:transform,opacity;}
+.ts-wall{left:22px;top:100px;width:596px;height:370px;background:#FFE7C7;border:6px solid #EDB374;border-bottom:none;border-radius:10px 10px 0 0;}
+.ts-wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:#EFB375;}
+.ts-awn{left:0;top:66px;width:640px;height:60px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,#FF7B6C 0 58.18px,#FFFFFF 58.18px 116.36px);box-shadow:inset 0 -7px 0 rgba(0,0,0,.05);transform-origin:50% 0;}
+.ts-awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;background:radial-gradient(29px 22px at 29.09px 0,#FF7B6C 97%,transparent 100%) 0 0/116.36px 22px repeat-x,radial-gradient(29px 22px at 87.27px 0,#FFFFFF 97%,transparent 100%) 0 0/116.36px 22px repeat-x;filter:drop-shadow(0 4px 0 rgba(0,0,0,.05));}
+.ts-sign{left:170px;top:0;width:300px;height:78px;border-radius:18px;background:linear-gradient(#CF9255,#A3682F);border:6px solid #72451F;box-shadow:0 6px 0 rgba(0,0,0,.12);display:flex !important;align-items:center;justify-content:center;transform-origin:50% 100%;}
+.ts-plate{position:relative !important;min-width:190px;height:56px;border-radius:14px;background:#FFF8E8;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);display:flex !important;align-items:center;justify-content:center;}
+.ts-num{display:inline-flex;font-family:var(--font-hi);font-weight:800;line-height:1.05;color:#012F76;padding:0 12px;border-radius:12px;white-space:nowrap;transition:background .3s,box-shadow .3s;}
+.ts-num i{font-style:normal;display:inline-block;}
+.ts-plate .ts-num{font-size:52px;}
+.ts-num.on{background:#FFE066;box-shadow:0 0 0 5px #FFC93C;}
+.ts-win{left:56px;top:172px;width:528px;height:280px;border:10px solid #A3642F;border-radius:10px;background:linear-gradient(#FFF9EC,#FFEFD4);box-shadow:inset 0 8px 14px rgba(0,0,0,.07);}
+.ts-shelf{position:absolute;left:0;right:0;height:14px;background:#BC7C42;border-bottom:4px solid #8F5629;}
+.ts-shop.ts-art > .ts-wall,.ts-shop.ts-art > .ts-awn,.ts-shop.ts-art > .ts-win{display:none;}
+.ts-shop.ts-art > .ts-sign{background:none;border-color:transparent;box-shadow:none;}
+.ts-toy{position:absolute;z-index:3;transform-origin:50% 100%;visibility:hidden;will-change:transform,opacity;}
+/* a toy is drawn at 46 x 52 (a car 52 x 52) and shown --ts times that, standing on its shelf; each part an <i> (Codex's ts_<kind>.webp in
+   their place once delivered). The size is on the inner box, so the motion (GSAP, on .ts-toy) never meets it */
+.ts-tb{position:absolute;left:0;top:0;width:46px;height:52px;transform:scale(var(--ts,1));transform-origin:0 0;}
+.ts-car .ts-tb{width:52px;}
+.ts-tb > i{position:absolute;display:block;}
+.ts-tb > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.ts-teddy .e1,.ts-teddy .e2{top:2px;width:15px;height:15px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 4px rgba(0,0,0,.1);}
+.ts-teddy .e1{left:6px;}
+.ts-teddy .e2{right:6px;}
+.ts-teddy .hd{left:8px;top:5px;width:30px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 70%,#3B2412 0 2.5px,transparent 3.5px),radial-gradient(9px 7px at 50% 74%,#F3D6AE 96%,transparent 100%),radial-gradient(circle at 33% 42%,#2B1A0C 0 2.5px,transparent 3.5px),radial-gradient(circle at 67% 42%,#2B1A0C 0 2.5px,transparent 3.5px),var(--c);}
+.ts-teddy .bd{left:9px;top:30px;width:28px;height:22px;border-radius:45% 45% 40% 40%;background:radial-gradient(8px 7px at 50% 56%,#F3D6AE 96%,transparent 100%),var(--c);}
+.ts-ball .b{left:2px;bottom:0;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.9) 0 4px,transparent 5px),conic-gradient(from 30deg,var(--c) 0 25%,#FFFFFF 0 50%,var(--c) 0 75%,#FFD54A 0);box-shadow:inset -4px -5px 0 rgba(0,0,0,.14),0 0 0 3px rgba(0,0,0,.12);}
+.ts-block .k{left:3px;bottom:0;width:40px;height:40px;border-radius:8px;background:var(--c);box-shadow:inset 0 0 0 5px rgba(255,255,255,.32),inset 0 -5px 0 rgba(0,0,0,.12),0 0 0 3px rgba(0,0,0,.1);}
+.ts-block .k::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;translate:-50% -50%;background:#FFFFFF;opacity:.92;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+.ts-car .cb{left:0;bottom:8px;width:52px;height:20px;border-radius:9px 12px 6px 6px;background:var(--c);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15);}
+.ts-car .cc{left:11px;bottom:26px;width:28px;height:17px;border-radius:10px 10px 0 0;background:linear-gradient(90deg,#BFE6FF 0 42%,var(--c) 42% 58%,#BFE6FF 58%);border:4px solid var(--c);border-bottom:none;}
+.ts-car .w1,.ts-car .w2{bottom:0;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle,#C9CED6 0 3px,#333A45 4px);}
+.ts-car .w1{left:5px;}
+.ts-car .w2{right:5px;}
+/* the shopping bag, 170 x 190: the toys sold drop into it; its label carries the second number */
+.ts-bag{width:170px;height:190px;z-index:4;transform-origin:50% 100%;visibility:hidden;will-change:transform,opacity;}
+.ts-bag .h{left:45px;top:0;width:80px;height:58px;border:10px solid #8E5A2B;border-bottom:none;border-radius:42px 42px 0 0;}
+.ts-bag .bb{left:0;top:38px;width:170px;height:152px;border-radius:8px 8px 18px 18px;background:linear-gradient(90deg,#D9A262,#E8B878 50%,#D29A58);box-shadow:inset 0 16px 0 #C48848,inset 0 -7px 0 rgba(0,0,0,.08);}
+.ts-bag > img{left:0;top:0;width:100%;height:100%;object-fit:contain;}
+.ts-bag::before{content:"";position:absolute;left:14px;right:14px;bottom:-9px;height:18px;border-radius:50%;background:rgba(90,60,20,.14);z-index:-1;}
+.ts-label{left:20px;top:86px;width:130px;height:72px;border-radius:14px;background:#FFFFFF;display:flex !important;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.1);}
+.ts-label .ts-num{font-size:50px;padding:0 10px;}
+/* "how many are left?" */
+.ts-q{width:104px;height:104px;border-radius:50%;background:#FFFFFF;border:6px solid #FFC93C;display:flex !important;align-items:center;justify-content:center;font-family:var(--font-hi);font-weight:800;font-size:64px;line-height:1;color:#012F76;z-index:5;box-shadow:0 8px 18px rgba(1,47,118,.16);opacity:0;}
+.ts-q.in{animation:tsQ 2.4s ease-in-out infinite;}
+@keyframes tsQ{50%{scale:1.06;}}
+/* a digit on its way from the shop down into its box of the sum */
+.ts-fly{position:absolute;z-index:8;pointer-events:none;font-family:var(--font-hi);font-weight:800;line-height:1.05;color:#012F76;will-change:transform,opacity;}
+@media (prefers-reduced-motion:reduce){ .ts-cloud,.ts-q.in{animation:none !important;} }
+/* (round 39: "in the game part at p6, there is blue fuel box which is matching with the sky/space color and not visually looks good")
+   the cans on P6 (deep space): warm orange with a soft light round them, their number's outline brown to match; Codex's rk_can_space
+   (codex.md) in place of the filtered picture once delivered (.rk-own: the light only). The right can still turns green */
+.rk-warm .rk-can-pic > img:first-child{filter:hue-rotate(178deg) saturate(1.3) brightness(1.08) drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 12px rgba(255,220,150,.8));}
+.rk-warm .rk-can-pic.rk-own > img:first-child{filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 12px rgba(255,220,150,.8));}
+.rk-warm .rk-num{text-shadow:0 3px 0 #8A3A00,2px 0 0 #8A3A00,-2px 0 0 #8A3A00,0 -2px 0 #8A3A00,2px 2px 0 #8A3A00,-2px 2px 0 #8A3A00,2px -2px 0 #8A3A00,-2px -2px 0 #8A3A00;}

@@ -1,7 +1,58 @@
 # codex.md: art for MT03A01_L02_S07
 
 This is the brief for Codex, or any image model, to paint the art for this lesson.
-It matches the build of 2026-12-13 (round 17).
+It matches the build of 2026-12-13 (round 17), plus the round-39 pictures below (2026-12-24; the toy shop's sizes as of round 40).
+
+## Round 39: the toy shop (T1) and the space can (P6), new and optional
+
+**Why.** T1 now opens on its story told as a picture, a toy shop, instead of a line of text. P6's blue fuel cans were hard to see against the blue sky of space. Both are **drawn in CSS for now** (the user: "if u need new assets add it in the codex file, but for now create it using css"). Each picture below replaces its CSS stand-in as soon as it is in `ASSET_SIZES` (see "After adding the files"). Until then the CSS version stays, so any subset works.
+
+**Round 40 changed the toy shop's sizes.** The scene now fills the whole card, so the shop, the bag and the toys are bigger, and the shop holds 18 toys (3 rows of 6) instead of 24. The sun and the two little icons on the sign are gone. The sizes, coordinates and guide pictures below are the round-40 ones.
+
+| # | File (exact path) | File size (px) | Shown at (px) | What it is | Guide picture |
+|---|---|---|---|---|---|
+| 1 | `assets/codex/ts_shop.webp` | 1280 × 940 | 640 × 470 | The toy shop's front: a sign board on top, a red-and-white striped awning with a scalloped edge, a warm wall, and a big wooden-framed window with **two empty shelves** (the third row of toys stands on the window's bottom frame) | `codex_guides/ts_shop_guide.png` |
+| 2 | `assets/codex/ts_bag.webp` | 340 × 380 | 170 × 190 | A paper shopping bag with a rope handle, seen from the front | `codex_guides/ts_bag_guide.png` |
+| 3 | `assets/codex/ts_teddy.webp` | 116 × 130 | 58 × 65 | A small brown teddy bear, sitting, facing us | none: the shape is free |
+| 4 | `assets/codex/ts_ball.webp` | 116 × 130 | 58 × 65 | A beach ball (red, white, yellow), resting at the bottom of the canvas | none |
+| 5 | `assets/codex/ts_block.webp` | 116 × 130 | 58 × 65 | A toy building block, a cube with a star on its face (**no letter or number**), resting at the bottom | none |
+| 6 | `assets/codex/ts_car.webp` | 130 × 130 | 65 × 65 | A little toy car, side view, facing right, wheels at the bottom | none |
+| 7 | `assets/codex/rk_can_space.webp` | 240 × 300 | 120 × 150 | **The same fuel can as `rk_can.webp`**, with a warm orange body (about `#FF8A1F`, darker orange edge). It is used on P6 only. | `codex_guides/rk_can_guide.png` |
+
+All seven have a transparent background.
+
+**What stays drawn by the page** (don't paint these):
+- the sky, clouds, hill and pavement behind the shop;
+- the numbers (on the sign's plate and on the bag's label);
+- the plate and the label themselves;
+- the "?" bubble;
+- every movement: the scene fading in, the shop rising, the awning unrolling, the sign coming down, the toys coming onto the shelves and flying into the bag, the numbers' digits gliding into the sum.
+
+Rules for the shop (see `codex_guides/ts_shop_guide.png`; the coordinates below are in file px):
+- **Keep the stand-in's layout,** because the page puts the toys and the plate on it by these numbers:
+  - the sign board across x 340–940, y 0–156;
+  - the awning across the full width, y about 132–296;
+  - the window's inside (the shelves' space) at x 132–1148, y 364–884.
+- **Where the toys stand:** the two shelves' top faces at y 514 and 698, and the window's bottom edge at y 884 for the third row. Each runs the full width of the window's inside. The page stands 6 toys in each row, centred about 169 px apart from x 217, so keep the shelves empty and their tops level.
+- **The sign:**
+  - keep its middle plain where the page puts the number plate (x 450–830, y 22–134);
+  - write no shop name, letters or numbers on it.
+- The shop's bottom edge stands on the page's pavement: no ground, shadow or sky in the picture.
+
+Rules for the bag (see `codex_guides/ts_bag_guide.png`):
+- Keep its front plain where the page puts the label: x 40–300, y 172–316.
+- The toys drop in at its top opening, about x 170, y 124, so give it an open top.
+
+Rules for the toys:
+- **They stand on a shelf,** so draw each one sitting on the bottom edge of its canvas, centred, filling most of it.
+- They fly into the bag, turning a little, so each must be one whole shape.
+- Cheerful colours, as in the stand-in: the page shows 18 at once on light-cream shelves.
+- No faces on anything but the teddy.
+
+Rules for the space can:
+- Everything as `rk_can.webp` (the outline, the cap, the plain number zone at centre (122, 172), about 156 × 84), only the body is orange.
+- The page writes the number in white with a brown outline, so keep the number zone an even orange.
+- The page adds a soft light around the can. The right answer still turns to `rk_can_ok.webp` (green).
 
 ## The bot stays drawn in code (round 17)
 
@@ -183,7 +234,7 @@ Delivered in round 11 and in use. All of these have a transparent background.
   - the quietest colours of all for the workshop.
 - **No red as a warning colour**: the lesson never uses red for "wrong". The rocket's red nose and fins and the tower's red lattice are fine.
 - **The background must be really transparent** (alpha) in every file except two: no white, checkerboard or coloured backdrop. The workshop and the cover are the only opaque files.
-- No text, letters, numbers, logos, flags or brand marks anywhere.
+- No text, letters, numbers, logos, flags or brand marks anywhere (the shop's sign included).
 - No people or characters. Swiftie, the mascot, is drawn by the page itself.
 - Nothing scary: no fire or explosions. The rocket's flame and the bot's jet flames stay animated in code.
 - Keep each subject inside its canvas, so nothing is cut at the edges. The exceptions run edge to edge: the full-width strips (ground, cloud sea, Earth) and the workshop and cover backdrops.
@@ -231,3 +282,8 @@ Then bump the `?v=` on `app.js` and `style.css` in `index.html` and in `MT03A01_
   - the pad sits under the rocket.
 - **P5:** the cloud sea hides the ground, and the dock sits on top of the clouds.
 - **P6:** the Earth's arc rises from below, and the station sits under the rocket.
+- **P6 (round 39, once `rk_can_space` is in):** the three cans are orange with the number readable, and the right one still turns green.
+- **T1 (round 39, once any `ts_*` file is in):**
+  - the shop's picture fills its place, the sign's plate sits on the plain middle of the board, and the 286 is readable on it;
+  - the toys stand on the two shelves and the window's bottom edge, not floating and not sunk into them;
+  - the toys sold vanish into the bag's top, and 152 sits on the bag's label.
