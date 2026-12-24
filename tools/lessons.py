@@ -54,6 +54,10 @@ vo("vo_pt_guided", "बहुत बढ़िया! अब हम साथ म
 vo("vo_pt_practice", "वाह! अब आपकी बारी।")
 CEL_VO = vo("vo_cel", "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!")                                         # (user 2026-12-14: one of the QA checklist's standard end lines; was the deck's «शाबाश! आपने कर दिखाया।», page 16)
 WR1 = vo("vo_vs_wr1", "बचे हुए ब्लॉक्स दोबारा गिनिए।")                     # pages 6-12, the 1st wrong try
+# (round 46: the SME's WA1 lines for P1-P3's keypad, one per column - the column of the digit asked)
+WA1 = {"o": vo("vo_wa1_o", "ध्यान से देखिए, कितनी इकाइयाँ बची हैं?"),
+       "t": vo("vo_wa1_t", "ध्यान से देखिए, कितनी दहाइयाँ बची हैं?"),
+       "h": vo("vo_wa1_h", "ध्यान से देखिए, कितने सैकड़े बचे हैं?")}
 WR3_DIGIT = vo("vo_vs_wr3_digit", "सही अंक यह है।")                       # pages 9-12, the 3rd wrong try (one digit)
 # (round 45, point 5: "in game, 2nd wrong attempt me no vo should play") vo_vs_think «फिर से सोचिए।» (WA2 on P4-P6) is gone
 # (vo_source/replaced_r45/)
@@ -123,12 +127,13 @@ slides.append({
         "tap_o": vo("vo_t2_tap_t", "तो एक दहाई पर टैप करके उसे इकाइयों में बदलिए।"),
         "opened_o": "vo_g2_opened_o",
         "now_o": vo("vo_t2_now_o", "अब यहाँ बारह इकाइयाँ हो गईं।"),
-        "rm_o": vo("vo_t2_rm_o", "अब इनमें से छह इकाइयाँ हटाते हैं।"),
+        # (round 46: the SME's new take - the child takes the ones away, so «… हटाइए»)
+        "rm_o": vo("vo_t2_rm_o", "अब आप इनमें से छह इकाइयाँ हटाइए।"),
         "left_o": vo("vo_t2_left_o", "बचीं छह इकाइयाँ।"),
-        "rm_t": vo("vo_t2_rm_t", "अब आप छह में से दो दहाइयाँ हटाइए।"),      # (round 20, point 6 - CHANGES.md R2: 7 - 1 = 6 tens)
+        "rm_t": vo("vo_t2_rm_t", "अब छह में से दो दहाइयाँ हटाइए।"),      # (round 20, point 6 - CHANGES.md R2: 7 - 1 = 6 tens)
         "rm_h": vo("vo_t2_rm_h", "तीन में से दो सैकड़े हटाइए।"),
         "total": vo("vo_t2_total", "तीन सौ बाहत्तर में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, चार दहाइयाँ और छह इकाइयाँ, यानी एक सौ छियालीस।"),
-        "rule": vo("vo_t2_rule", "जब ऊपर कम हों, तो बगल वाले से एक लाकर तोड़ते हैं।"), **MAKE},
+        "rule": vo("vo_t2_rule", "जब ऊपर कम हों, तो बगल वाले से एक लेते हैं।"), **MAKE},   # (round 46: the SME's new take)
     # (round 3, point 2: "when it says jab upper kam ho … highlight the number") ऊपर 2 < नीचे 6 (amber); the दहाई that gave one
     # (7 -> 6) and its column; the ones it became (12) and their column
     # (round 21, row 1: "Highlight missing hain. When VO plays: पहले तीन सैकड़े, फिर सात दहाइयाँ और दो इकाइयाँ रखिए।") each place's
@@ -136,8 +141,8 @@ slides.append({
     "lit": {"intro": [["तीन सौ बाहत्तर", "a"]], "built": [["तीन सौ बाहत्तर", "a"]],
             "build": [["तीन सैकड़े", "a.h"], ["तीन सैकड़े", "col.h"], ["सात दहाइयाँ", "a.t"], ["सात दहाइयाँ", "col.t"],
                       ["दो इकाइयाँ", "a.o"], ["दो इकाइयाँ", "col.o"]],
-            "rule": [["जब ऊपर कम हों", "a.o.old!"], ["जब ऊपर कम हों", "b.o!"], ["बगल वाले से एक लाकर", "a.t"],
-                     ["बगल वाले से एक लाकर", "col.t"], ["तोड़ते हैं", "a.o"], ["तोड़ते हैं", "col.o"]]},
+            "rule": [["जब ऊपर कम हों", "a.o.old!"], ["जब ऊपर कम हों", "b.o!"], ["बगल वाले से एक", "a.t"],
+                     ["बगल वाले से एक", "col.t"], ["लेते हैं", "a.o"], ["लेते हैं", "col.o"]]},
     # (round 20, point 6: "Remove the counting VO while subtracting" · "Only the required blocks are tappable")
     # (round 37, point 3: "… and user will tap on ones blocks to remove") hand: [] - the child takes the ones away too
     # (round 38: "user should be able to remove any blocks not specific one also all blocks should have pulse not specific") no
@@ -245,7 +250,7 @@ def left_line(k, n):
 
 def practice(sid, a, b, tint, au, extra=None, lit=None):
     R = split3(a - b)
-    au = dict(au, wr1=WR1, wr3=WR3_DIGIT, **{"ask_" + k: c for k, c in ASK_COL.items()})
+    au = dict(au, wr3=WR3_DIGIT, **{"ask_" + k: c for k, c in ASK_COL.items()}, **{"wr1_" + k: c for k, c in WA1.items()})
     for k in "hto":
         au["wr2_" + k] = vo(f"vo_{sid.lower()}_wr2_{k}", left_line(k, R[k]))
     if "correct_late" not in au:
@@ -298,8 +303,14 @@ def mental(sid, a, b, ask, opts, au, stage):
     if "correct_late" not in au:
         late(au["correct"]); au["correct_late"] = au["correct"] + "_late"
     assert split3(a - b)[ask] in opts, sid
+    # (round 46: "in p4 to p6, when VO says «...lekin ek ank chuta hi..» then highlight the missing block with sync of VO") the "?"
+    # box lights as the line comes to it and stays lit to the line's end: «एक अंक छूटा हुआ है …» (P4); P5 / P6's line does not say
+    # it, so from «सही अंक …»
+    t = VO[au["prompt"]]; i = t.find("एक अंक छूटा")
+    i = i if i >= 0 else t.find("सही अंक")
+    lit = {"prompt": [[t[i:].rstrip(), "q." + ask]]} if i >= 0 else {}
     return {"id": sid, "phase": "practice", "eis": "symbolic", "type": "HTO_ROCKET", "prompt_hi": "सही संख्या वाला ईंधन का डिब्बा चुनिए।",
-            "audio": au, "data": {"a": a, "b": b, "ask": ask, "options": opts, "stage": stage, "of": 3, "bg": "space"}}
+            "audio": au, "data": {"a": a, "b": b, "ask": ask, "options": opts, "stage": stage, "of": 3, "bg": "space"}, "lit": lit}
 
 # (round 37) the three column-by-column h2 lines (round 20) are gone: WA2 is «फिर से सोचिए।» with the "?" column's borrowing shown
 slides.append(mental("P4", 832, 371, "h", [5, 4, 3], {
@@ -311,14 +322,12 @@ slides.append(mental("P4", 832, 371, "h", [5, 4, 3], {
 slides.append(mental("P5", 897, 230, "o", [0, 1, 7], {
     "prompt": vo("vo_p5_prompt", "घटाइए और सही अंक चुनिए।"),
     "reveal": vo("vo_p5_reveal", "सही अंक सात है।"),
-    "correct": vo("vo_vs_correct_m", "शाबाश! आपने सही संख्या चुन लिया।"),
-    "correct_late": vo("vo_p5_correct_late", "आपने सही संख्या चुन लिया।")}, 2))   # (D4)
+    # (round 46: "P5/P6: शाबाश! आपने सही अंक चुन लिया। (after WA: आपने सही अंक चुन लिया।)") P4's two clips - the same words
+    "correct": "vo_p4_correct", "correct_late": "vo_p4_correct_late"}, 2))
 slides.append(mental("P6", 723, 458, "t", [3, 6, 7], {
     "prompt": vo("vo_p6_prompt", "घटाइए और सही अंक चुनिए।"),
     "reveal": vo("vo_p6_reveal", "सही अंक छह है।"),
-    "correct": vo("vo_p6_correct", "शाबाश! आपने सही संख्या चुन लिया।"),
-    # (round 45) the SME's late line ends «चुन ली», its first-try twin «चुन लिया» - as recorded
-    "correct_late": vo("vo_p6_correct_late", "आपने सही संख्या चुन ली।"),
+    "correct": "vo_p4_correct", "correct_late": "vo_p4_correct_late",   # (round 46, as P5)
     "launch": vo("vo_p6_launch", "वाह! हम अंतरिक्ष में पहुँच गए!")}, 3))   # (round 3, point 10: said once it arrives; no moon)
 
 # ======== deck page 16 - the end ========
@@ -533,6 +542,8 @@ for s in slides:
         for k in "hto":
             if "wr2_" + k in au:
                 cues["wr2_" + k] = places(au["wr2_" + k])
+            if "wr1_" + k in au:                                     # (round 46: the column beats as its name is said)
+                cues["wr1_" + k] = places(au["wr1_" + k])
     if s["type"] == "HTO_VFIX":
         cues["wr2"] = places(au["wr2"])
     # (round 37: the rocket pages' h2 lines are gone - WA2 is «फिर से सोचिए।»)

@@ -1,3 +1,69 @@
+# MT03A01_L02_S07 — round 46: the SME's T2 and WA1 clips, P5/P6's «सही अंक» line, the "?" lit on the game pages (2026-12-24)
+
+Source: the user's message of 2026-12-24 (after round 45), with 6 new SME recordings dropped into `assets/voiceover/`. File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit f23609e (round 45). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r45/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T2 | "vo_t2_rm_o	अब इनमें से छह इकाइयाँ हटाते हैं।" | ✅ ⚑ | The new recording is in (3.16 s). It says «अब **आप** इनमें से छह इकाइयाँ **हटाइए**।» (offline transcript: "अब आप इन में से 6 इकाईयां हटाईए"), not the typed «… हटाते हैं।». The card text follows the recording, since the shown text must match the VO and the child does take the ones away here (round 37). The ones still light as «छह» is said (`ab_rm_o`). T2 autoplayed to its → in 49 s with 0 errors (`r45/t2run`). |
+| 2 | T2 | "vo_t2_rule: sharing VO" | ✅ | The new recording is in (3.45 s): «जब ऊपर कम हों, तो बगल वाले से एक लेते हैं।» (was «… एक लाकर तोड़ते हैं।»). Its lights follow the new words: «जब ऊपर कम हों» the 2 and 6 amber; «बगल वाले से एक» the tens digit and column; «लेते हैं» the ones digit and column (`lit_rule`, within ~0.3 s of the clip's words). It played in the T2 run (`r45/t2run/14_vo_t2_rule.png`). |
+| 3 | P1–P3 | "P1/P2/P3: WA1: sharing…VOs" | ✅ | The keypad's 1st wrong digit now plays the column's own line, with that column's blocks beating as its name is said:<br>• `vo_wa1_o` «ध्यान से देखिए, कितनी इकाइयाँ बची हैं?»<br>• `vo_wa1_t` «ध्यान से देखिए, कितनी दहाइयाँ बची हैं?»<br>• `vo_wa1_h` «ध्यान से देखिए, कितने सैकड़े बचे हैं?»<br>It was «बचे हुए ब्लॉक्स दोबारा गिनिए।» for every column. Probe `r45/p1w`: wrong digits in the ones, tens and hundreds played `vo_wa1_o`, `vo_wa1_t` and `vo_wa1_h`. 0 errors. |
+| 4 | P5, P6 | "P5/P6: शाबाश! अपने सही अंक चुन लिया।  (after WA: अपने सही अंक चुन लिया।)" | ✅ | P5 and P6 now use P4's two clips, which say exactly these words: `vo_p4_correct` «शाबाश! आपने सही अंक चुन लिया।» and `vo_p4_correct_late` «आपने सही अंक चुन लिया।» («अपने» read as «आपने», as recorded). Probe `r45/qlit.py`: P5 first try played `vo_p4_correct`; P6 after a wrong can played `vo_p4_correct_late`. The «सही संख्या चुन लिया» clips are gone. |
+| 5 | P4–P6 | "also in p4 to p6, when VO says "...lekin ek ank chuta hi.." then highglight the missing block with sync of VO" | ✅ | The "?" box turns yellow (dashed edge kept) and gently pulses from the moment the line says it until the line ends. Probe `r45/qlit.py`:<br>• **P4:** lit at 3.63 s of the prompt, as «एक अंक छूटा हुआ है» starts (the clip's pause before «लेकिन» ends at 3.35 s); off at its end (6.53 s);<br>• **P5 / P6:** their line is «घटाइए और सही अंक चुनिए।», with no «छूटा», so it lights at «सही अंक» (1.18 s / 1.17 s) to the end.<br>Shot: `r45/q4/lit.png`. It lights again when the speaker replays the line. |
+
+## How I read the points (correct any)
+- **1:** the typed text matches the old clip, and the shared file is a new take with different words. I took the recording as the SME's latest and set the text to it (so shown = spoken). If «हटाते हैं» is really wanted, the SME needs to re-record it.
+- **3:** "WA1" is the 1st wrong digit on the keypad (P1–P3). The three files are one per column, so each column plays its own.
+- **4:** P4 already has these exact words recorded by the SME, so P5 and P6 use those clips; no new recording was needed.
+- **5:** the "missing block" is the "?" box in the answer row. On P5/P6 the line never says «छूटा», so the nearest words that point at it, «सही अंक», start the light.
+
+## Decisions (round 46)
+- **Transcription:** the 6 files were transcribed offline (ffmpeg whisper, large-v3-turbo), as in round 45.
+- **Processing:** `tools/build_vo.py --from vo_source/sme_r46`, the round-21 recipe (Ogg/Opus 48 kHz mono, −18.5 LUFS).
+- **Sources:**
+  - the 6 mp3s were moved out of `assets/voiceover/` to `vo_source/sme_r46/`, byte-checked;
+  - the 3 replaced oggs and the 4 dropped P5/P6 clips are in `vo_source/replaced_r46/`.
+- **Highlight:** `lit_prompt` on P4–P6, from the phrase to the line's end, on the target `q.<ask>`. CSS `.pv-qd.pvs-lit` adds a 0.9 s scale pulse, with no pulse under reduced motion.
+- **WA1:** role `wr1_<column>`, with `wr1_<k>` cues from the place word. G1–G3 keep `vo_vs_wr1`.
+- **Cache:** `20261224r46` in both HTML files.
+
+## Card diff (round 46)
+- **Row 1:** T2's `vo_t2_rm_o` text; `ab_rm_o` recomputed.
+- **Row 2:** `vo_t2_rule` text; `lit_rule` phrases and times.
+- **Row 3:** P1–P3 `audio.wr1` → `wr1_o` / `wr1_t` / `wr1_h`; `cues.wr1_*`; 3 new clips.
+- **Row 4:** P5/P6 `audio.correct` / `correct_late` → `vo_p4_correct` / `vo_p4_correct_late`; `vo_vs_correct_m`, `vo_p5_correct_late`, `vo_p6_correct` and `vo_p6_correct_late` gone.
+- **Row 5:** P4–P6 `cues.lit_prompt`.
+- New `audio_last` values for the new clips.
+
+**Changed beyond the points:**
+- **`vo_t2_rm_t`:** a new take was in the same drop, though not mentioned. It says «अब छह में से दो दहाइयाँ हटाइए।» (no «आप» now), so it went in and the text follows it; `ab_rm_t` recomputed.
+- **Generated files:** manifest regenerated (145 clips, all RECORDED); `ASSET_SIZES` regenerated (248 files).
+
+## EAR-CHECK (round 46)
+All 6 are the SME's recordings; texts are from the offline transcript. Worth a listen:
+- `vo_wa1_h`: the transcript heard «कितनी सैक्डे बचे हैं»; the text says «कितने सैकड़े बचे हैं?».
+- `vo_t2_rm_o`: «हटाइए» vs the typed «हटाते हैं».
+- `vo_t2_rule`, `vo_t2_rm_t`, `vo_wa1_o`, `vo_wa1_t`.
+
+## Verification (round 46)
+- **Probes:**
+  - `r45/qlit.py`: P4 / P5 / P6 lit times against the prompt clip, plus the correct clip played;
+  - `r45/rule.py` + `r45/p1w.json`: P1's WA1 in every column;
+  - `r31/tcol.py`: T2 autoplay to its →.
+  All 0 errors.
+- **Clip timing:** `silencedetect` on `vo_p4_prompt`, `vo_p5_prompt`, `vo_p6_prompt` and `vo_t2_rule` against the cue times.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "145 VO lines · 0 not on disk yet".
+- **Limits:** headless Chrome, muted; no one has heard the new clips in place.
+
+## Observations: noticed, NOT changed
+- **G1–G3's 1st wrong try** still says «बचे हुए ब्लॉक्स दोबारा गिनिए।» (`vo_vs_wr1`); only P1–P3 were asked.
+- **P4–P6 picture:** P5/P6 now say «सही अंक» like P4, which settles round 45's «अंक / संख्या» note and its «चुन लिया» gender slip for these pages.
+
 # MT03A01_L02_S07 — round 45: SME feedback (chalk cover, the SME's new VOs, T1 story1 + a full shop, any-block rule, game help) (2026-12-24)
 
 Source: the user's message of 2026-12-24 ("SME game me few more feedbacks", points 1–4 and a second 4), plus the user's six answers about the block rule. File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit 9ede721 (rounds 32–44). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Shots and probes are in the session scratchpad, `r45/…`.

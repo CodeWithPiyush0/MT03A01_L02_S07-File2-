@@ -5225,11 +5225,8 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_p4_game.ogg": 32067,
   "assets/voiceover/vo_p4_prompt.ogg": 25559,
   "assets/voiceover/vo_p4_reveal.ogg": 7929,
-  "assets/voiceover/vo_p5_correct_late.ogg": 9339,
   "assets/voiceover/vo_p5_prompt.ogg": 10828,
   "assets/voiceover/vo_p5_reveal.ogg": 7946,
-  "assets/voiceover/vo_p6_correct.ogg": 13703,
-  "assets/voiceover/vo_p6_correct_late.ogg": 7871,
   "assets/voiceover/vo_p6_launch.ogg": 11101,
   "assets/voiceover/vo_p6_prompt.ogg": 10756,
   "assets/voiceover/vo_p6_reveal.ogg": 8418,
@@ -5259,9 +5256,9 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_t2_left_o.ogg": 7941,
   "assets/voiceover/vo_t2_now_o.ogg": 10127,
   "assets/voiceover/vo_t2_rm_h.ogg": 11037,
-  "assets/voiceover/vo_t2_rm_o.ogg": 10420,
-  "assets/voiceover/vo_t2_rm_t.ogg": 15387,
-  "assets/voiceover/vo_t2_rule.ogg": 16188,
+  "assets/voiceover/vo_t2_rm_o.ogg": 12485,
+  "assets/voiceover/vo_t2_rm_t.ogg": 12398,
+  "assets/voiceover/vo_t2_rule.ogg": 12888,
   "assets/voiceover/vo_t2_sub.ogg": 15938,
   "assets/voiceover/vo_t2_tap_t.ogg": 14567,
   "assets/voiceover/vo_t2_task.ogg": 25679,
@@ -5283,11 +5280,13 @@ const ASSET_SIZES = {
   "assets/voiceover/vo_t3_task.ogg": 21708,
   "assets/voiceover/vo_t3_total.ogg": 39581,
   "assets/voiceover/vo_vs_ask.ogg": 11638,
-  "assets/voiceover/vo_vs_correct_m.ogg": 13398,
   "assets/voiceover/vo_vs_go_h.ogg": 6785,
   "assets/voiceover/vo_vs_go_t.ogg": 8258,
   "assets/voiceover/vo_vs_wr1.ogg": 10493,
-  "assets/voiceover/vo_vs_wr3_digit.ogg": 7903
+  "assets/voiceover/vo_vs_wr3_digit.ogg": 7903,
+  "assets/voiceover/vo_wa1_h.ogg": 12035,
+  "assets/voiceover/vo_wa1_o.ogg": 12004,
+  "assets/voiceover/vo_wa1_t.ogg": 12485
 };
 /* @asset-sizes:end */
 /* (round 12, point 1) a Codex picture once it ships (listed in ASSET_SIZES - codex.md), else null: the drawn stand-in stays */
@@ -10399,7 +10398,9 @@ PVModules.HTO_VSUB = {
              that kid focus where he need to make correct") from the wrong tap its column lights - what is left of it pulses, its head
              word glows - and stays lit (T.active: a line's replay lights it again) until the right digit is in (close) */
           I.busy = true; tries++; W.flash(k, dg); T.active = k; T.light(k, true); await miss();
-          if(tries === 1) await cue("wr1", [[.2, ()=> T.beat(k, k === "o" ? 70 : 100)]]);
+          /* (round 46: "P1/P2/P3: WA1") the column's own line - «ध्यान से देखिए, कितनी इकाइयाँ बची हैं?» - its blocks beat as it names them */
+          const r1 = C.has("wr1_" + k) ? "wr1_" + k : "wr1";
+          if(tries === 1) await cue(r1, [[r1 === "wr1" ? .2 : at(r1, KINDS.indexOf(k), .2), ()=> T.beat(k, k === "o" ? 70 : 100)]]);
           else if(tries === 2) await cue("wr2_" + k, [[at("wr2_" + k, KINDS.indexOf(k), .25), ()=>{ T.light(k, true); T.beat(k, k === "o" ? 70 : 100); }]]);
           else { pad.only(want); await cue("wr3", [[.3, ()=> K.repulse(pad.keys[want])]]); }
           setSwMood("point"); I.busy = false; W.cur(k, true); I.arm(); })()));

@@ -12,7 +12,7 @@
      request, so without this the very first paint is unstyled. This inline rule
      lands the loader's own colour on the first frame. -->
 <style>html,body{background:#FFFFFF;margin:0;}</style>
-<link rel="stylesheet" href="style.css?v=20261224r45b">
+<link rel="stylesheet" href="style.css?v=20261224r46">
 <!-- [loading] the landing's own files start downloading with the page, alongside style.css - not only once app.js has
      arrived and asked for them (the boot loader waits for exactly these: app.js Assets, CRIT). http(s) only: on
      file:// a preload of a fetch() fails, and local files need no head start. -->
@@ -282,11 +282,8 @@
    "vo_p4_game": "assets/voiceover/vo_p4_game.ogg",
    "vo_p4_prompt": "assets/voiceover/vo_p4_prompt.ogg",
    "vo_p4_reveal": "assets/voiceover/vo_p4_reveal.ogg",
-   "vo_p5_correct_late": "assets/voiceover/vo_p5_correct_late.ogg",
    "vo_p5_prompt": "assets/voiceover/vo_p5_prompt.ogg",
    "vo_p5_reveal": "assets/voiceover/vo_p5_reveal.ogg",
-   "vo_p6_correct": "assets/voiceover/vo_p6_correct.ogg",
-   "vo_p6_correct_late": "assets/voiceover/vo_p6_correct_late.ogg",
    "vo_p6_launch": "assets/voiceover/vo_p6_launch.ogg",
    "vo_p6_prompt": "assets/voiceover/vo_p6_prompt.ogg",
    "vo_p6_reveal": "assets/voiceover/vo_p6_reveal.ogg",
@@ -340,11 +337,13 @@
    "vo_t3_task": "assets/voiceover/vo_t3_task.ogg",
    "vo_t3_total": "assets/voiceover/vo_t3_total.ogg",
    "vo_vs_ask": "assets/voiceover/vo_vs_ask.ogg",
-   "vo_vs_correct_m": "assets/voiceover/vo_vs_correct_m.ogg",
    "vo_vs_go_h": "assets/voiceover/vo_vs_go_h.ogg",
    "vo_vs_go_t": "assets/voiceover/vo_vs_go_t.ogg",
    "vo_vs_wr1": "assets/voiceover/vo_vs_wr1.ogg",
-   "vo_vs_wr3_digit": "assets/voiceover/vo_vs_wr3_digit.ogg"
+   "vo_vs_wr3_digit": "assets/voiceover/vo_vs_wr3_digit.ogg",
+   "vo_wa1_h": "assets/voiceover/vo_wa1_h.ogg",
+   "vo_wa1_o": "assets/voiceover/vo_wa1_o.ogg",
+   "vo_wa1_t": "assets/voiceover/vo_wa1_t.ogg"
   },
   "audio_text": {
    "vo_ask_h": "कितने सैकड़े बचे? सही अंक पर टैप कीजिए।",
@@ -430,11 +429,8 @@
    "vo_p4_game": "आइए, स्विफ्टी के साथ अंतरिक्ष की सैर पर चलें! हर सही उत्तर से रॉकेट में ईंधन भरेगा, और रॉकेट उड़ता रहेगा।",
    "vo_p4_prompt": "आठ सौ बत्तीस में से तीन सौ इकहत्तर घटाया है, लेकिन एक अंक छूटा हुआ है। सही अंक चुनिए।",
    "vo_p4_reveal": "सही अंक चार है।",
-   "vo_p5_correct_late": "आपने सही संख्या चुन लिया।",
    "vo_p5_prompt": "घटाइए और सही अंक चुनिए।",
    "vo_p5_reveal": "सही अंक सात है।",
-   "vo_p6_correct": "शाबाश! आपने सही संख्या चुन लिया।",
-   "vo_p6_correct_late": "आपने सही संख्या चुन ली।",
    "vo_p6_launch": "वाह! हम अंतरिक्ष में पहुँच गए!",
    "vo_p6_prompt": "घटाइए और सही अंक चुनिए।",
    "vo_p6_reveal": "सही अंक छह है।",
@@ -464,9 +460,9 @@
    "vo_t2_left_o": "बचीं छह इकाइयाँ।",
    "vo_t2_now_o": "अब यहाँ बारह इकाइयाँ हो गईं।",
    "vo_t2_rm_h": "तीन में से दो सैकड़े हटाइए।",
-   "vo_t2_rm_o": "अब इनमें से छह इकाइयाँ हटाते हैं।",
-   "vo_t2_rm_t": "अब आप छह में से दो दहाइयाँ हटाइए।",
-   "vo_t2_rule": "जब ऊपर कम हों, तो बगल वाले से एक लाकर तोड़ते हैं।",
+   "vo_t2_rm_o": "अब आप इनमें से छह इकाइयाँ हटाइए।",
+   "vo_t2_rm_t": "अब छह में से दो दहाइयाँ हटाइए।",
+   "vo_t2_rule": "जब ऊपर कम हों, तो बगल वाले से एक लेते हैं।",
    "vo_t2_sub": "अब तीन सौ बाहत्तर में से दो सौ छब्बीस घटाते हैं।",
    "vo_t2_tap_t": "तो एक दहाई पर टैप करके उसे इकाइयों में बदलिए।",
    "vo_t2_task": "अब तीन सौ बाहत्तर में से दो सौ छब्बीस घटाना है। आइए, इसे घटाना सीखते हैं।",
@@ -488,11 +484,13 @@
    "vo_t3_task": "चार सौ उनतालीस में से एक सौ छियासठ घटाना है। इसे घटाते हैं।",
    "vo_t3_total": "चार सौ उनतालीस में से एक सौ छियासठ घटाने पर दो सैकड़े, सात दहाइयाँ और तीन इकाइयाँ बचीं। यानी दो सौ तिहत्तर।",
    "vo_vs_ask": "अब कितने बचे? सही संख्या चुनिए।",
-   "vo_vs_correct_m": "शाबाश! आपने सही संख्या चुन लिया।",
    "vo_vs_go_h": "अब सैकड़े घटाइए।",
    "vo_vs_go_t": "अब दहाइयाँ घटाइए।",
    "vo_vs_wr1": "बचे हुए ब्लॉक्स दोबारा गिनिए।",
-   "vo_vs_wr3_digit": "सही अंक यह है।"
+   "vo_vs_wr3_digit": "सही अंक यह है।",
+   "vo_wa1_h": "ध्यान से देखिए, कितने सैकड़े बचे हैं?",
+   "vo_wa1_o": "ध्यान से देखिए, कितनी इकाइयाँ बची हैं?",
+   "vo_wa1_t": "ध्यान से देखिए, कितनी दहाइयाँ बची हैं?"
   },
   "audio_last": {
    "vo_ask_h": 1.76,
@@ -528,8 +526,7 @@
    "vo_t3_rm_o": 2.41,
    "vo_t3_task": 4.37,
    "vo_t3_total": 7.85,
-   "vo_vs_ask": 1.72,
-   "vo_vs_correct_m": 1.32
+   "vo_vs_ask": 1.72
   }
  },
  "slides": [
@@ -754,16 +751,16 @@
       0.457
      ],
      "ab_rm_o": [
-      0.167,
-      0.372,
+      0.234,
+      0.451,
       "o",
-      0.6
+      0.693
      ],
      "ab_rm_t": [
-      0.218,
-      0.465,
+      0.164,
+      0.423,
       "t",
-      0.713
+      0.682
      ],
      "ab_rm_h": [
       0.096,
@@ -825,33 +822,33 @@
      ],
      "lit_rule": [
       [
-       0.065,
-       0.282,
+       0.081,
+       0.322,
        "a.o.old!"
       ],
       [
-       0.065,
-       0.282,
+       0.081,
+       0.322,
        "b.o!"
       ],
       [
-       0.382,
-       0.699,
+       0.433,
+       0.692,
        "a.t"
       ],
       [
-       0.382,
-       0.699,
+       0.433,
+       0.692,
        "col.t"
       ],
       [
-       0.716,
-       0.883,
+       0.711,
+       0.859,
        "a.o"
       ],
       [
-       0.716,
-       0.883,
+       0.711,
+       0.859,
        "col.o"
       ]
      ],
@@ -1376,11 +1373,13 @@
     "go_t": "vo_vs_go_t",
     "go_h": "vo_vs_go_h",
     "correct": "vo_p1_correct",
-    "wr1": "vo_vs_wr1",
     "wr3": "vo_vs_wr3_digit",
     "ask_o": "vo_ask_o",
     "ask_t": "vo_ask_t",
     "ask_h": "vo_ask_h",
+    "wr1_o": "vo_wa1_o",
+    "wr1_t": "vo_wa1_t",
+    "wr1_h": "vo_wa1_h",
     "wr2_h": "vo_p1_wr2_h",
     "wr2_t": "vo_p1_wr2_t",
     "wr2_o": "vo_p1_wr2_o",
@@ -1427,15 +1426,30 @@
       null,
       null
      ],
+     "wr1_h": [
+      0.436,
+      null,
+      null
+     ],
      "wr2_t": [
       null,
       0.254,
+      null
+     ],
+     "wr1_t": [
+      null,
+      0.427,
       null
      ],
      "wr2_o": [
       null,
       null,
       0.258
+     ],
+     "wr1_o": [
+      null,
+      null,
+      0.427
      ]
     }
    }
@@ -1453,11 +1467,13 @@
     "zero_h": "vo_p2_zero_h",
     "correct": "vo_p2_correct",
     "correct_late": "vo_p2_correct_late",
-    "wr1": "vo_vs_wr1",
     "wr3": "vo_vs_wr3_digit",
     "ask_o": "vo_ask_o",
     "ask_t": "vo_ask_t",
     "ask_h": "vo_ask_h",
+    "wr1_o": "vo_wa1_o",
+    "wr1_t": "vo_wa1_t",
+    "wr1_h": "vo_wa1_h",
     "wr2_h": "vo_p2_wr2_h",
     "wr2_t": "vo_p2_wr2_t",
     "wr2_o": "vo_p2_wr2_o"
@@ -1509,15 +1525,30 @@
       null,
       null
      ],
+     "wr1_h": [
+      0.436,
+      null,
+      null
+     ],
      "wr2_t": [
       null,
       0.258,
+      null
+     ],
+     "wr1_t": [
+      null,
+      0.427,
       null
      ],
      "wr2_o": [
       null,
       null,
       0.292
+     ],
+     "wr1_o": [
+      null,
+      null,
+      0.427
      ]
     }
    }
@@ -1536,11 +1567,13 @@
     "go_h": "vo_p3_go_h",
     "correct": "vo_p3_correct",
     "correct_late": "vo_p3_correct_late",
-    "wr1": "vo_vs_wr1",
     "wr3": "vo_vs_wr3_digit",
     "ask_o": "vo_ask_o",
     "ask_t": "vo_ask_t",
     "ask_h": "vo_ask_h",
+    "wr1_o": "vo_wa1_o",
+    "wr1_t": "vo_wa1_t",
+    "wr1_h": "vo_wa1_h",
     "wr2_h": "vo_p3_wr2_h",
     "wr2_t": "vo_p3_wr2_t",
     "wr2_o": "vo_p3_wr2_o"
@@ -1598,15 +1631,30 @@
       null,
       null
      ],
+     "wr1_h": [
+      0.436,
+      null,
+      null
+     ],
      "wr2_t": [
       null,
       0.246,
+      null
+     ],
+     "wr1_t": [
+      null,
+      0.427,
       null
      ],
      "wr2_o": [
       null,
       null,
       0.243
+     ],
+     "wr1_o": [
+      null,
+      null,
+      0.427
      ]
     }
    }
@@ -1642,6 +1690,13 @@
       0.235,
       "n",
       0.37
+     ],
+     "lit_prompt": [
+      [
+       0.543,
+       0.945,
+       "q.h"
+      ]
      ]
     }
    }
@@ -1655,8 +1710,8 @@
    "audio": {
     "prompt": "vo_p5_prompt",
     "reveal": "vo_p5_reveal",
-    "correct": "vo_vs_correct_m",
-    "correct_late": "vo_p5_correct_late"
+    "correct": "vo_p4_correct",
+    "correct_late": "vo_p4_correct_late"
    },
    "data": {
     "a": 897,
@@ -1670,7 +1725,15 @@
     "stage": 2,
     "of": 3,
     "bg": "space",
-    "cues": {}
+    "cues": {
+     "lit_prompt": [
+      [
+       0.389,
+       0.875,
+       "q.o"
+      ]
+     ]
+    }
    }
   },
   {
@@ -1682,8 +1745,8 @@
    "audio": {
     "prompt": "vo_p6_prompt",
     "reveal": "vo_p6_reveal",
-    "correct": "vo_p6_correct",
-    "correct_late": "vo_p6_correct_late",
+    "correct": "vo_p4_correct",
+    "correct_late": "vo_p4_correct_late",
     "launch": "vo_p6_launch"
    },
    "data": {
@@ -1698,7 +1761,15 @@
     "stage": 3,
     "of": 3,
     "bg": "space",
-    "cues": {}
+    "cues": {
+     "lit_prompt": [
+      [
+       0.389,
+       0.876,
+       "q.t"
+      ]
+     ]
+    }
    }
   },
   {
@@ -1835,6 +1906,6 @@
 <script src="assets/game/factory-speech-cues.js?v=20261211c"></script>
 <script src="assets/swifty/sheets.js?v=20261214original2d"></script>
 <script src="swifty-sprites.js?v=20261213c"></script>
-<script src="app.js?v=20261224r45b"></script>
+<script src="app.js?v=20261224r46"></script>
 </body>
 </html>
