@@ -1,3 +1,99 @@
+# MT03A01_L02_S07 — round 48: install the reviewed picture-book shop art (2026-12-30)
+
+Source: user, "now add these images in the file". File2 only. Nothing staged, committed or pushed.
+
+## Checklist
+
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 toy-shop story | "now add these images in the file" | ✅ | Installed the six reviewed WebPs: shop, bag, teddy, ball, block and car. All six active files match the reviewed copies byte for byte; dimensions and transparency verified in `output/shop-install-r48/assets.json`. Actual-scene screenshots: `output/shop-install-r48/local-index.html-stocked.png` and `local-index.html-sold.png`. |
+
+## How I read the point
+
+Install the six candidates from `output/imagegen/toy-shop-review-20261230/` in the existing scene. The user approved these images after requesting a more interesting, uncluttered illustrated style and an evenly coloured bag front.
+
+## Decisions
+
+- Replaced only the six `assets/codex/ts_*.webp` files already referenced by the scene. Runtime canvases remain 1280×940, 340×380, 116×130 (three toys), and 130×130 (car). Shop remains displayed at 640×470 stage px. No new art generation or layout changes.
+- Preserved previous artwork in `_archive_v1/shop_art_before_20261230r48/`; verified backup hashes before replacement. `output/shop-install-r48/installed.json` records old/new hashes. To undo the artwork replacement, restore those six files and regenerate asset sizes.
+- Regenerated `ASSET_SIZES`; all 248 entries match their on-disk byte sizes. Both HTML entry files use cache revision `20261230r48` for app.js and style.css and remain byte-identical.
+- Existing user changes to lesson logic, CSS, cover and documentation were preserved.
+
+## Card diff
+
+No card, maths, instructions or VO edits. Changed beyond the point: none
+
+## EAR-CHECK
+
+No audio files or cue changes. Scripted story playback ran muted while preserving its timing.
+
+## Verification
+
+- `node --check app.js` passed. app.js, style.css and card.json have zero bare LF; HTML pair is identical and uses LF.
+- Four sequential story runs: both HTML entry files through `file://` and HTTP. Each loaded the new shop, completed stocking and sale, and transitioned out of the scene. Current scene has 81 toy elements and 39 remaining after sale; existing counts and movement were preserved.
+- All 13 slides mounted in each run: 52 successful mounts, zero page errors and zero HTTP 4xx. See `output/shop-install-r48/qa.json` and `verify.cjs`.
+- Read actual stocked/sold screenshots by eye: shelf alignment, number legibility and the plain bag front checked. All six assets retain real alpha and original dimensions.
+- Initial parallel-tab timing capture missed a brief stocking state; reran the four captures sequentially, which passed. No production change was needed for the capture issue.
+
+Limits: scripted, muted, headless Chrome at 1333×750. No physical-device play-through, listening review or full answer-path regression in this asset replacement round.
+
+## Observations: noticed, NOT changed
+
+None.
+
+---
+
+
+# MT03A01_L02_S07 — round 47: a game cover, the dashed ring goes with «… हो गईं», the grey blocks go with «… घटाने पर …» (2026-12-30)
+
+Source: the user's message of 2026-12-30 ("I need few improvements:", points 1–3; point 1 is from the Lead). File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit 6acf5b6 (round 46). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r47/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | Cover | "I need to change the cover page as the Lead suggested that it give classroom vibe which we don't want, we want to give feel of game so that kid wants to play, but not soo much cluttered and related to our file" | ✅ | The chalkboard, wall and chalk are gone. The cover is now a game title screen, built only from this lesson's own things: a bright sky with slow sun rays, a few twinkles and a band of clouds; in the middle, the game pages' sum panel with chunky number tiles, **586 − 234** and "? ? ?"; on the left, the lesson's three blocks (hundred flat, ten rod, one cube) floating; on the right, the game's rocket hovering, its flame flickering. It moves with the greeting: 586 drops in tile by tile on «नमस्ते दोस्तों»; "−" and 234 on «मैं हूँ स्विफ्टी»; each column takes its colour (blue, green, orange) and its block hops on «तीन-अंकीय»; the line draws and one cube is taken away on «घटाना»; the three "?" pop up, ones first, with sparkles, on «सीखेंगे»; then the rocket's flame flares. The answer is never shown. Film `r47/film1/sheet.png`: 586 complete at 1.24 s of the timeline, 234 at 2.69 s, columns coloured one by one at 3.6, 3.8 and 4.0 s (timed; the frame at 3.98 s shows them turning), "?" in by 6.42 s, done at 7.5 s (greeting 6.14 s). Reduced motion (`r47/reduce.py`): finished screen at once, `__sgCoverBuilt` true, phase "done", 0 errors. |
+| 2 | T2, T3, G2, P3 (and G3, P1) | "When we move a block from one column to another it broken down and a dotted border is made, and when VO says "ab yaha X ikai/dahai ho gyi..." then remove that dotted line so that it feels all blocks are all together and user can tap any of it" | ✅ | As the line starts, the dashed ring goes and its gap closes (0.42 s glide), so the broken ten and the blocks already there stand as one group in even rows. Probe `r47/ring.py` (ring count per 60 ms, VO at 1.6×), ring gone at clip time:<br>• **T2** «अब यहाँ बारह इकाइयाँ हो गईं।» 0.14 s<br>• **T3** «अब तेरह दहाइयाँ हो गईं।» 0.17 s<br>• **G2** «अब यहाँ पंद्रह इकाइयाँ हो गईं।» 0.38 s<br>• **P3** «अब ग्यारह में से छह दहाइयाँ हटाइए।» 0.25 s<br>• **G3** (no such line): as «rm_t» starts, 0 s<br>• **P1** (no such line): as «अब ग्यारह में से आठ इकाइयाँ हटाइए।» starts, 0.28 s<br>Every block of the column takes a tap (no page limits taps to some blocks). Settled shots: `r47/t2_sheet.png`, `r47/settled_sheet.png`. |
+| 3 | T1–T3, G1–G3, P1–P3 | "Also after removing block from random places, the removed blocks shadow (grayed) remain which does not looks good, so after removing the blocks from all the column, when says "X me se Y ghatane par, ab bachi X dahai, Y ikai, and Z saikra...." then there we don't need that removed blocks (grayed) so when this vo starts remove it so that all blocks looks clean without some random removal" | ✅ | As the line starts, the grey blocks fade out (0.3 s) and leave; each column closes up into neat rows of the blocks left. Probe `r47/ring.py`, grey count 0 at clip time (fade starts at 2% of the clip):<br>• T pages, total line: **T1** 0.91 s, **T2** 0.83 s, **T3** 0.73 s<br>• G pages, «शाबाश! … घटाने पर … बचे।»: **G2** 0.99 s, **G3** 0.76 s; G1 is the same code path<br>• P pages, the same kind of line: **P1** 0.87 s, **P2** 0.88 s, **P3** 0.75 s<br>End shots: T1 1 hundred / 3 tens / 4 ones, T3 2 / 7 / 3 (`r47/t13_end.png`); G3 2 / 5 / 3, P3 2 / 5 / 5 (`r47/settled_sheet.png`). |
+
+## How I read the points (correct any)
+- **1:** "related to our file" = made of this lesson's own pictures (blocks, rocket) and the game pages' sum tiles, so nothing new had to be painted. "Not cluttered" = 5 things on screen: title, sum panel, blocks, rocket, Play. It keeps the round-37 rule that the cover never shows the answer, and it has no sounds, as before.
+- **2:** "when VO says" = when the line starts. G3 and P1 have no «… हो गईं» line, so the ring goes when the line after the break starts. P3's line in that place is «अब ग्यारह में से छह दहाइयाँ हटाइए।», which has no «हो गईं», but it is the same moment, so the ring goes there too.
+- **3:** the quoted line is the T pages' total line («… घटाने पर हमें मिले, …» / «… बचीं»). G1–G3 and P1–P3 end with the same kind of line («… में से … घटाने पर … बचे»), so the grey blocks go there as well. The grey blocks still stay during the take-away itself, as before; they go only at that final line. P4–P6 (rocket pages) have no block take-away, so nothing changed there.
+
+## Decisions (round 47)
+- **Cover:** app.js `[cover hto_write]` rewritten (the same kind name, so the card is unchanged). style.css `[cover game]` `.cg-*` rules replace the `.cw-*` chalk rules. Kept contracts: "sg-cover-built" (the Play button waits for it), reduced motion → finished at once, restart with the greeting, `scene._coverTimeline`, `dataset.phase` first / second / columns / line / subtract / done. The preload is now the rocket picture instead of `cover_board.webp`.
+- **Ring:** new `T.unring(k)` (ring off, gap closed by a 0.42 s glide). It runs as a one-time act at 4% of `now_<k>`, at 4% of P1's `lent_o`, or at once when there is no such clip (G3). `T.left` uses it too.
+- **Grey blocks:** new `T.clean()`: fade 0.3 s, out of the column's list, relayout 0.48 s. One-time act at 2% of `total` (T) and of `correct` / `correct_late` (G, P). The speaker button replays only the lights, so the clean is not redone.
+- **Cache:** `20261230r47` in both HTML files.
+
+## Card diff (round 47)
+- None. card.json is unchanged byte for byte; all three changes are in app.js and style.css.
+
+**Changed beyond the points:**
+- **codex.md:** a short round-47 note at the top saying the cover is drawn in code and `cover_board.webp` is no longer used. The old cover section is marked "not used since round 47".
+- **tools/lessons.py:** one comment on `landing_hero` (no effect on the card).
+
+## EAR-CHECK (round 47)
+- None: no new or changed sounds.
+
+## Verification (round 47)
+- **Probes:**
+  - `r47/coverfilm.py`: the cover filmed from load, 0 errors (`film1`, and `film2` after the flame fix);
+  - `r47/reduce.py`: reduced-motion cover;
+  - `r47/ring.py`: autoplays a page (auto.js) and logs rings, grey blocks and live blocks against the clip; T1, T2, T3, G2→G3→P1, G3, P1, P2, P3 all 0 errors. G3, P1 and P3 were re-run alone for the timings above, because three browsers in parallel delayed the sampling.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "145 VO lines · 0 not on disk yet".
+- **Limits:** headless Chrome, muted, at 1333×750. No one has played the new cover or the regrouping on a tablet yet, and the cover's slow rays and floating blocks have not been tried on a low-end device.
+
+## Observations: noticed, NOT changed
+- **`assets/codex/cover_board.webp`** (25 KB) is no longer used. It can be deleted once the new cover is approved.
+- **Untracked folder `output/imagegen/toy-shop-review-20261230/`** (toy-shop image files written today, 15:03–15:10) is not from this round. It was left alone and is not in the commit list.
+- **The Play button** still waits until the greeting ends (about 6 s) before it turns active; unchanged.
+
 # MT03A01_L02_S07 — round 46: the SME's T2 and WA1 clips, P5/P6's «सही अंक» line, the "?" lit on the game pages (2026-12-24)
 
 Source: the user's message of 2026-12-24 (after round 45), with 6 new SME recordings dropped into `assets/voiceover/`. File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit f23609e (round 45). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r45/…`.

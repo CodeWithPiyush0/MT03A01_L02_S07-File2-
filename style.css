@@ -3294,37 +3294,49 @@ html.dev-frame169 .stage-wrap::after{content:"";position:absolute;inset:0;pointe
 .cb-foot{position:absolute;left:0;top:0;height:22px;border-radius:50%;background:radial-gradient(closest-side,#4a2a0e99 0%,#4a2a0e55 55%,#4a2a0e00);opacity:0;z-index:6;pointer-events:none;}
 .cb-ring{position:absolute;left:0;top:0;width:200px;height:140px;border:3px solid #fff6c9;border-radius:50%;opacity:0;z-index:60;}
 .cb-glint{position:absolute;left:0;top:0;width:9px;height:9px;background:#fff8cf;border-radius:2px;opacity:0;z-index:61;box-shadow:0 0 5px #ffcf6280;}
-/* (round 12, point 4) the chalkboard cover (app.js [cover hto_write]); .cw-art: Codex's picture in place of the drawn board */
-.sg-story .cb-scene.cw-scene{background:linear-gradient(180deg,#FFF4E2 0%,#FCE9CC 72%,#F3D9B2 100%);}
-.cw-board{position:absolute;left:256px;top:122px;width:701px;height:358px;box-sizing:border-box;border-radius:20px;border:14px solid #B7783F;
-  background:radial-gradient(ellipse 62% 72% at 38% 34%,#3F8263 0%,#30704F 52%,#285D44 100%);
-  box-shadow:inset 0 0 0 3px #8E5526,inset 0 8px 34px rgba(0,0,0,.3),0 6px 0 #8E5526,0 16px 26px rgba(90,55,20,.22);}
-.cw-board svg{position:absolute;inset:0;width:100%;height:100%;}
-.cw-tray{position:absolute;left:290px;top:474px;width:633px;height:16px;border-radius:5px;background:linear-gradient(180deg,#CF9256,#9E6430);box-shadow:0 5px 8px rgba(90,55,20,.25);}
-.cw-chalk{position:absolute;left:70px;top:-7px;width:46px;height:9px;border-radius:4px;background:#FBFBF7;box-shadow:0 1px 0 #D8D6CC;}
-.cw-chalk2{left:130px;width:30px;background:#FFE7A0;}
-.cw-duster{position:absolute;right:60px;top:-17px;width:76px;height:23px;border-radius:6px;background:linear-gradient(180deg,#7A5A3A 0 44%,#EAE5DC 44%);box-shadow:0 2px 3px rgba(0,0,0,.2);}
-.cw-sum{left:0;top:0;width:1213px;height:630px;z-index:3;}
-.cw-sum > *{pointer-events:none !important;}
-.cw-scene .pvs-minus{color:#FFFFFF;text-shadow:0 2px 0 rgba(0,0,0,.18);}
-.cw-scene .pvs-wline{background:#FFFFFF;box-shadow:0 2px 0 rgba(0,0,0,.15);}
-.cw-scene .pv-vc .pv-d.pv-qd{background:rgba(255,255,255,.92);}
-.cw-scene .cb-glint{z-index:61;}
-/* (round 32, point 1: "how more creative we can go in the cover page and make it interesting") the chalk stick that writes the sum
-   (placed by its middle), its chalk dust, the corner doodles that draw themselves, the chalk arrow ऊपर → नीचे; a numeral wipes in
-   under the chalk (clip-path - so it is a box of its own) */
-.cw-doodle{position:absolute;left:256px;top:122px;width:701px;height:358px;z-index:2;pointer-events:none;}
-.cw-doodle svg{position:absolute;inset:0;width:100%;height:100%;}
-.cw-stick{position:absolute;left:0;top:0;width:60px;height:13px;margin:-6.5px 0 0 -30px;border-radius:7px;z-index:8;
-  background:linear-gradient(180deg,#FFFFFF 0%,#F3F1EA 55%,#D8D4C8 100%);box-shadow:0 2px 0 rgba(0,0,0,.16),0 5px 9px rgba(0,0,0,.2);}
-.cw-dust{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:rgba(255,255,255,.92);z-index:7;opacity:0;}
-.cw-arrow{position:absolute;overflow:visible;z-index:4;}
-/* (round 45, point 1: "no need of box for text, just white text will be written with chowk animation") the sum in chalk: white strokes
-   with round ends, grainy edges (app.js #cwChalkF); no digit boxes */
-.cw-ink{position:absolute;left:0;top:0;width:1213px;height:630px;overflow:visible;z-index:4;pointer-events:none;}
-.cw-ink path{fill:none;stroke:#F7F7F0;stroke-width:10.5;stroke-linecap:round;stroke-linejoin:round;}
-.cw-ink path.cw-line{stroke-width:6;}
-.cw-scene .pvs-v{display:inline-block;}
+/* [cover game] (round 47, point 1: "we want to give feel of game so that kid wants to play, but not soo much cluttered and related to
+   our file") app.js [cover hto_write]: a bright sky with slow rays, twinkles and clouds; the game pages' sum panel and tiles; the
+   lesson's blocks floating on the left; the game's rocket hovering on the right. Scene px 1213 x 630 */
+.sg-story .cb-scene.cg-scene{background:radial-gradient(ellipse 68% 78% at 50% 50%,#FFFFFF 0%,#E2F5FF 32%,#AEDFFB 66%,#7EC6F4 100%);}
+.sg-cg.sg-story #sgTitle,.sg-cg.sg-story #sgTitle.compact{color:#3E2A78;text-shadow:0 3px 0 #FFFFFF,0 0 14px rgba(255,255,255,.95),0 0 4px #FFFFFF;}
+.cg-scene > *{position:absolute;pointer-events:none;}
+.cg-rays{left:50%;top:47%;width:1700px;height:1700px;margin:-850px 0 0 -850px;border-radius:50%;z-index:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.36) 0deg 6deg,rgba(255,255,255,0) 6deg 16deg);
+  -webkit-mask:radial-gradient(circle,#000 0 14%,transparent 58%);mask:radial-gradient(circle,#000 0 14%,transparent 58%);animation:cgSpin 90s linear infinite;}
+@keyframes cgSpin{to{rotate:360deg;}}
+.cg-tw{z-index:1;background:#FFFFFF;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  filter:drop-shadow(0 0 4px #FFF7C2);animation:cgTw 2.6s ease-in-out infinite;}
+@keyframes cgTw{0%,100%{opacity:.35;scale:.7;}50%{opacity:1;scale:1.15;}}
+.cg-clouds{left:0;top:0;width:1213px;height:630px;z-index:2;}
+.cg-puff{position:absolute;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 -12px 0 #E4F3FD,0 -2px 10px rgba(255,255,255,.6);}
+.cg-panel{z-index:3;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,#FFFFFF 0%,#EEF5FF 100%);border:6px solid #FFFFFF;
+  box-shadow:0 0 0 5px #4A8BE6,0 13px 0 2px #2D66BE,0 24px 30px rgba(0,47,118,.30);}
+.cg-t{z-index:4;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#FFFFFF;border:3px solid #D5E1F1;
+  box-shadow:0 5px 0 #C3D2E8;font-family:var(--font-hi);font-weight:800;font-size:58px;line-height:1;color:#0B2F7A;padding-top:6px;
+  transition:background .25s,border-color .25s,color .25s,box-shadow .25s;}
+.cg-t.cg-said.cg-ph{background:#E3EEFF;border-color:#1E56B8;color:#1E56B8;box-shadow:0 5px 0 #9DBBEB;}
+.cg-t.cg-said.cg-pt{background:#E7F6DC;border-color:#2E7D0F;color:#2E7D0F;box-shadow:0 5px 0 #A9D58F;}
+.cg-t.cg-said.cg-po{background:#FFF1D8;border-color:#C46A00;color:#B35A00;box-shadow:0 5px 0 #F0C68C;}
+.cg-t.cg-q{border:3px dashed #8DB8E8;background:#F4F9FF;color:#5A7CAD;box-shadow:none;}
+.cg-done .cg-t.cg-q{animation:cgQ 1.6s ease-in-out infinite;}
+@keyframes cgQ{0%,100%{box-shadow:0 0 0 0 rgba(255,205,60,0);border-color:#8DB8E8;}50%{box-shadow:0 0 0 6px rgba(255,205,60,.45);border-color:#F5B301;}}
+.cg-minus{z-index:4;display:flex;align-items:center;justify-content:center;font-family:var(--font-hi);font-weight:800;font-size:64px;line-height:1;color:#0B2F7A;padding-top:4px;}
+.cg-line{z-index:4;border-radius:3px;background:#0B2F7A;}
+.cg-blk{z-index:4;}
+.cg-blk img,.cg-rk-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.cg-blk img{filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 8px 6px rgba(0,47,118,.22));}
+.cg-bob{animation:cgBob 2.8s ease-in-out infinite;}
+@keyframes cgBob{0%,100%{translate:0 0;}50%{translate:0 -10px;}}
+.cg-rk{z-index:3;}
+.cg-rk.cg-none{display:none;}
+.cg-rk-in{position:absolute;inset:0;animation-duration:2.2s;}
+.cg-rk-img{filter:drop-shadow(0 10px 8px rgba(0,47,118,.25));}
+.cg-flame{position:absolute;left:50%;top:71%;width:30px;height:60px;margin-left:-15px;border-radius:50% 50% 50% 50% / 30% 30% 70% 70%;
+  background:radial-gradient(ellipse 50% 60% at 50% 30%,#FFFBE0 0%,#FFE25A 35%,#FF9F1C 70%,rgba(255,90,20,0) 100%);}
+.cg-flame::after{content:"";position:absolute;inset:0;border-radius:inherit;background:inherit;animation:cgFlick .16s ease-in-out infinite alternate;}
+@keyframes cgFlick{from{scale:1 .9;opacity:.85;}to{scale:1.08 1.12;opacity:1;}}
+.cg-sp{z-index:6;background:#FFD23F;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px #FFF1A8);}
+@media (prefers-reduced-motion:reduce){.cg-rays,.cg-tw,.cg-bob,.cg-flame::after,.cg-done .cg-t.cg-q{animation:none !important;}}
 
 /* (SME 2026-12-09, point 12) a page being built takes no transition - what it hides at mount is hidden at once (app.js mountSlide) */
 #slideHost.pv-mounting, #slideHost.pv-mounting *{transition:none !important;}

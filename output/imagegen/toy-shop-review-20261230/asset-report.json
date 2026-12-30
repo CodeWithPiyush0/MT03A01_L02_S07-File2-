@@ -1,0 +1,53 @@
+{
+  "status": "review only - not installed",
+  "assets": [
+    {
+      "name": "ts_shop",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_shop.webp",
+      "width": 1280,
+      "height": 940,
+      "bytes": 151716,
+      "alpha": true
+    },
+    {
+      "name": "ts_bag",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_bag.webp",
+      "width": 340,
+      "height": 380,
+      "bytes": 13466,
+      "alpha": true
+    },
+    {
+      "name": "ts_teddy",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_teddy.webp",
+      "width": 116,
+      "height": 130,
+      "bytes": 5744,
+      "alpha": true
+    },
+    {
+      "name": "ts_ball",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_ball.webp",
+      "width": 116,
+      "height": 130,
+      "bytes": 5068,
+      "alpha": true
+    },
+    {
+      "name": "ts_block",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_block.webp",
+      "width": 116,
+      "height": 130,
+      "bytes": 3670,
+      "alpha": true
+    },
+    {
+      "name": "ts_car",
+      "path": "output/imagegen/toy-shop-review-20261230/ts_car.webp",
+      "width": 130,
+      "height": 130,
+      "bytes": 4520,
+      "alpha": true
+    }
+  ]
+}

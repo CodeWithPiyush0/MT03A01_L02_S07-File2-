@@ -1,0 +1,38 @@
+[
+  {
+    "name": "ts_shop.webp",
+    "bytes": 151716,
+    "oldHash": "e158e1fda39e284ba453c269a809b1c13da02f6fbc87b83799452068a809e144",
+    "newHash": "449bf47e9da4b32a9a59d2cff236142046f99cd3312527214d0d849cbe538b78"
+  },
+  {
+    "name": "ts_bag.webp",
+    "bytes": 13466,
+    "oldHash": "740fedbb8094e15381a292de5994f4de041fccaa8dba7547bb1bdf4842a2b05c",
+    "newHash": "bc2b157fc608280bd8e05a91a0cafbce38a06c3875d0d035f25c94dccef251dd"
+  },
+  {
+    "name": "ts_teddy.webp",
+    "bytes": 5744,
+    "oldHash": "976fbb19f848d105f3186f5f682d4f66b855ef6a754fc09d1538fa691f22f04b",
+    "newHash": "0d9d63b1f87affbdf768f19f0fa6b953f30ecad959c6f14e67233b6a3e691f43"
+  },
+  {
+    "name": "ts_ball.webp",
+    "bytes": 5068,
+    "oldHash": "9bb83374161437057c5de98bc9480ae77e85d88252882c01d8bc8a53f17674f6",
+    "newHash": "d1bdf20932c12402635f1e0e336b3167618f6a1ee47271deffe09583a6a79c19"
+  },
+  {
+    "name": "ts_block.webp",
+    "bytes": 3670,
+    "oldHash": "f71f7bac9abba38cd1ffdeea74c95582cdbe2d761092dd4c3d24f6506f21b5e2",
+    "newHash": "d5d75729f0d50cb971a62b1da9426ddd7f6a7a4f77d24d72b44f564657d657df"
+  },
+  {
+    "name": "ts_car.webp",
+    "bytes": 4520,
+    "oldHash": "3a3214354496dce1f97889ae6d989c503b4c82edc910cc78bb16ade9927a151f",
+    "newHash": "63f04b2ffb4c69a8b31bb07421e6763062204c8cd56b4138af52d153b939f870"
+  }
+]

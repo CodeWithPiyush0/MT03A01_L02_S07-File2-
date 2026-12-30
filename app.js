@@ -5067,12 +5067,12 @@ const ASSET_SIZES = {
   "assets/codex/rk_skydock.webp": 21218,
   "assets/codex/rk_station.webp": 31638,
   "assets/codex/rk_tower.webp": 13346,
-  "assets/codex/ts_bag.webp": 19952,
-  "assets/codex/ts_ball.webp": 4580,
-  "assets/codex/ts_block.webp": 3446,
-  "assets/codex/ts_car.webp": 5406,
-  "assets/codex/ts_shop.webp": 63508,
-  "assets/codex/ts_teddy.webp": 5994,
+  "assets/codex/ts_bag.webp": 13466,
+  "assets/codex/ts_ball.webp": 5068,
+  "assets/codex/ts_block.webp": 3670,
+  "assets/codex/ts_car.webp": 4520,
+  "assets/codex/ts_shop.webp": 151716,
+  "assets/codex/ts_teddy.webp": 5744,
   "assets/codex/vb_cell.webp": 10998,
   "assets/codex/vb_cell_ok.webp": 10736,
   "assets/cover25/girl.webp": 89030,
@@ -5432,8 +5432,8 @@ const Assets = (function(){
     /* CRIT: the landing - what the boot loader waits for */
     /* the cover: its room (or, round 9, the Codex scene) and the two children */
     const BRK = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_break");   // (round 9: its own scene once Codex has made it)
-    const WRT = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_write");   // (round 12: the chalkboard - no room, no children)
-    const COVER = WRT ? (Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_board.webp") ? ["codex/cover_board.webp"] : [])   // (round 20, point 3: no boy)
+    const WRT = !!(CARD.landing_hero && CARD.landing_hero.kind === "hto_write");   // (round 47: the game cover - no room, no children)
+    const COVER = WRT ? ["codex/rk_rocket_lit.webp", "codex/rk_rocket.webp"].filter(f => Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/" + f)).slice(0, 1)   // (round 47, point 1: the game cover's rocket; the blocks are below)
                 : [BRK && Object.prototype.hasOwnProperty.call(ASSET_SIZES, "assets/codex/cover_scene.webp") ? "codex/cover_scene.webp" : "cover25/room.webp",
                    "cover25/girl.webp", "cover25/boy.webp"];
     [...COVER, "startnew_bg_plain.webp", "start_card.webp", "bg_landing_game.webp", "pv_rod11.webp", "pv_cube4.webp", "pv_cube10.webp", "pv_flat_matched.webp",
@@ -9437,8 +9437,23 @@ const HTOS = (function(){
         if(!best || best._gone || bd > reach(best)) return;
         fn(best, ev); });
       return { drop(){}, off(){ z.remove(); } }; };
+    /* (round 47, point 2: "When we move a block from one column to another it broken down and a dotted border is made, and when VO says
+       «ab yaha X ikai/dahai ho gyi...» then remove that dotted line so that it feels all blocks are all together and user can tap any of
+       it") the ring goes and its gap closes: the ten that came over and the blocks already there stand as one group */
+    T.unring = (k, ms)=>{ if(!T.ringOn[k] && !T._ring[k]) return false; T.ring(k, false); T.ringOn[k] = false; T.relayout(k, ms == null ? 420 : ms); return true; };
+    /* (round 47, point 3: "after removing the blocks from all the column, when says «X me se Y ghatane par, ab bachi …» then there we
+       don't need that removed blocks (grayed) so when this vo starts remove it so that all blocks looks clean without some random
+       removal") the grey blocks fade away and each column closes up into its neat rows - only the blocks left stay */
+    T.clean = ms =>{ ms = ms == null ? 480 : ms; let any = false;
+      KINDS.forEach(k =>{ const L = M.list[k], gone = L.filter(b => b._gone); if(!gone.length && !T.ringOn[k] && !T._ring[k]) return; any = true;
+        gone.forEach(b =>{ if(K.reduce()){ b.remove(); return; }
+          b.animate([{ opacity: 1, scale: "1" }, { opacity: 0, scale: ".7" }], { duration: 300, easing: "ease-in", fill: "forwards" }).onfinish = ()=> b.remove(); });
+        for(let i = L.length - 1; i >= 0; i--) if(L[i]._gone) L.splice(i, 1);
+        T.ring(k, false); T.ringOn[k] = false;
+        if(K.reduce()) T.relayout(k); else setTimeout(()=> T.relayout(k, ms), 220); });
+      return any; };
     /* what is left of column k: the gap round the ten closes, its coloured blocks beat ONCE one after another */
-    T.left = async k =>{ T.calm(k); if(T.ringOn[k]){ T.ring(k, false); T.ringOn[k] = false; T.relayout(k, 320); await K.wait(340); }
+    T.left = async k =>{ T.calm(k); if(T.unring(k, 320)) await K.wait(340);
       const Lv = T.live(k); M.beatHead(k); if(!Lv.length){ await K.wait(300); return; }
       K.beat(Lv, k === "o" ? 70 : 110); try{ PVSFX.appear(); }catch(e){}
       await K.wait(Math.min(1000, 300 + Lv.length * (k === "o" ? 70 : 110))); };
@@ -10324,7 +10339,7 @@ PVModules.HTO_VSUB = {
         const lend = async pick =>{ I.busy = true; lent = true; if(ZL) ZL.off(); if(Z) Z.off(); T.calm(st.from); T.light(k, false);
           await T.open(st.from, pick || T.live(st.from).slice(-1)[0]); C.guard(); await W.exchange(st); C.guard(); st._opened = true; await C.wait(200);
           GameBus.emit("hto_regroup", { slide_id: slide.id, from: st.from, to: k });
-          if(C.has("lent_" + k)) await say("lent_" + k);
+          if(C.has("lent_" + k)) await cue("lent_" + k, [], [[.04, ()=> T.unring(k)]]); else T.unring(k);   // (round 47, point 2: the ring goes with the line after the break)
           /* (round 45) anyBlock: the take-away after the borrowing is a step of its own, as on G3 - a fresh count, every column
              taking taps again */
           if(ANY){ if(WZ) WZ.off(); WZ = wrongZones(k, I, ()=> !fin, null); T.active = k; }
@@ -10428,7 +10443,7 @@ PVModules.HTO_VSUB = {
         await cue("tap_" + k, [], [[.02, ()=>{ const b = T.live(st.from).slice(-1)[0]; if(b){ T.light(st.from, true); placeNudge(b); } }]]);
         await childOpen(st, true); C.guard();
         await sayIf("opened_" + k);
-        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]]);
+        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]], [[.04, ()=> T.unring(k)]]);   // (round 47, point 2: «अब यहाँ … हो गईं» - the ring goes)
       } else if(st.lend && mode === "tut"){
         await cue("cant_" + k, [], [[at("cant_" + k, 0, .45), amberCue(k)]]);
         const Hd = K.hand(sc), lb = T.live(st.from).slice(-1)[0];
@@ -10441,12 +10456,12 @@ PVModules.HTO_VSUB = {
         if(T.lane) await T.split(st.from);
         await W.exchange(st); C.guard(); st._opened = true;   // (round 6: the cut / carry animation runs to its end)
         GameBus.emit("hto_regroup", { slide_id: slide.id, from: st.from, to: k });
-        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]]);
+        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]], [[.04, ()=> T.unring(k)]]);   // (round 47, point 2: «अब यहाँ … हो गईं» - the ring goes)
       } else if(st.lend && (mode === "guided" || C.has("regroup_" + k))){
         await cue("regroup_" + k, [], [[at("regroup_" + k, 0, .4), amberCue(k)]]);
         await (d.anyBlock ? childOpenAny(st) : childOpen(st)); C.guard();   // (round 45, point 4: G3, P3)
         await sayIf("opened_" + k);
-        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]]);
+        await cueIf("now_" + k, [[.3, ()=> T.beat(k, 40)]], [[.04, ()=> T.unring(k)]]);   // (round 47, point 2: «अब यहाँ … हो गईं» - the ring goes)
       }
       C.guard();
       if(!st.bot){                                                     // nothing below in this column («शून्य यानी कुछ नहीं»)
@@ -10484,7 +10499,8 @@ PVModules.HTO_VSUB = {
       const c = CU.total || [.5, .62, .74, .9];
       await cue("total", [[c[0], ()=>{ T.light("h"); T.beat("h", 120); W.litD("q", "h", true); }], [c[1], ()=>{ T.light("h", false); W.litD("q", "h", false); T.light("t"); T.beat("t", 80); W.litD("q", "t", true); }],
                           [c[2], ()=>{ T.light("t", false); W.litD("q", "t", false); T.light("o"); T.beat("o", 60); W.litD("q", "o", true); }],
-                          [c[3], ()=>{ T.light("o", false); W.unlit(); W.lit("q", true); K.pop(W.q); }], [.99, ()=>{ T.unlit(); W.unlit(); }]]);
+                          [c[3], ()=>{ T.light("o", false); W.unlit(); W.lit("q", true); K.pop(W.q); }], [.99, ()=>{ T.unlit(); W.unlit(); }]],
+                    [[.02, ()=> T.clean()]]);   // (round 47, point 3: «… घटाने पर …» - the grey blocks go as the line starts)
       T.unlit(); W.unlit();   // (round 20, point 1: no green here - each digit was green as it was put in)
       if(C.has("rule")) await say("rule");
       GameBus.emit("hto_sub_demo_done", { slide_id: slide.id, a: d.a, b: d.b });
@@ -10537,7 +10553,7 @@ PVModules.HTO_VSUB = {
              battery come up together */
           Mq.hide(true); Promise.all([PH.C ? go("C", 600) : Promise.resolve(), cells]).then(()=>{ if(!C.alive()) return; Mq.hide(false); Mq.open(); say("ask").then(()=> Mq.ready(), ()=>{}); }); },
         onWrong: ()=>{ if(BT) BT.err(); },
-        sayCorrect: ()=> cue("correct"),                                  // (round 4, point 8: the numbers lit as it is said)
+        sayCorrect: ()=> cue("correct", [], [[.02, ()=> T.clean()]]),    // (round 4, point 8: the numbers lit as it is said; round 47, point 3: «… घटाने पर … बचे» - the grey blocks go)
         after: async auto =>{ if(!auto) await botExit(); },               // (round 21: after the correct line - the glow, the table, the bot off)
         /* (round 3, points 5 / 6) the card's number flies into the answer boxes; the bot charges */
         onRight: async o =>{
@@ -10563,7 +10579,7 @@ PVModules.HTO_VSUB = {
       try{ XAPI.send("question_answered", { slide_id: slide.id, type: slide.type, phase: slide.phase }, { is_correct: true, attempt: wrongs + 1, score: first ? 1 : 0, response: String(P.a - P.b) }); }catch(e){}
       try{ sfxCorrect(); confettiCannon(); }catch(e){} setSwMood("happy");
       { const r = C.right("correct"), lit = CU["ab_" + r] || CU["lit_" + r];   // (round 4: the numbers lit as said - ab / lit cues)
-        await cue("correct", lit ? [[.985, ()=> W.unlit()]] : [[.05, ()=> W.lit("q", true)], [.985, ()=> W.unlit()]]); }   // (correct_late after a wrong try - C.right)
+        await cue("correct", lit ? [[.985, ()=> W.unlit()]] : [[.05, ()=> W.lit("q", true)], [.985, ()=> W.unlit()]], [[.02, ()=> T.clean()]]); }   // (correct_late after a wrong try - C.right; round 47, point 3: the grey blocks go)
       await C.wait(300);
       if(BT) await botExit();   // (round 21: once the correct line is over - the glow, the table, the bot off)
       completeSlide(first);
@@ -11280,141 +11296,117 @@ PVModules.HTO_ROCKET = {
   };
   requestAnimationFrame(tick);
 })();
-/* [cover hto_write] (MT03A01_L02_S07 round 12, point 4: "in cover page, we don't need the similar bg of file1, as intro says
-   «3 अंको की संख्या ऊपर नीचे लिख के घटाना सीखेंगे…» so we need something relevant to that and if kids are not needed then
-   don't use it") a chalkboard, and on it the lesson's own written sum (HTOS.written: the same digit boxes as the pages), written
-   in step with the greeting (vo_landing, 9.8 s: «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! तीन-अंकीय संख्याओं का घटाव। आज हम इन्हें
-   ऊपर-नीचे लिखकर घटाना सीखेंगे।»; its words' times: नमस्ते .28, मैं 2.0, तीन-अंकीय 3.84, घटाव 5.23, ऊपर-नीचे 7.16, घटाना 8.25,
-   end 9.46 s). (round 20, point 3) no column bands, no boy; Swiftie keeps the left corner.
-   (round 32, point 1: "In cover page we don't need to show the numbers horizontally, and don't need to show the carry/borrow and
-   its animaition, we will simply show the numbers and subtraction, also how more creative we can go in the cover page and make it
-   interesting") the sum is written straight into its columns - never side by side - and needs no exchange (586 − 234, the card's
-   landing_hero): no cut, no "+10". A chalk stick from the board's ledge writes it, each digit wiping in under the chalk with a puff
-   of chalk dust; the board's corner doodles draw themselves first:
-     नमस्ते दोस्तों - 586 · मैं हूँ स्विफ्टी - "−" and 234 under it, digit under digit · तीन-अंकीय - each column's two digits nod ·
-     घटाव - the minus nods, the chalk draws the line, the answer boxes come · ऊपर-नीचे - a chalk arrow from the top number down to
-     the bottom one · घटाना सीखेंगे - column by column, ones first: its two digits nod and the chalk writes the answer digit · the
-     answer turns green in a burst of light, the chalk goes back to the ledge, the doodle star twinkles.
-   (round 37, point 1: "cover page, use only one color of text, and keep the answer as "?"") the digits are all navy (the pages'
-   plain sum - no place colours) and the answer is never written: at «घटाना सीखेंगे» each column's two digits nod and then its "?",
-   ones first; no green, no burst - the chalk goes back to the ledge and the star twinkles.
-   It restarts with the greeting, plays once, no sounds. Art: assets/codex/cover_board.webp (codex.md) when it exists, else the
-   board drawn in style.css (.cw-*).
-   (round 45, point 1: "In cover page, no need of box for text, just white text will be written with chowk animation") no digit
-   boxes: the sum is chalk on the board - each numeral, the minus, the line and the three "?" hand-written stroke by stroke (one
-   path a stroke, drawn by its dash; a chalk-grain filter), the chalk stick's tip on the stroke as it goes, a puff of dust after
-   each. (round 45, point 2: the SME's new greeting, 6.1 s: «नमस्ते दोस्तों! मैं हूँ स्विफ्टी! आज हम तीन-अंकीय संख्याओं को घटाना
-   सीखेंगे।» - its speech: नमस्ते .28-1.2, मैं 1.4-2.4, आज हम 2.94-3.43, तीन-अंकीय 3.58, घटाना ~4.9, सीखेंगे ~5.3, end 5.75 s; no
-   «ऊपर-नीचे» now, so no arrow): नमस्ते दोस्तों - 586 · मैं हूँ स्विफ्टी - "−" and 234 under it · तीन-अंकीय - each column's two digits
-   nod · घटाना - the minus nods, the chalk draws the line · सीखेंगे - the "?" under each column, ones first · the chalk back on the
-   ledge, the star twinkles. */
+/* [cover hto_write] (MT03A01_L02_S07 round 47, point 1 - the Lead: "I need to change the cover page as the Lead suggested that it give
+   classroom vibe which we don't want, we want to give feel of game so that kid wants to play, but not soo much cluttered and related
+   to our file") no chalkboard: a game's title screen made of the lesson's own things - a bright sky with slow sun rays, a few twinkles
+   and a band of clouds; in the middle the game pages' sum panel with its chunky number tiles (586 − 234 and "? ? ?"); on the left the
+   lesson's three blocks (the hundred's flat, the ten's rod, the ones' cubes) floating like collectibles; on the right the game's
+   rocket hovering over the clouds, its flame flickering. In step with the greeting (vo_landing, 6.1 s: «नमस्ते दोस्तों! मैं हूँ
+   स्विफ्टी! आज हम तीन-अंकीय संख्याओं को घटाना सीखेंगे।» - its speech: नमस्ते .28-1.2, मैं 1.4-2.4, आज हम 2.94-3.43, तीन-अंकीय 3.58,
+   घटाना ~4.9, सीखेंगे ~5.3, end 5.75 s): the panel pops up, the blocks float in, the rocket rises · नमस्ते दोस्तों - 586 drops in,
+   tile by tile · मैं हूँ स्विफ्टी - "−" and 234 · तीन-अंकीय - each column takes its place's colour (blue, green, orange) and its block
+   hops (the flat, the rod, the cube) · घटाना - the minus nods, the line draws, and one of the two cubes is taken away (it swells, bright,
+   and fades, as on the pages) · सीखेंगे - the three "?" pop up, ones first, each with a burst of sparkles · the rocket's flame
+   flares, ready. The answer is never shown (round 37, point 1). Contracts kept: built() sends "sg-cover-built" (the Play button
+   waits for it); reduced motion shows the finished screen at once; it restarts with the greeting and plays once, no sounds;
+   scene._coverTimeline; scene.dataset.phase first / second / columns / line / subtract / done. Art: the blocks as on the pages
+   (pv_flat_matched, pv_rod11, pv_cube10), Codex's rocket (rk_rocket_lit / rk_rocket) when it is there. CSS [cover game] (.cg-*). */
 (function(){
   const hero=CARD.landing_hero,gate=$("startGate");
   if(!hero||hero.kind!=="hto_write"||!gate||typeof gsap==="undefined")return;
   const card=gate.querySelector(".sg-card");if(!card)return;
-  gate.classList.add("sg-tt","sg-story");
-  const K=PVK,has=f=>Object.prototype.hasOwnProperty.call(ASSET_SIZES,f),ART="assets/codex/cover_board.webp",art=has(ART),NS="http://www.w3.org/2000/svg";
-  const scene=document.createElement("div");scene.className="cb-scene cw-scene cw-chalk-sum"+(art?" cw-art":"");
+  gate.classList.add("sg-tt","sg-story","sg-cg");
+  const has=f=>Object.prototype.hasOwnProperty.call(ASSET_SIZES,f);
+  const RK=has("assets/codex/rk_rocket_lit.webp")?"assets/codex/rk_rocket_lit.webp":has("assets/codex/rk_rocket.webp")?"assets/codex/rk_rocket.webp":"";
+  const scene=document.createElement("div");scene.className="cb-scene cg-scene";
   scene.setAttribute("role","img");scene.setAttribute("aria-label",CARD.title.hi);
-  /* the board's chalk doodles in its corners (face px 701 x 358): a plus, a dash, a star, a smile and its eyes, two strokes -
-     each one draws itself (pathLength 1: the dash offset 1 -> 0) */
-  const DOODLE='<svg viewBox="0 0 701 358" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".26">'+
-    '<path pathLength="1" d="M44 58h30M59 43v30"/><path pathLength="1" d="M98 58h26"/>'+
-    '<path class="cw-star" pathLength="1" d="M626 54l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>'+
-    '<path pathLength="1" d="M44 282q36 26 72 0"/><path pathLength="1" d="M62 268v-7M98 268v-7"/><path pathLength="1" d="M612 292h40M612 306h40"/></g></svg>';
-  scene.innerHTML=(art?'<img class="cb-art" src="'+ART+'" alt="">':'<i class="cw-board"></i><i class="cw-tray"><b class="cw-chalk cw-chalk2"></b><b class="cw-duster"></b></i>')+
-    '<i class="cw-doodle">'+DOODLE+'</i>';
+  const el=(cls,par,tag)=>{const e=document.createElement(tag||"div");e.className=cls;(par||scene).appendChild(e);return e;};
+  const at=(e,x,y,w,h)=>{e.style.left=x+"px";e.style.top=y+"px";if(w!=null)e.style.width=w+"px";if(h!=null)e.style.height=h+"px";return e;};
   card.insertBefore(scene,card.firstChild);
-  const doodles=[...scene.querySelectorAll(".cw-doodle path")],star=scene.querySelector(".cw-star");
-  /* the chalk's own layer at the scene's size (1213 x 630): the strokes (one svg) and the stick, the dust */
-  const stg=K.add(scene,"div","pv-stage cw-sum");
-  /* each numeral as a hand's strokes in a 60 x 90 box (one path a stroke, in writing order) */
-  const GLYPH={"0":["M30 6C11 6 6 28 6 45C6 63 12 84 30 84C48 84 54 63 54 45C54 28 49 6 30 6"],"1":["M15 22L33 7L33 84"],
-    "2":["M8 27C10 13 19 6 31 6C44 6 52 15 52 27C52 42 39 53 8 84L55 84"],
-    "3":["M9 17C15 9 23 6 31 6C44 6 51 14 51 25C51 37 41 43 27 43C43 43 54 51 54 64C54 77 43 85 30 85C20 85 12 80 7 72"],
-    "4":["M39 6L6 58L56 58","M40 32L40 85"],"5":["M50 7L15 7L11 40C18 35 25 33 32 33C45 33 54 43 54 57C54 73 43 84 29 84C19 84 11 79 7 72"],
-    "6":["M47 12C41 7 36 6 30 6C15 6 7 24 7 48C7 70 16 84 31 84C45 84 53 73 53 60C53 47 44 38 31 38C20 38 11 45 8 55"],"7":["M7 7L53 7L24 85"],
-    "8":["M30 44C16 44 10 36 10 25C10 13 19 6 30 6C41 6 50 13 50 25C50 36 44 44 30 44C14 44 6 54 6 65C6 77 16 85 30 85C44 85 54 77 54 65C54 54 46 44 30 44"],
-    "9":["M52 33C49 44 41 50 30 50C17 50 8 41 8 28C8 15 18 6 30 6C44 6 52 16 52 34C52 60 46 84 26 84C19 84 13 81 9 76"],
-    "?":["M12 24C12 12 21 6 31 6C42 6 50 13 50 24C50 34 44 39 37 44C32 48 30 52 30 61","M30 79L30 81"],"-":["M4 45L48 45"]};
-  /* scene px: the board's face x 270-943, y 137-464 (the title over y 29-118, the Play button under the ledge). The three rows and
-     the line between the second and third, centred on the face; the columns pitch PX apart, the minus to the left of the second */
-  const A=+hero.a||586,B=+hero.b||234,GH=80,SC=GH/90,GW=60*SC,PX=74,GAP=16,LG=14,LW=6;
-  const total=3*GH+GAP+2*LG+LW,y1=(137+464)/2-total/2,y2=y1+GH+GAP,ly=y2+GH+LG+LW/2,y3=ly+LW/2+LG;
-  const MW=48*SC,MG=26,bw=MW+MG+2*PX+GW,x0=606-bw/2,cx=[0,1,2].map(i=>x0+MW+MG+i*PX);
-  const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","cw-ink");svg.setAttribute("viewBox","0 0 1213 630");svg.setAttribute("aria-hidden","true");
-  svg.innerHTML='<defs><filter id="cwChalkF" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">'+
-    '<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>'+
-    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>'+
-    '<feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="1" seed="9" result="g"/>'+
-    '<feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2.4 0 0 0 2.05" result="ga"/>'+
-    '<feComposite in="d" in2="ga" operator="in"/></filter></defs><g class="cw-chalkg" filter="url(#cwChalkF)"></g>';
-  stg.appendChild(svg);const ink=svg.querySelector(".cw-chalkg");
-  /* a glyph at (x, y) (its box's top left): an outer group places it, the inner one (its centre the origin) nods */
-  const glyph=(ch,x,y)=>{const o=document.createElementNS(NS,"g");o.setAttribute("transform","translate("+x.toFixed(1)+" "+y.toFixed(1)+") scale("+SC.toFixed(4)+")");
-    const g=document.createElementNS(NS,"g");g.setAttribute("class","cw-g");o.appendChild(g);ink.appendChild(o);
-    const ps=(GLYPH[ch]||[]).map(d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);g.appendChild(p);return p;});
-    return {g,ps,x,y,s:SC};};
+  /* the sky: slow rays from behind the panel, five twinkles clear of the title and of Swiftie's corner, the clouds along the foot */
+  el("cg-rays");
+  [[96,176,22,0],[1118,160,26,.8],[1162,356,18,1.6],[58,300,16,2.3],[1004,122,14,1.1]].forEach(([x,y,s,dl])=>{
+    const t=at(el("cg-tw"),x-s/2,y-s/2,s,s);t.style.animationDelay=dl+"s";});
+  const clouds=el("cg-clouds");
+  [[-40,560,170],[90,575,150],[220,590,130],[340,600,120],[860,600,120],[975,588,140],[1090,570,160],[1180,560,150]].forEach(([x,y,d])=>at(el("cg-puff",clouds),x,y-d/2,d,d));
+  /* the panel: the rows of the sum on it, the game pages' tiles (scene px; the title over y 29-118, the Play button from y 490) */
+  const TW=72,TH=76,PITCH=84,MW=48,MG=14,PADX=30,PADY=20,GAP=10,LG=11,LW=6;
+  const inner=MW+MG+3*TW+2*(PITCH-TW),PW=inner+2*PADX,PX=606-PW/2,PT=140;
+  const yA=PT+PADY,yB=yA+TH+GAP,yL=yB+TH+LG,yQ=yL+LW+LG,PH=yQ+TH+PADY-PT;
+  const panel=at(el("cg-panel"),PX,PT,PW,PH);
+  const cx=[0,1,2].map(i=>PX+PADX+MW+MG+i*PITCH);
   const digits=n=>String(n).padStart(3," ").slice(-3).split("");
-  const rowA=digits(A).map((c,i)=>c===" "?null:glyph(c,cx[i],y1)),rowB=digits(B).map((c,i)=>c===" "?null:glyph(c,cx[i],y2));
-  const minus=glyph("-",x0,y2),qs=[0,1,2].map(i=>glyph("?",cx[i],y3));
-  const line=(()=>{const p=document.createElementNS(NS,"path");p.setAttribute("class","cw-line");
-    p.setAttribute("d","M"+(x0-8).toFixed(1)+" "+ly.toFixed(1)+"L"+(cx[2]+GW+10).toFixed(1)+" "+ly.toFixed(1));ink.appendChild(p);return {g:null,ps:[p],x:0,y:0,s:1};})();
-  const stick=K.add(stg,"b","cw-stick");
-  const REST={x:836,y:469,rotation:-4},ASIDE={x:872,y:300,rotation:-30},TIP={dx:22,dy:-15,rot:-52};
-  const all=rowA.concat(rowB,[minus],qs,[line]).filter(Boolean),paths=all.flatMap(G=>G.ps);
-  const lenOf=p=>{let L=0;try{L=p.getTotalLength();}catch(e){}return L>0?L:120;};
-  /* (a stroke not yet written sits wholly in its dash's gap - offset L + 1 - so its round ends draw no dot) */
-  paths.forEach(p=>{p._L=lenOf(p);p.style.strokeDasharray=p._L+" "+(p._L+4);});
-  let tl=null,finished=false,seed=1;
-  const built=()=>{finished=true;if(!window.__sgCoverBuilt){window.__sgCoverBuilt=true;document.dispatchEvent(new Event("sg-cover-built"));}};
-  const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
-  /* a few specks of chalk dust from (cx, cy): out a little, then falling as they fade */
-  const dust=(x,y,t)=>{for(let i=0;i<4;i++){const e=K.add(stg,"i","cw-dust"),dx=(rnd()-.5)*36,s=.5+rnd()*.7,fall=18+rnd()*16;
-    tl.fromTo(e,{x,y,opacity:0,scale:s},{x:x+dx,y:y+10+rnd()*14,opacity:.9,duration:.22,ease:"power1.out",immediateRender:false},t+i*.05)
-      .to(e,{y:"+="+fall,opacity:0,duration:.5,ease:"power1.in"},t+.22+i*.05);}};
-  /* where a stroke is at length l, scene px */
-  const at=(G,p,l)=>{const q=p.getPointAtLength(l);return {x:G.x+q.x*G.s,y:G.y+q.y*G.s};};
-  /* the chalk writes glyph G from time t over dur s: its strokes one after another (each by its share of the length), the stick's tip
-     on the stroke's end as it is drawn - a quick reach to each stroke's start - and a puff of dust at the end */
-  const write=(G,t,dur)=>{const Ls=G.ps.map(p=>p._L),sum=Ls.reduce((a,b)=>a+b,0)||1,hop=G.ps.length>1?.06:0;let tt=t;
-    G.ps.forEach((p,j)=>{const d=Math.max(.06,(dur-hop*(G.ps.length-1))*Ls[j]/sum),s0=at(G,p,0);
-      tl.to(stick,{x:s0.x+TIP.dx,y:s0.y+TIP.dy,rotation:TIP.rot,duration:j?hop:.2,ease:"power2.out"},tt-(j?hop:.2))
-        .fromTo(p,{strokeDashoffset:p._L+1},{strokeDashoffset:0,duration:d,ease:"none",immediateRender:false,
-          onUpdate(){const q=at(G,p,p._L*this.progress());gsap.set(stick,{x:q.x+TIP.dx,y:q.y+TIP.dy,rotation:TIP.rot});}},tt);
-      tt+=d+hop;});
-    const e=at(G,G.ps[G.ps.length-1],G.ps[G.ps.length-1]._L);dust(e.x+4,e.y+10,t+dur-.05);};
-  const nod=(Gs,t,k)=>tl.to(Gs.filter(Boolean).map(G=>G.g),{scale:k||1.16,svgOrigin:"30 45",duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t);
+  const tile=(ch,x,y,cls)=>{const t=at(el("cg-t"+(cls?" "+cls:"")),x,y,TW,TH);t.textContent=ch;return t;};
+  const A=+hero.a||586,B=+hero.b||234,PLACE=["ph","pt","po"];
+  const rowA=digits(A).map((c,i)=>c===" "?null:tile(c,cx[i],yA,"cg-"+PLACE[i]));
+  const rowB=digits(B).map((c,i)=>c===" "?null:tile(c,cx[i],yB,"cg-"+PLACE[i]));
+  const minus=at(el("cg-minus"),PX+PADX,yB,MW,TH);minus.textContent="−";
+  const line=at(el("cg-line"),PX+PADX-4,yL,cx[2]+TW-(PX+PADX)+8,LW);
+  const qs=[0,1,2].map(i=>{const q=tile("?",cx[i],yQ,"cg-q");q.style.animationDelay=(2-i)*.22+"s";return q;});
+  /* the blocks on the left (clear of Swiftie's corner, x < 160 / y > 440): an outer box placed and moved by the timeline, the
+     picture inside it bobbing (CSS) */
+  const blk=(src,x,y,w,h,rot,dl)=>{const o=at(el("cg-blk"),x,y,w,h);o._rot=rot;const i=el("cg-bob",o,"img");i.src=src;i.alt="";i.draggable=false;
+    i.style.animationDelay=dl+"s";return o;};
+  const flat=blk("assets/pv_flat_matched.webp",196,172,128,116,-8,0);
+  const rod=blk("assets/pv_rod11.webp",352,196,32,215,9,.5);
+  const cube=blk("assets/pv_cube10.webp",206,342,66,64,-7,.9);
+  const cube2=blk("assets/pv_cube10.webp",282,360,56,54,6,1.3);
+  const BLK=[flat,rod,cube];
+  /* the rocket on the right, hovering over the clouds: the picture and its flame bob together */
+  const rk=at(el("cg-rk"),912,196,124,236),rkIn=el("cg-bob cg-rk-in",rk);
+  const flame=el("cg-flame",rkIn);
+  if(RK){const i=el("cg-rk-img",rkIn,"img");i.src=RK;i.alt="";i.draggable=false;}else rk.classList.add("cg-none");
+  /* sparkles: made once, each burst's own (opacity 0 until its time) */
+  const SP=[];
+  const burst=(x,y,n,r)=>{const set=[];for(let j=0;j<n;j++){const e=at(el("cg-sp"),x-7,y-7,14,14);const a=j/n*Math.PI*2+.3;
+    set.push({e,dx:Math.cos(a)*r,dy:Math.sin(a)*r});}SP.push(...set.map(s=>s.e));return set;};
+  const qBurst=[0,1,2].map(i=>burst(cx[i]+TW/2,yQ+TH/2,6,46));
+  const takeBurst=burst(282+28,360+27,5,34);
+  let tl=null,finished=false;
+  const built=()=>{finished=true;scene.classList.add("cg-done");if(!window.__sgCoverBuilt){window.__sgCoverBuilt=true;document.dispatchEvent(new Event("sg-cover-built"));}};
+  const colour=(i,on)=>[rowA[i],rowB[i]].filter(Boolean).forEach(t=>t.classList.toggle("cg-said",on));
   function build(){
     if(tl)tl.kill();
-    stg.querySelectorAll(".cw-dust").forEach(e=>e.remove());seed=1;
-    paths.forEach(p=>gsap.set(p,{strokeDashoffset:p._L+1}));gsap.set(all.filter(G=>G.g).map(G=>G.g),{scale:1,svgOrigin:"30 45"});
-    gsap.set(doodles,{strokeDasharray:1,strokeDashoffset:1});gsap.set(stick,REST);
-    finished=false;
+    finished=false;scene.classList.remove("cg-done");[0,1,2].forEach(i=>colour(i,false));
+    gsap.set(panel,{scale:.6,opacity:0,transformOrigin:"50% 60%"});
+    gsap.set(rowA.concat(rowB).filter(Boolean),{y:-60,opacity:0,scale:.7});
+    gsap.set(minus,{opacity:0,scale:.4});gsap.set(line,{scaleX:0,transformOrigin:"0% 50%"});
+    gsap.set(qs,{scale:0,opacity:0});
+    BLK.concat([cube2]).forEach(b=>gsap.set(b,{x:-300,y:0,opacity:0,rotation:b._rot-25,scale:1,filter:"brightness(1)"}));
+    gsap.set(rk,{y:300,opacity:0});gsap.set(flame,{scaleY:.6,transformOrigin:"50% 0%"});
+    gsap.set(SP,{x:0,y:0,opacity:0,scale:.4});
     tl=gsap.timeline({paused:true,onComplete:built});scene._coverTimeline=tl;
-    /* the doodles draw themselves */
-    doodles.forEach((p,i)=>tl.to(p,{strokeDashoffset:0,duration:.45,ease:"power1.inOut"},.05+i*.1));
-    /* «नमस्ते दोस्तों» (.28-1.2 s): 586, numeral by numeral */
-    rowA.filter(Boolean).forEach((G,i)=>write(G,.36+i*.38,.33));
-    /* «मैं हूँ स्विफ्टी» (1.4-2.4 s): the minus, then 234 under it - numeral under numeral */
-    write(minus,1.48,.18);
-    rowB.filter(Boolean).forEach((G,i)=>write(G,1.72+i*.36,.31));
-    tl.to(stick,Object.assign({duration:.3,ease:"power2.inOut"},ASIDE),2.86);
-    /* «तीन-अंकीय» (3.58 s): each column's two numerals nod in turn */
-    [0,1,2].forEach(i=>nod([rowA[i],rowB[i]],3.6+i*.22));
-    /* «घटाना» (~4.9 s): the minus nods and the chalk draws the line under the sum */
-    nod([minus],4.7,1.3);
-    write(line,4.92,.38);
-    /* «सीखेंगे» (~5.3 s): the "?" under each column, ones first (round 37, point 1: the answer stays "?") */
-    [2,1,0].forEach((i,n)=>write(qs[i],5.42+n*.3,.25));
-    /* the end: the chalk back on the ledge, the star twinkles */
-    tl.to(stick,Object.assign({duration:.5,ease:"power2.inOut"},REST),6.4)
-      .to(star,{scale:1.35,rotation:20,transformOrigin:"50% 50%",duration:.25,yoyo:true,repeat:1,ease:"power1.out"},6.6)
-      .to({},{duration:.35},7.15);
+    /* the screen comes up: the panel pops, the blocks float in from the left, the rocket rises from the clouds */
+    tl.to(panel,{scale:1,opacity:1,duration:.45,ease:"back.out(1.6)"},.05);
+    BLK.concat([cube2]).forEach((b,i)=>tl.to(b,{x:0,opacity:1,rotation:b._rot,duration:.65,ease:"back.out(1.3)"},.15+i*.13));
+    tl.to(rk,{y:0,opacity:1,duration:.85,ease:"power3.out"},.45).to(flame,{scaleY:1,duration:.5,ease:"power2.out"},.7);
+    /* «नमस्ते दोस्तों» (.28-1.2 s): 586, tile by tile */
+    const drop=(t,time)=>tl.to(t,{y:0,opacity:1,scale:1,duration:.34,ease:"back.out(2.2)"},time);
+    rowA.forEach((t,i)=>{if(t)drop(t,.36+i*.38);});
+    /* «मैं हूँ स्विफ्टी» (1.4-2.4 s): the minus, then 234 under it */
+    tl.to(minus,{opacity:1,scale:1,duration:.25,ease:"back.out(2.5)"},1.48);
+    rowB.forEach((t,i)=>{if(t)drop(t,1.72+i*.36);});
+    /* «तीन-अंकीय» (3.58 s): each column in its place's colour - and its block hops: the flat, the rod, the cube */
+    [0,1,2].forEach(i=>{const t0=3.6+i*.22;
+      tl.call(()=>colour(i,true),null,t0)
+        .to([rowA[i],rowB[i]].filter(Boolean),{scale:1.14,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},t0)
+        .to(BLK[i],{y:-26,duration:.16,yoyo:true,repeat:1,ease:"power2.out"},t0);});
+    /* «घटाना» (~4.9 s): the minus nods, the line draws - and one cube is taken away (bright, swelling, fading) */
+    tl.to(minus,{scale:1.35,duration:.14,yoyo:true,repeat:1,ease:"power1.out"},4.7)
+      .to(line,{scaleX:1,duration:.38,ease:"power2.inOut"},4.92)
+      .to(cube2,{scale:1.25,opacity:0,filter:"brightness(1.8)",duration:.42,ease:"power1.out"},4.95);
+    takeBurst.forEach(s=>tl.to(s.e,{keyframes:[{x:s.dx*.6,y:s.dy*.6,opacity:1,scale:1,duration:.18,ease:"power2.out"},{x:s.dx,y:s.dy,opacity:0,scale:.5,duration:.3,ease:"power1.in"}]},5.0));
+    /* «सीखेंगे» (~5.3 s): the "?" under each column, ones first, each with its sparkles */
+    [2,1,0].forEach((i,n)=>{const t0=5.42+n*.3;
+      tl.to(qs[i],{scale:1,opacity:1,duration:.32,ease:"back.out(2.6)"},t0);
+      qBurst[i].forEach(s=>tl.to(s.e,{keyframes:[{x:s.dx*.6,y:s.dy*.6,opacity:1,scale:1,duration:.2,ease:"power2.out"},{x:s.dx,y:s.dy,opacity:0,scale:.5,duration:.34,ease:"power1.in"}]},t0+.08));});
+    /* the end: the rocket's flame flares and it lifts a little - ready to play */
+    tl.to(flame,{scaleY:1.7,duration:.22,yoyo:true,repeat:1,ease:"power1.out"},6.4)
+      .to(rk,{y:-22,duration:.3,yoyo:true,repeat:1,ease:"power2.out"},6.4)
+      .to({},{duration:.3},7.2);
   }
-  /* reduced motion: the finished board at once */
-  const final=()=>{if(tl)tl.kill();stg.querySelectorAll(".cw-dust").forEach(e=>e.remove());
-    paths.forEach(p=>gsap.set(p,{strokeDashoffset:0}));gsap.set(doodles,{strokeDashoffset:0});gsap.set(stick,REST);built();};
+  /* reduced motion: the finished screen at once */
+  const final=()=>{if(tl){tl.progress(1);tl.kill();}gsap.set(SP,{opacity:0});built();};
   build();
   let restart=false;
   document.addEventListener("sg-greeting-start",()=>{if(!finished)restart=true;});

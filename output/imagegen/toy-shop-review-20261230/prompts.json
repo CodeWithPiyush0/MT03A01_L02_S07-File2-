@@ -1,0 +1,73 @@
+{
+  "tool": "built-in imagegen",
+  "prompts": [
+    {
+      "name": "ts_shop",
+      "size": [
+        1280,
+        940
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_shop.webp",
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/codex_guides/ts_shop_guide.png"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Redesign the current toy shop in reference1 into this attractive handcrafted storybook direction, retaining its teal/coral/cream family. Current reference1 looks too much like basic CSS: give it lovingly painted timber, subtle uneven painted edge character and a warm little boutique feel. Reference2 is a STRICT POSITION GUIDE ONLY; remove every guide word, coloured line and marker. Keep it uncluttered: no bunting, pennants, bows, gold trim, curls, diamonds, dots, stars, toy icons or decorative patterns. One simple honey-wood sign, one coral-red/ivory striped fabric awning with soft natural scallops and a little illustrated fabric fold at the outside edges, warm buttercream side posts, a simple painted teal window frame with a narrow honey-wood inside edge, two slim warm wood shelves with quiet teal faces, a low plain painted base. Subtle painterly colour variation but NO heavy shadows or deep artificial bevels. Straight-on front elevation. Canvas1280x940 geometry: sign x340?940,y0?156, middle x450?830,y22?134 is PLAIN wood, no number plate. Awning full width y132?296. Window interior x132?1148,y364?884, warm light ivory, all 3 toy bays EMPTY. Exactly TWO horizontal empty shelves, top surfaces precisely y514 and698, bottom inner sill y884; no vertical dividers. All interior edges aligned to guide. Shop base meets canvas bottom, no floor or external shadow. Picture-book craftsmanship and appealing colour balance, not ornamental clutter."
+    },
+    {
+      "name": "ts_bag",
+      "size": [
+        340,
+        380
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/codex_guides/ts_bag_guide.png",
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_bag.webp"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Design a better warm kraft-paper shopping bag, seen straight from front, canvas340x380. Reference1 is a layout guide ONLY; erase annotations and white label. Reference2 is the OLD REJECTED bag: its dark central patch is a defect and MUST NOT appear. New bag has a real open mouth with folded lip around y100?130 and drop-in point(170,124), a charming curved rope handle rising to y0, slightly tapering paper sides and gently squared folded base touching y380. Make it feel like a nicely illustrated paper bag rather than a rounded CSS panel. Small paper folds/creases are allowed only along the extreme outer edges and bottom edge. CRITICAL ENTIRE FRONT FACE: one UNIFORM LIGHT MATTE KRAFT colour, about #DDB57C. Central zone x40?300,y172?316 is perfectly even in colour and brightness and fully opaque. Absolutely NO central dark spot, circle, patch, shadow, smudge, hole, vignette, radial gradient, inset label rectangle or number plate. No shading at all across the front face, only a very thin side gusset may be a second tan colour. It must look clean when EMPTY WITH NO NUMBER. No print or decoration."
+    },
+    {
+      "name": "ts_teddy",
+      "size": [
+        116,
+        130
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_teddy.webp"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Reimagine this very basic teddy as a charming illustrated BROWN TEDDY TOY, seated facing front. Keep recognisable simple small teddy, but give it a slightly tilted soft round head, endearing rounded ears, little dark bead eyes, a tiny stitched nose and friendly curved mouth, softly shaped paws and a warm oatmeal muzzle/tummy. Gentle irregular plush contours and at most a couple of understated seam strokes give it handmade character; NOT realistic fur. No clothes, bow, extra accessories or loose items. Match warm 2D storybook brush-and-ink style. Canvas116x130, entire toy centered filling most of it, ears inside, seated paws/base exactly on bottom edge y130, transparency around toy. Readable at58x65."
+    },
+    {
+      "name": "ts_ball",
+      "size": [
+        116,
+        130
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_ball.webp"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Reimagine this generic beach ball as a lovely illustrated toy ball: round, three broad RED/CORAL, WARM YELLOW and CREAM curved panels, small cap near the upper-right rather than a mechanical spoke centre. Give the panel shapes a natural hand-drawn flow and a restrained soft colour wash near the outer edges. Clean and appealing at small size, no shiny plastic shine, no central spotlight, no extra pattern, no face. Picture-book illustration rather than CSS conic-gradient icon. Canvas116x130, ball diameter about108, centered, lower edge rests EXACTLY at y130 with transparent breathing room above."
+    },
+    {
+      "name": "ts_block",
+      "size": [
+        116,
+        130
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_block.webp"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Reimagine this basic yellow CSS-looking block as an appealing little WOODEN TOY CUBE illustrated in a gentle three-quarter/isometric view. Broad visible front face in softly painted teal-blue, warm honey wood top and a slightly darker painted side. One simple warm coral five-point star painted on front; no letters or numbers. Slightly softened child-safe corners and one or two understated wood brush strokes only on the top give it tactile handmade character. Keep the drawing 2D with flat softly varied colour planes, not a 3D render or photoreal block. No extra blocks or objects. Canvas116x130, entire cube centered filling most width, lowest edge/corner exactly at y130, transparent around it."
+    },
+    {
+      "name": "ts_car",
+      "size": [
+        130,
+        130
+      ],
+      "refs": [
+        "F:/CG Game/FLN/Grade3/MT03A01_L02_S07 (File2)/assets/codex/ts_car.webp"
+      ],
+      "prompt": "Use case: illustration-story. A candidate game-image asset for an 8-year-old's maths story. Art direction for the WHOLE MATCHING SET: warm hand-painted 2D picture-book illustration, charming slightly organic silhouettes and softly coloured ink edges, subtle gouache brush feel in broad quiet colour areas. Clearly crafted illustration rather than CSS geometry, clipart, a shiny icon or a 3D render. Clean readable forms and playful proportions. Restrained soft shading along EDGES only, no central vignette, no glossy highlights, no bevelled plastic, no photoreal texture, no noisy grain. Interesting through shape and material, NOT through added decoration. Genuine alpha transparent background outside the object; fully opaque painted object. No letters, numbers, logos, labels, surrounding ground shadow or scenery. No faces except the teddy's face. Reimagine this basic red/yellow icon as a delightful little RETRO WOODEN TOY CAR, SIDE VIEW FACING RIGHT. Rounded friendly teal-painted wooden body, warm ivory roof, two pale blue window shapes, chunky dark blue wheels with warm coral hub centres, small honey-wood bumper and a tiny cream front headlight. Interesting, slightly organic toy-car silhouette, restrained painted wood warmth, softly drawn contours; no realism, no chrome, no glossy plastic or heavy shadows. No driver, face, eyes, racing numbers, decorative pattern or writing. One whole toy. Canvas130x130, fills most width with small safe margins, wheels rest precisely on bottom y130, transparent space above."
+    }
+  ]
+}

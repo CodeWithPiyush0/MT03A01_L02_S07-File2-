@@ -1,0 +1,18 @@
+{
+  "status": "review only - not installed",
+  "productionFilesWritten": false,
+  "activeAssetsMatchStart": {
+    "ts_shop": true,
+    "ts_bag": true,
+    "ts_teddy": true,
+    "ts_ball": true,
+    "ts_block": true,
+    "ts_car": true
+  },
+  "bagFront": {
+    "minimumAlpha": 255,
+    "centerBrightness": 165.49696242134064,
+    "surroundingBrightness": 165.76037061921375,
+    "centerDarkening": 0.26340819787310465
+  }
+}

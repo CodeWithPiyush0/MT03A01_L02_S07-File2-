@@ -1,0 +1,44 @@
+[
+  {
+    "file": "assets/codex/ts_shop.webp",
+    "width": 1280,
+    "height": 940,
+    "alpha": true,
+    "exactReviewedCopy": true
+  },
+  {
+    "file": "assets/codex/ts_bag.webp",
+    "width": 340,
+    "height": 380,
+    "alpha": true,
+    "exactReviewedCopy": true
+  },
+  {
+    "file": "assets/codex/ts_teddy.webp",
+    "width": 116,
+    "height": 130,
+    "alpha": true,
+    "exactReviewedCopy": true
+  },
+  {
+    "file": "assets/codex/ts_ball.webp",
+    "width": 116,
+    "height": 130,
+    "alpha": true,
+    "exactReviewedCopy": true
+  },
+  {
+    "file": "assets/codex/ts_block.webp",
+    "width": 116,
+    "height": 130,
+    "alpha": true,
+    "exactReviewedCopy": true
+  },
+  {
+    "file": "assets/codex/ts_car.webp",
+    "width": 130,
+    "height": 130,
+    "alpha": true,
+    "exactReviewedCopy": true
+  }
+]

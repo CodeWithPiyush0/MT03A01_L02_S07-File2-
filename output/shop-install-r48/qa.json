@@ -1,0 +1,70 @@
+[
+  {
+    "mode": "local",
+    "entry": "index.html",
+    "background": "url(\"file:///F:/CG%20Game/FLN/Grade3/MT03A01_L02_S07%20(File2)/assets/codex/ts_shop.webp\")",
+    "toys": 81,
+    "shop": [
+      640,
+      470
+    ],
+    "bag": "assets/codex/ts_bag.webp",
+    "number": "286",
+    "remaining": 39,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "local",
+    "entry": "MT03A01_L02_S07.html",
+    "background": "url(\"file:///F:/CG%20Game/FLN/Grade3/MT03A01_L02_S07%20(File2)/assets/codex/ts_shop.webp\")",
+    "toys": 81,
+    "shop": [
+      640,
+      470
+    ],
+    "bag": "assets/codex/ts_bag.webp",
+    "number": "286",
+    "remaining": 39,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "http",
+    "entry": "index.html",
+    "background": "url(\"http://127.0.0.1:62305/assets/codex/ts_shop.webp\")",
+    "toys": 81,
+    "shop": [
+      640,
+      470
+    ],
+    "bag": "blob:http://127.0.0.1:62305/98763b2b-84ba-4f53-b007-cb1852a1dc7a",
+    "number": "286",
+    "remaining": 39,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "mode": "http",
+    "entry": "MT03A01_L02_S07.html",
+    "background": "url(\"http://127.0.0.1:62305/assets/codex/ts_shop.webp\")",
+    "toys": 81,
+    "shop": [
+      640,
+      470
+    ],
+    "bag": "blob:http://127.0.0.1:62305/172703db-79fd-4b3d-a3cc-011516fc3fec",
+    "number": "286",
+    "remaining": 39,
+    "storySceneRemoved": true,
+    "mounts": 13,
+    "errors": [],
+    "missing": []
+  }
+]
