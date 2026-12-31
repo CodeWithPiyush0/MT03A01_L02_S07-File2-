@@ -1,3 +1,373 @@
+# MT03A01_L02_S07 — round 53: the retry takes any blocks; the Check button's shade; sounds for T1's toys (2026-12-31)
+
+Source: the user's message of 2026-12-31: "see after mistake in removing the blocks, the blocks reset, the user should be able to remove any blocks, not specific one but after fixed number of removal the tapping on blocks will be disabled just like it was earlier" / "there is some kind of glitch or something on check button, it gets dark gray when appear then its shade changes" / "also I need sfx when toys appears and when removed so please add it asap". File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on rounds 49–52, which are not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r53/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | G1–G6 | "after mistake in removing the blocks, the blocks reset, the user should be able to remove any blocks, not specific one but after fixed number of removal the tapping on blocks will be disabled just like it was earlier" | ✅ | After a wrong Check, the blocks come back and the hint plays. Then **any** of the column's blocks take taps, up to the number to take. At that number the column takes no more taps and the step ends, with no Check, as before. Probe: an autoplayer that taps the column's **first** blocks, which the old rule would have ignored.<br>• G1 ones: 6 taken, wrong Check, restored, «पाँच इकाइयाँ घटाइए।», then 5 taken from the front, the step ends, then the tens (`r53/g1first.txt`).<br>• G1 and G4 complete all three columns this way, 0 errors (`r53/g1first.txt`, `r53/g4first.txt`). |
+| 2 | G1–G6 | "there is some kind of glitch or something on check button, it gets dark gray when appear then its shade changes" | ✅ | **Cause:** the pop-in animation took the greyed-out button to full opacity, a solid dark grey. When the animation ended, the button dropped to its real greyed-out shade (opacity 0.45). The first block repeated the pop, so the button also blinked out and back in.<br>**Now:** the button fades in to its own light grey and stays that shade. The first block brings it smoothly to gold with a bounce.<br>**Measured every frame (G3 ones):** opacity 0 → 0.45 over 0.55 s, never above 0.45; on the first block, 0.45 → 1 and grey → gold in 0.25 s, with no dip (`r53/ck.py`; frames `r53/ck_sheet.png`). |
+| 3 | T1 | "I need sfx when toys appears and when removed" | ✅ | **Appear:** 7 soft bubble pops spread over the one-second sweep of toys onto the shelves, with «दो सौ छियासी खिलौने थे।». Before, there was one faint bloop.<br>**Removed:** the lesson's fly sound as the stream of toys lifts off, again half-way, and a soft block plop each time the bag gives (6 plops), with «… बिक गए।».<br>Logged: 7 × `tt_bubble_pop`, 2 × `tt_tray_fly`, 6 × `sfx_block`, in step with the line (`r53/t1sfx.txt`). T1 plays to nav live, 0 errors (`r53/t1full.txt`). |
+
+## How I read the points (correct any)
+- **1, "any blocks":** any block of the column being worked on. On G3–G6 a tap on another column is still a wrong tap, as before. This corrects round 52's reading of the Lead's "only the required number of blocks should be tappable" (round 52 allowed only the last blocks).
+- **3, "removed":** the toys sold out of the shop into the bag. "Appear": the toys coming onto the shelves.
+
+## Decisions (round 53)
+- **Sounds:** files the lesson already ships and uses, so nothing new is added:
+  - `tt_bubble_pop` for the toys appearing, at volume 0.24–0.30;
+  - `tt_tray_fly`, the blocks' fly sound in this lesson, at 0.50 and 0.40;
+  - `sfx_block`, the block sound, at 0.30.
+  The volumes keep them under the voice line they play with.
+- **The sounds ride the animation timelines.** They stay in step with the toys, and none plays if a timeline is skipped to its end or the scene has gone. With reduced motion, one pop and one fly sound play instead.
+- **The Check's pop:** a pop of its own (`pvChkPop`, a fade from 0 with no fixed end, so it ends at the button's own shade). The first block wakes it with the lesson's button bounce (`pvBtnPop`) instead of popping again. Other buttons are unchanged.
+- **Cache:** `20261231r53` in both HTML files.
+
+## Card diff (round 53)
+- None. card.json is the same as in round 52 (checked against round 52's card diff).
+
+**Changed beyond the points:** none.
+
+## EAR-CHECK (round 53)
+- **T1's story:** listen to the toy sounds under «एक दुकान में दो सौ छियासी खिलौने थे। उनमें से एक सौ बावन खिलौने बिक गए। …». They are existing lesson sounds, but nobody has heard them at these levels with this line.
+
+## Verification (round 53)
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json are CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "13 slides {'tutorial': 3, 'guided': 6, 'practice': 4} · 147 VO lines · 0 not on disk yet".
+- **Probes, all 0 errors:**
+  - G1 and G4 with one wrong Check per column and front-block retries;
+  - the Check button sampled every frame;
+  - T1's sounds logged, and T1 played to the end;
+  - the sweep: all 13 slides mount in both files.
+- **Limits:**
+  - autoplay only (script clicks, muted headless Chrome), no human play-through;
+  - not tried on a tablet;
+  - the new sounds have not been listened to by a person.
+
+## Observations: noticed, NOT changed
+- None new. Round 52's observations still stand.
+
+# MT03A01_L02_S07 — round 52: the Lead's feedback + the SME's changed VOs (2026-12-31)
+
+Source: the user's message of 2026-12-31: "I got the following feedback again from the Lead:" (pasted: Global Changes 1–2, Title Page, T1, T2, G1, G2, Screen Transition, P1 → G4, P2 → G5, Global Implementation Notes 1–5) and "also there are many VOs that were changed and trimmed to I've added those as well so implement those as well" (34 recordings in `assets/voiceover/voiceovers/`). The user's answers of the same day: title page "keep the current title screen just remove ? and put box there"; T1 "Do not change the position of any text in T1, its perfect"; retry hint "Replay the step's own line"; G5 hundreds «अब सैकड़े घटाइए।». File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on rounds 49–51, which are not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r52/…`; "autoplay" = headless Chrome, muted, voice at 1.6×.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | Global | "Borrowing Animation: When borrowing takes place, a dotted rectangle should appear around the regrouped blocks. When the VO explains the total, the dotted rectangle should disappear, and all the blocks should appear together as one group." | ✅ | The dotted rectangle comes round the column as the borrowed block breaks into ten (T2, T3, G2, G3, G4, G6). It goes, and the column closes up into one group, as the line naming the new total starts. For example, G2's «अब यहाँ पंद्रह इकाइयाँ हो गईं।»: ring on at 14.06 s, vo_g2_now_o starts at 18.93 s, ring gone at 19.10 s (`r52/run_ev.py`, which logs every clip start).<br>**New this round, G3:** G3 has no such line, so its ring used to go straight after the break. It now stays until «**तेरह** में से आठ दहाइयाँ घटाइए।» and goes at «तेरह»: ring on at 21.67 s, gone 0.17 s into vo_g3_rm_t (`r52/ok_5.txt`).<br>The other pages already worked this way (round 47). G4 and G6: see Observations. |
+| 2 | Global | "Removing Blocks: When blocks are removed, they should initially turn grey. Once the removal process is complete, the greyed-out blocks should disappear, and the remaining blocks should be center-aligned." | ✅ | A block turns grey when tapped. When a column's take-away is complete, its grey blocks fade and the rest close up in the middle of the column, before anything else happens. "Complete" means a right Check, the retry's last block, or (on the T pages) the last block.<br>• G1: right Check at 41.44 s; the grey blocks are gone at 42.26 s; «अब छह में से एक दहाई घटाइए।» starts at 43.29 s (`r52/ok_3.txt`).<br>• Frames: `r52/t2/end.png` (T2's table at the end, centred) and `r52/g4/05_change.png` (the tens close up as 3 + 2 in the middle). |
+| 3 | Title | "Replace the existing green board with a modern, digital-style board." | ⚑ | The user: "keep the current title screen". The chalkboard stays. |
+| 4 | Title | "Replace the question mark (?) with a dotted box." | ✅ | The three "?" under the cover's sum are now three dotted boxes. Each box is written dash by dash with the chalk stick, inside the same burst of sparkles as before (5.42–6.28 s).<br>• Frame: `r52/cov_crop.png`.<br>• Reduced motion: the finished board with the three boxes (`r52/covchk/reduced.png`).<br>• While the cover waits for Play, the boxes bob as the "?" did. After Play the cover stops moving (`r52/covchk/after_play.png`: 1 state in 3 s). 0 errors. |
+| 5 | Title | "Add suitable animations to make the title screen more engaging." | ⚑ | The user: "keep the current title screen". Its chalk writing, rocket, sparkles and idle loop stay as they are. |
+| 6 | T1 | "When the VO says "दो सौ छियासी खिलौने थे।" Display 286 below the visual." | ⚑ | The user: "Do not change the position of any text in T1". 286 already comes up on the shop sign as these words are said. |
+| 7 | T1 | "When the VO says "उनमें से एक सौ बावन खिलौने बिक गए।" Show 152 toys being removed from the stall. Display "− 152" below the visual, alongside 286." | ⚑ | Same answer. The toys already stream from the shelves into the bag, and 152 comes up on the bag, at these words. |
+| 8 | T1 | "When the VO says "अब कितने खिलौने बचे?" Display "= ?" to complete the number sentence. The complete equation should be 286 − 152 = ?" | ⚑ | Same answer. The "?" already comes up at this sentence. |
+| 9 | T1 | "When the VO says "आइए, पता करते हैं।" Highlight the complete equation 286 − 152 = ?. Once the VO finishes, transition to the next screen." | ✅ | At «आइए, पता करते हैं।» (8.21 s into vo_t1_story), the sign's 286, the bag's 152 and the "?" glow gold together, where they stand. The numbers fly down into the sum only after the clip has ended; then «अब दो सौ छियासी …» (vo_t1_story1). Frame `r52/story_hl.png`; `r52/story.py`. Nothing in T1 moved (the user's answer). |
+| 10 | T1 | "The hand nudge should appear only after the instructional VO finishes, not before or during it. For example, when the VO says "8 में से 5 दहाइयाँ घटाइए।", the hand nudge should appear on the Tens bundles only after the VO is completed." | ✅ | T1 «अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ घटाइए।»: no hand while the clip plays; the hand is on the tens once it has ended. It used to come as the line began (round 20). `r52/n_t1.txt`, frame `r52/nudge_0_vo_t1_rm_t.png`. |
+| 11 | all | "Apply the same logic across all screens wherever applicable." | ✅ | Every hand in the lesson now waits for its line to end:<br>• the borrow taps: T2's tens hand comes after vo_t2_tap_t (`r52/n_t2.txt`);<br>• the take-away steps: the reminder hand starts only after the step's line;<br>• the keypad pages: the hand taps the answer box after «कितनी इकाइयाँ बचीं? …», then the keypad opens (`r52/n_g4.txt`, `r52/nudge_6_vo_ask_o.png`).<br>Swiftie's demonstrations on T1 (building 286, taking the two ones on «एक, दो») are not nudges and stay in step with their words. |
+| 12 | T2 | "vo_t2_left_t: "बची चार दहाइयाँ।"" | ✅ | The SME's recording `vo_t2_left_t` «बचीं चार दहाइयाँ।» plays after T2's tens are taken away (`r52/t2.txt`). |
+| 13 | T2 | "vo_t2_left_h: "बचा एक सैकड़ा।"" | ✅ | The SME's recording `vo_t2_left_h` «बचा एक सैकड़ा।» plays after T2's hundreds are taken away (`r52/t2.txt`). |
+| 14 | T2 | "VO Removal: Delete vo_t2_rule completely." | ✅ | Gone from the card (clip, text, its lights) and from `assets/voiceover/`. T2 autoplays to the end without it: nav live at 94 s, 0 errors (`r52/t2.txt`). |
+| 15 | G1 | "When the child starts removing blocks from any place-value column (Hundreds, Tens, or Ones), a Check button should become active below that column. The Check button should activate as soon as the child removes at least one block." | ✅ | The lesson's gold ✓ Check button sits under the column of the step, greyed out from the step's start. The first block taken makes it active (it pops). The probe logs show "CHK-off" turning to "CHK-on" at the first block (`r52/ok_3.txt`). Frames: `r52/g1a_sheet.png`, `r52/g4/05_change.png`. |
+| 16 | G1 | "When the child taps the Check button: Correct removal: Proceed to the next step." | ✅ | Right count + Check: a soft tone, the button goes, the grey blocks clear, then the next column or the answer cards. All 18 take-away steps of G1–G6 pass with the right count: 18 × `pv_check … "correct":true`, every page moves on, 0 errors (`r52/ok_3.txt` … `ok_8.txt`). In those runs Check was tapped 0.31–0.67 s after the last block. |
+| 17 | G1 | "Incorrect removal: Restore all blocks to their original positions. Play the relevant instructional VO: Ones: "पाँच इकाइयाँ घटाइए।" Tens: "एक दहाई घटाइए।" Hundreds: "दो सैकड़े घटाइए।" … After the hint, only the required number of blocks should be tappable. The Check button should no longer appear during this guided retry." | ✅ | Wrong count + Check, in order:<br>• the soft wrong sound;<br>• that try's blocks come back in colour;<br>• the button goes;<br>• the SME's short line plays: `vo_g1_rm_o_wa` «पाँच इकाइयाँ घटाइए।», `vo_g1_rm_t_wa` «एक दहाई घटाइए।» or `vo_g1_rm_h_wa` «दो सैकड़े घटाइए।»;<br>• only the blocks to take pulse and take taps, and the step ends at the last one, with no Check.<br>`r52/wr_3.txt`: three wrong Checks (6 for 5, 2 for 1, 3 for 2), the three lines, the page completes, 0 errors. |
+| 18 | G1 | "Removed Blocks: Removed blocks should initially appear greyed out. Before the answer cards/options appear, all greyed-out blocks should disappear from the table. Do not wait until the child selects an answer to remove them. Apply this logic consistently across all relevant screens." | ✅ | Each column's grey blocks go as soon as that column is done (row 2), so the answer cards come to a clean table: `r52/g1_cards.png`. The same on T1–T3 and G1–G6. |
+| 19 | G2 | "Display 345 blocks in PV table pehle se." | ✅ | G2 opens with 345 on the table (3 hundreds, 4 tens, 5 ones), on screen during its first line: "live h3t4o5" at 1.35 s (`r52/g2.txt`). There is no build step. |
+| 20 | G2 | "Delete the VO vo_g2_build." | ✅ | Gone from the card and from `assets/voiceover/`, together with G2's build reminders (Card diff). |
+| 21 | G2 | "Check Button Interaction: Apply the same Check button logic as G1. If the child removes the correct number of blocks and taps Check, proceed to the next step. If incorrect: Restore all blocks. Remove the Check button. Allow only the required number of blocks to be removed during the retry." | ✅ | As G1. The retry's hint is the step's own line again (the user's answer).<br>• Wrong: ones 8 for 7, tens 2 for 3 → retries (`r52/g2.txt`).<br>• Right counts: `r52/ok_4.txt`. |
+| 22 | G2 | "Hundreds Column: The Check button should be active from the beginning because no hundreds need to be removed. If the child removes any Hundreds blocks and then taps Check, play: "इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।" Restore the blocks and continue with the correct interaction." | ✅ | After «सैकड़ों में से शून्य सैकड़ा घटाना है। शून्य यानी कुछ नहीं।», the Check button is active and pulsing, and the hundreds heading is lit.<br>• Check with none taken: right (`r52/ok_4.txt`).<br>• Check with one taken: «इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।» (`vo_zero_h`) plays, the hundred comes back, and the page goes on to the answer cards (`r52/g2.txt`). |
+| 23 | Transition | "Move the transition screen/VO "अब आपकी बारी।" to after G6 and before the Game." | ✅ | «वाह! अब आपकी बारी।» (the practice gate) now plays between G6 and P4, the rocket game (`r52/ok_8.txt`). It no longer plays between G3 and G4 (it used to come before P1), and none plays G4 → G5 → G6 (`r52/ok_5.txt`–`ok_7.txt`). |
+| 24 | P1 → G4 | "Rename P1 to G4." | ✅ | Page 7 is `G4`, phase guided. Its clips keep their file names (`vo_p1_…`). |
+| 25 | G4 | "Delete the VO vo_p1_order." | ✅ | Gone from the card and from `assets/voiceover/`. |
+| 26 | G4 | "Once the child finishes removing the required Ones blocks: Remove the greyed-out blocks. Then display the keypad. Apply the same logic to Tens, Hundreds, and all subsequent relevant screens." | ✅ | For each column: the take-away, Check, the grey blocks fade, the column closes up; then the hand taps the answer box and the keypad opens.<br>• G4 timings: Check at 24.38 s → «कितनी इकाइयाँ बचीं? …» at 26.83 s; the same for tens (35.40 → 37.70 s) and hundreds (46.80 → 49.01 s) (`r52/ok_6.txt`).<br>• Frames: `r52/g4_sheet.png`.<br>• G5 and G6 work the same way (`ok_7`, `ok_8`). |
+| 27 | P2 → G5 | "Rename P2 to G5." | ✅ | Page 8 is `G5`, phase guided. Its clips keep their file names (`vo_p2_…`). |
+| 28 | G5 | "Delete the VO vo_p2_zero_h." | ✅ | Gone from the card and from `assets/voiceover/`. The hundreds step opens on «अब सैकड़े घटाइए।» (`vo_vs_go_h`, the user's answer). |
+| 29 | G5 | "Hundreds Column: Keep the Check button active from the beginning, as zero Hundreds need to be removed. If the child removes any Hundreds blocks and taps Check, play: "इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।" Restore the blocks and allow the child to continue correctly." | ✅ | The Check button is active and pulsing from the step's start ("CHK-on+p", `r52/g5.txt`).<br>• One hundred taken + Check: `vo_zero_h`, the hundred comes back, then «कितने सैकड़े बचे? …» and the keypad (`r52/g5.txt`, `r52/wr_7.txt`).<br>• None taken + Check: right (`r52/ok_7.txt`). |
+| 30 | Notes | "1. Hand nudges should appear only after instructional VOs finish." | ✅ | Rows 10 and 11. |
+| 31 | Notes | "2. Check buttons should validate block removal before moving to the next step." | ✅ | Rows 15, 16, 21, 22, 26 and 29: every take-away step of G1–G6 has the Check. |
+| 32 | Notes | "3. Incorrect removal should reset the blocks and provide the relevant instructional hint." | ✅ | Rows 17 and 21: the `_wa` lines on G1, the step's own line on G2–G6 (`r52/wr_3.txt`, `r52/wr_7.txt`, `r52/g2.txt` … `g6.txt`). |
+| 33 | Notes | "4. Greyed-out blocks must disappear before answer options or keypads appear." | ✅ | Rows 2, 18 and 26. |
+| 34 | Notes | "5. Apply these interaction rules consistently across all Guided and Practice screens." | ✅ | G1–G6 all have the Check, the retry, the per-column clean and the hands after the lines (`data.check` on all six). P4–P6 (the rocket game) have no blocks to take away, so none of these rules apply there. |
+| 35 | VOs | "also there are many VOs that were changed and trimmed to I've added those as well so implement those as well" | ✅ | All 34 recordings are in, each finished with `tools/build_vo.py`:<br>• 29 replace existing clips (texts in Card diff);<br>• 3 are G1's short retry lines (row 17);<br>• 2 are T2's new lines (rows 12–13).<br>Each was transcribed offline, and the card's text follows what is said (`r52/tx/`). |
+
+## How I read the points (correct any)
+- **"after G6":** P3 becomes G6 too, so the guided part is G1–G6 and the rocket game (P4–P6) is what follows «अब आपकी बारी।». P4–P6 keep their ids.
+- **Check button (rows 15–17, 21, 31–34):** on every take-away step of G1–G6 (note 5). It sits under the column being worked on from the step's start, greyed out, and turns active at the first block taken. The order stays ones → tens → hundreds; "any place-value column" is whichever column the step is on. The child may take away as many blocks as the column has; Check decides.
+- **Wrong Check:** the blocks taken in that try come back in colour, the Check button goes, and the hint plays. Then only the blocks to take pulse and take taps; the step ends as soon as that many are taken. It counts as a wrong try: the soft wrong sound and Swiftie's try-again face.
+  - On G4–G6, the page's right-answer line then comes without «शाबाश», as after any wrong try there.
+  - On G1–G3, the answer card judges only its own first try, as before this round. So «शाबाश» still comes if the card is right the first time (see Observations).
+- **Zero step (G2 and G5 hundreds, rows 22, 29):** the Check button is active from the start. Tapped with none taken, the step is right. Tapped with some taken: the zero line plays, the blocks come back, and the step ends by itself (the retry rule leaves no block to take and no Check).
+- **Grey blocks (rows 2, 18, 26, 33):** per column. As soon as a column's take-away is right (Check, or the retry's last block; on T pages, the last block), its grey blocks fade and the rest close up in the middle. Then comes the «… बचीं …» line, the keypad, or the next column. So the cards on G1–G3 and the keypad on G4–G6 come to a clean table.
+- **Nudges (rows 10, 11, 30):** Swiftie's hand that does the step on T1 (building 286, taking the two ones on «एक, दो») is a demonstration, not a nudge, and stays in step with its line.
+- **T1 point 9:** within the user's "do not change the position of any text": at «आइए, पता करते हैं।» the sign's 286, the bag's 152 and the "?" light together where they stand; the scene moves on to the sum only after the clip ends.
+- **"When the VO explains the total" (row 1):** the line that says the column's new number («अब यहाँ पंद्रह इकाइयाँ हो गईं।»; on G3, «तेरह में से …»).
+
+## Decisions (round 52)
+- **Retry hint on G2–G6:** the step's own line again (the user's answer). On G1, the SME's short lines `vo_g1_rm_o_wa`, `_t_wa`, `_h_wa`.
+- **G5 hundreds:** opens on «अब सैकड़े घटाइए।» (`vo_vs_go_h`, already recorded; the user's answer).
+- **«इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।»** has no recording: an Edge TTS stand-in, `vo_zero_h`, for G2 and G5 (the user's rule of 2026-11-17: "if the Gemini key is not working, generate using edge tts; we'll change it later"). On the EAR-CHECK list.
+- **The SME's texts:** written from what each clip says (offline transcripts), in the lesson's spelling («दहाइयाँ», «घटाइए»). Three say something other than the old text plus «हटा» → «घटा»:
+  - `vo_g1_sub` starts «अब इनमें …» (was «और अब …»);
+  - `vo_p1_lent_o` says «अब इसमें से आठ …» (was «अब ग्यारह में से आठ …»). Checked against a transcript of the old take (`r52/tx2/`);
+  - `vo_g1_built` is only «बहुत बढ़िया!» (its «आपने संख्या चार सौ उनहत्तर बना ली।» is gone).
+  The rest of the trims are in the Card diff.
+- **«बची चार दहाइयाँ।»** is written «बचीं चार दहाइयाँ।» (plural, as T1's «… बचीं, चार इकाइयाँ।»). The recording is the SME's; only the written text differs.
+- **Round 51's splices:** the two spliced T1 clips are replaced by the SME's new takes of the same text. The splices stay in `vo_source/spliced_r51/`.
+- **Page ids only:** G4–G6 keep their clips' file names (`vo_p1_…`, `vo_p2_…`, `vo_p3_…`), so no clip was renamed or re-recorded for the rename.
+- **The Check button:** the lesson's own gold ✓ pill (`.pvh-check`), with «जाँचें» as its screen-reader label. It sits 14 px under the column. There is no Check on the T pages, which are demonstrations.
+- **Found in verification:** a Check tap within 380 ms of the last block tap was lost (the block taps' double-tap guard), so a quick child would have seen Check do nothing. Such a tap now waits out the guard and counts. Every earlier probe had only tried wrong Checks; the right-count runs (`ok_3` … `ok_8`) found it, and they pass after the fix.
+- **Files kept (not in git; `vo_source/` is ignored):**
+  - the SME's 34 mp3s, moved out of `assets/voiceover/voiceovers/` so they don't ship: `vo_source/sme_r52/`;
+  - the 33 replaced or deleted oggs: `vo_source/replaced_r52/`. Copy them back to undo.
+- **ASSET_SIZES:** regenerated (250 files); app.js put back to CRLF afterwards.
+- **Cache:** `20261231r52` in both HTML files. Voice clips carry no version, so hard-refresh once.
+
+## Card diff (round 52)
+Against HEAD (4f0cfa0), so it also holds round 51's two T1 texts. Rounds 49–50 changed nothing in the card.
+- **`phase_distribution`:** guided 3 → 6, practice 7 → 4 (rows 23, 24, 27).
+- **Slides 7–9:** `id` P1/P2/P3 → G4/G5/G6, `phase` practice → guided (rows 23, 24, 27).
+- **Clips removed:** `vo_t2_rule` (14), `vo_g2_build` (20), `vo_p1_order` (25), `vo_p2_zero_h` (28).
+- **Clips added:** `vo_t2_left_t`, `vo_t2_left_h` (12, 13); `vo_g1_rm_o_wa`, `_t_wa`, `_h_wa` (17); `vo_zero_h` (22, 29).
+- **`audio_text`, 29 texts (row 35):**
+  - 19 only «हटा…» → «घटा…»: T1 `rm_o`, `rm_t`, `rm_h`, `left_o`, `left_t`, `left_h`; T2 and T3 `rm_o`, `rm_t`, `rm_h`; G1 `rm_o`, `rm_t`, `rm_h`; G2 `rm_o`, `rm_t`; G3 `rm_t`, `rm_h`. T1 `rm_t` and `rm_h` were already round 51's.
+  - 10 trimmed or reworded:
+    - `vo_g1_built` «बहुत बढ़िया!»;
+    - `vo_g1_sub` «अब इनमें दो सौ पंद्रह घटाते हैं। …»;
+    - `vo_g2_sub` «सैंतीस में तीन दहाइयाँ और सात इकाइयाँ हैं।»;
+    - `vo_p1_lent_o` «अब इसमें से आठ इकाइयाँ घटाइए।»;
+    - `vo_p2_intro` «पाँच सौ तिरसठ में से बयालीस घटाइए।»;
+    - `vo_p2_go_o` and `vo_p3_go_o` «इकाइयाँ घटाइए।»;
+    - `vo_p2_go_t` and `vo_p3_now_t` «अब दहाइयाँ घटाइए।»;
+    - `vo_p3_go_h` «अब सैकड़े घटाइए।».
+- **Slide audio roles:**
+  - T2 + `left_t`, `left_h`, − `rule`;
+  - G1 + `wa_o`, `wa_t`, `wa_h`;
+  - G2 − `build`, − `mk_h`, `mk_t`, `mk_o` (the build's reminders, row 19), + `zw_h`;
+  - G4 − `order`;
+  - G5 − `zero_h`, + `go_h` (the user's answer), + `zw_h`.
+- **`data`:** `check: true` on G1–G6 (rows 15, 21, 34); G2 `build` "child" → false (row 19).
+- **Mechanical consequences:**
+  - lights removed: T2 `lit_rule` (row 14); G2 `lit_build` (row 20); G1 `lit_built` (the trimmed line no longer says 469);
+  - number lights removed: G5 `ab_go_o`, `ab_go_t` and G6 `ab_go_o`, `ab_now_t`, `ab_go_h` (the trimmed lines no longer say «X में से Y»);
+  - re-timed to the reworded or trimmed lines: G1 `sub`; G2 `sub`, `subPlaces`, `lit_sub`; G4 `ab_lent_o`; G5 `ab_intro`;
+  - 49 other cue times move by 0.001–0.016, because the new takes are paced differently;
+  - `audio_last` changes for 3 clips.
+
+**Changed beyond the points:**
+- **tools/lessons.py, the `sub` cue rule:** when a `sub` line is one sentence that names places, the place lights are found in that sentence. Without this rule, G2's trimmed «सैंतीस में तीन दहाइयाँ और सात इकाइयाँ हैं।» would light no places. G2's tens and ones still light at «तीन दहाइयाँ» and «सात इकाइयाँ», as before. No other page's cues change.
+
+## EAR-CHECK (round 52)
+- **`vo_zero_h`** «इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।»: an Edge TTS voice (hi-IN-SwaraNeural), not the SME. It is heard on G2 and G5 only after hundreds are taken away and Check is tapped. It needs the SME's recording; `lesson_vo_manifest.xlsx` lists it as the 1 clip to record.
+- **The 34 SME clips:** finished by the pipeline. Their transcripts match the card, but nobody here has listened to them. Worth a listen:
+  - `vo_g1_built`: trimmed to «बहुत बढ़िया!»;
+  - `vo_g1_sub` and `vo_p1_lent_o`: new wording (Decisions);
+  - `vo_t2_left_t`: «बची/बचीं».
+
+## Verification (round 52)
+- **Build:** "13 slides {'tutorial': 3, 'guided': 6, 'practice': 4} · 147 VO lines · 0 not on disk yet". Manifest: "147 clips, 1 to record".
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json are CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - the sweep (`sweep.py`): all 13 slides mount in both files, 0 errors.
+- **Autoplay, all 0 errors:**
+  - T1, T2, T3 to nav live (85 s, 94 s, 100 s);
+  - G1–G6 with right counts (`ok_3` … `ok_8`);
+  - G1–G6 with one wrong Check per column (`g2` … `g6.txt`, `wr_3`, `wr_7`);
+  - nudge timing (`n_t1`, `n_t2`, `n_g4`);
+  - T1's story (`story.py`);
+  - the cover: film, reduced motion, idle and after Play (`r52/cov`, `r52/covchk`).
+- **Transcription:** all 34 new clips, offline (ffmpeg whisper, large-v3-turbo; no audio left the machine).
+- **Limits:**
+  - autoplay only: clicks from a script, not a child's touches, and no human play-through;
+  - not tried on a tablet;
+  - no person has listened to the new clips yet.
+
+## Observations: noticed, NOT changed
+- **«शाबाश» after wrong Checks, G1–G3:** the right-answer line there depends only on the answer card's first try, so a child who got every Check wrong still hears «शाबाश». On G4–G6 any wrong try drops it. Say if wrong Checks should count on G1–G3 too.
+- **G4, a tap on the ones before borrowing** counts as a wrong try (round 45: «एक दहाई के बंडल को इधर लाइए।»). So a child who finds the borrow by trying never hears «शाबाश» on G4. Now that G4 is a guided page, you may want that tap not to count.
+- **G4 and G6 after the borrow:** the SME's new lines («अब इसमें से आठ इकाइयाँ घटाइए।», «अब दहाइयाँ घटाइए।») no longer say the new total (ग्यारह). So on these two pages the dotted rectangle goes as that line starts, without the total being said (row 1).
+- **G5 and G6 step lines** («इकाइयाँ घटाइए।», «अब दहाइयाँ घटाइए।», «अब सैकड़े घटाइए।») no longer say how many to take. The child reads the count from the sum. That is the SME's trim.
+- **T1's «… बचीं» lines** say «छह में से दो इकाइयाँ घटाने पर …». The grey blocks now go before this line, so the «छह» is no longer on the table while it is said.
+- **P4–P6** keep their ids, so the lesson's P pages now start at P4.
+- **«हटा…» left over:** only in code comments and history notes, and in the two «−» buttons' screen-reader labels («… हटाइए», app.js lines 7497 and 8635). None of it is shown or spoken.
+
+# MT03A01_L02_S07 — round 51: «हटाइए» → «घटाइए», a trial on two T1 lines (2026-12-30)
+
+Source: the user's message of 2026-12-30: "wherever the word is "hataiye" ya "hataye" we need to replace it with "Ghataiye" ya "ghataye" / do this for 1-2 places, I'll hear it and decide should I do it for complete file or not". File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on rounds 49–50, which are not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r51/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | T1 | "replace it with "Ghataiye" … do this for 1-2 places" | ✅ | Two T1 lines, heard one after the other in the take-away:<br>• `vo_t1_rm_t` «अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ **घटाइए**।» (was «… हटाइए।»)<br>• `vo_t1_rm_h` «दो सैकड़ों में से एक सैकड़ा **घटाइए**।» (was «… हटाइए।»)<br>Still the SME's voice: see Decisions. An offline transcript of each new clip reads «घटाइए» with every other word unchanged (`r51/*_new.txt` vs `*_old.txt`). Autoplaying T1 plays both new clips (at 46 s and 58 s), the page completes, 0 errors. |
+
+## How I read the point (correct any)
+- **"1-2 places":** both on T1, the first page, so one play of T1 hears both. The 19 other «हटाइए» lines are unchanged until you decide.
+- **"hataye" (हटाए):** this form is not in the lesson.
+- **Related forms, left as they are (ask if they should change too):** «हटाते» (`vo_t1_rm_o`), «हटाने» (`vo_t1_left_o`, `_left_t`, `_left_h`), «हटाना» (`vo_p2_zero_h`).
+
+## Decisions (round 51)
+- **No new voice.** Every clip in the lesson is the SME's recording. There is no Gemini key here, and Edge TTS would sound like a different person in the middle of T1. So the SME's own «घ» was used: `vo_t1_rm_t` already says «घटाइए» at the end of its first sentence.
+- **Only the different sound is swapped.** «हटाइए» and «घटाइए» differ only before «ट». In each line, the stretch from the start of «ह» to the middle of the «ट» closure (0.14–0.17 s) was replaced with the SME's «घ(अ)» from that first sentence.
+  - The start joins with an 8 ms crossfade into the «घ» closure; the end joins silence to silence.
+  - Pitch matches: 169–178 Hz inserted vs 165–185 Hz around it.
+  - Each line keeps its own «दहाइयाँ» / «सैकड़ा» and its own «टाइए».
+  - No clicks at the joins: every sample step there is under the recording's normal 99.5th percentile.
+  - Lengths: `vo_t1_rm_t` 5.592 → 5.611 s, `vo_t1_rm_h` 3.386 → 3.379 s.
+- **Processing:** the edited sources were finished with `tools/build_vo.py`'s own `finish()` (re-finishing the untouched sources reproduces the shipped durations to the millisecond).
+- **Kept on disk (not in git; `vo_source/` is ignored):**
+  - the edited 16-bit WAVs and the script that made them: `vo_source/spliced_r51/`;
+  - the two replaced oggs: `vo_source/replaced_r51/`, byte-checked. Copy them back to undo.
+- **Text:** `tools/lessons.py` has the two new texts; `card.json`, `tools/vo_script.json` and `lesson_vo_manifest.xlsx` are regenerated (145 clips, 0 to record). These lines are not shown on screen, so nothing visible changes.
+- **ASSET_SIZES:** the two new sizes. `tools/gen_asset_sizes.js` writes its table with LF line endings, so app.js was put back to CRLF afterwards.
+- **Cache:** `20261230r51` in both HTML files. Voice clips carry no version, so a browser that already played T1 may serve the old clips from its cache until a hard refresh.
+
+## Card diff (round 51)
+- **`assets.audio_text`:** `vo_t1_rm_t`, `vo_t1_rm_h`, the two texts.
+- **Mechanical consequence:** two cue times on T1 move by 0.001 (0.461 → 0.46, 0.686 → 0.685), because the clip lengths changed.
+
+**Changed beyond the point:** none.
+
+## EAR-CHECK (round 51)
+- **`vo_t1_rm_t` and `vo_t1_rm_h`:** edited SME recordings, not new takes. Listen for the joins just before «टाइए», and for whether the swapped «घ» sounds like the same breath as the rest of the line.
+
+## Verification (round 51)
+- **Offline transcription** (ffmpeg whisper, large-v3-turbo; no audio left the machine):
+  - old: «… पाँच दहाईयां हटाईए.» / «… एक सैंकडा हटाईए।»;
+  - new: «… पाँच दहाईयां घटाईए.» / «… एक सैंकडा घटाईए।».
+- **Spectrograms of the joins:** `r51/new_rmt.png`, `r51/new_rmh.png` (before: `r51/rmt_s2.png`, `r51/rmh.png`).
+- **T1 autoplay** (`r47/ring.py`, VO at 1.6×): every clip in order, both new ones included, nav live at 71 s, 0 errors.
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json are CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "145 VO lines · 0 not on disk yet".
+- **Limits:** nobody has listened to the two clips yet; that is the point of this trial.
+
+## Observations: noticed, NOT changed
+- **19 lines still say «हटाइए»:**
+  - T2 `rm_o`, `rm_t`, `rm_h`;
+  - T3 `rm_o`, `rm_t`, `rm_h`;
+  - G1 `rm_o`, `rm_t`, `rm_h`;
+  - G2 `rm_o`, `rm_t`;
+  - G3 `rm_t`, `rm_h`;
+  - P1 `lent_o`;
+  - P2 `go_o`, `go_t`;
+  - P3 `go_o`, `now_t`, `go_h`.
+
+  All 19 end with «… हटाइए।», so the same splice can do them all if you like the trial. Or the SME can re-record them.
+- **Two «−» buttons** have a screen-reader label «… हटाइए» in app.js (not seen, not spoken by the voice).
+- **T1 now says «घटाइए» twice in a row** in `vo_t1_rm_t` («अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ घटाइए।»). That follows from the change; worth hearing.
+
+# MT03A01_L02_S07 — round 50: no blocks on the cover; a chalk rocket instead (2026-12-30)
+
+Source: the user's message of 2026-12-30, "remove blocks and at the bottom, is there any other way to make it interesting 4". I offered four ideas (chalk rocket, living doodles, tap the "?", game-logo title) and the user picked **"Chalk rocket"**. File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on round 49, which is not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r49/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | Cover | "remove blocks and at the bottom" | ✅ | Round 49's hundred flat, ten rod and one cube (and their shadows and hops) are gone from the bottom right of the cover; no code or CSS for them is left. Frame `r49/r50a/c011.png`. |
+| 2 | Cover | "is there any other way to make it interesting" → the user's pick: "Chalk rocket" | ✅ | Once the three "?" are written, a small chalk rocket draws itself stroke by stroke to the right of the sum, next to the star doodle (6.32–6.94 s). It lifts off in a puff of chalk dust and zooms once around the sum (7.0–8.25 s): up, over the top, down the left, under the "?", up the right. As it flies, it leaves chalk stars that fade. It lands back by the star with a small squash, and the star twinkles (8.3 s). While the cover waits for Play, the rocket wiggles with its flame flickering every ~3.6 s, between the "?" bob and the star twinkle. Real-time film `r49/film50/sheet.png` (rocket at x 763 → 481 → 645 → 812 between 7.26 and 8.05 s, parked at 8.31 s); exact frames `r49/rk2/sheet.png`, `r49/rk3/sheet.png`. 0 errors. |
+
+## How I read the points (correct any)
+- **1:** "remove blocks and at the bottom" = remove round 49's blocks standing at the bottom right. Everything else from round 49 stays: the sparkles on the "?", the "?" bob, the star twinkle and the corner stars.
+- **2:** the "4" read as "give me options", so four ideas were offered; the user chose one.
+- **Rocket colour:** the rocket is white chalk like the sum, with no colour (round 37: one colour of text; round 45: white chalk). It links to the lesson's rocket game pages (P4–P6).
+
+## Decisions (round 50)
+- **Rocket drawing:** the rocket is five chalk strokes (body, porthole, two fins, flame) in the same chalk-grain SVG as the sum, drawn by their dash like the numerals. Its strokes are thinner (7 vs 10.5) so it reads as a doodle, not a numeral.
+- **Its route:** one SVG path counter-clockwise around the sum, from (812, 262) back to the same place. In flight the rocket is a little smaller (×0.78 within the first and last 8% of the route). This keeps it on the board across the top, where there are only 18 px between the frame and the numerals; it skims the tops of the numerals there for about 0.1 s.
+- **Motion:** power1.inOut (slow lift-off, fast, slow landing). Each of the 12 trail stars appears when the rocket passes it (worked out from the ease's inverse), so the trail follows the rocket under any playback speed or seek.
+- **Reduced motion:** the finished board with the rocket parked by the star, every stroke drawn, no trail, nothing moving.
+- **Timeline:** now ends at 8.95 s (was 7.5 s). The Play button waits for the cover ("sg-cover-built"), so it turns active about 1.45 s later than in round 49: about 2.8 s after the greeting ends (6.14 s), instead of 1.4 s.
+- **Phase:** `dataset.phase` gains "rocket" (from 6.32 s); nothing in the lesson reads it.
+- **Cache:** `20261230r50` in both HTML files.
+
+## Card diff (round 50)
+- None. card.json is unchanged byte for byte.
+
+**Changed beyond the points:**
+- **tools/lessons.py:** the `landing_hero` comment now says "round 50: no blocks beside it" (no effect on the card).
+
+## EAR-CHECK (round 50)
+- None: no new or changed sounds.
+
+## Verification (round 50)
+- **Probes:**
+  - `r49/coverfilm2.py`: real-time film from load every 0.25 s, with the rocket's position in each label, 0 errors;
+  - `r49/seek.py`: the cover held and its timeline stepped to exact times (callbacks on), 0 errors;
+  - `r49/check.py`, reduced motion: `__sgCoverBuilt` true, phase "done", every stroke drawn (rocket included), rocket parked at (812, 262), 0 errors;
+  - `r49/check.py`, waiting animation: 12 different "?" positions and 6 rocket poses in 3.6 s;
+  - `r49/afterplay.py`: Play pressed, lesson started; the cover is hidden, `cw-live` is off and nothing on it moves (1 state in 3 s), 0 errors.
+- **Mount sweep:** 28/28 lines, no errors. Each page's element count is 27 higher than in round 49, because the hidden cover stays in the page: the rocket (32 elements) and the 4 dust specks of its lift-off, minus round 49's 9 block elements.
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "145 VO lines · 0 not on disk yet".
+- **Limits:** headless Chrome, muted, at 1333×750. No one has watched the rocket on a tablet yet. The flight is 1.25 s; whether that is too fast for a child to follow is a judgement for someone watching it live.
+
+## Observations: noticed, NOT changed
+- **The Play button arrives ~1.45 s later** because of the rocket (above). If that feels long, the rocket could start flying while the last "?" is written, giving back about 0.6 s.
+- **The other three ideas** (living doodles, tap the "?", game-logo title) were not built; any of them can be added later.
+- **Across the top** the rocket briefly skims the tops of 586 (about 0.1 s): the only way through the gap between the board's frame and the numerals.
+
+# MT03A01_L02_S07 — round 49: the old chalkboard cover back, with more life (2026-12-30)
+
+Source: the user's message of 2026-12-30: "bring back the old cover page / we need to make that cover page interesting". File2 only; File1 was not touched. Nothing is staged, committed or pushed. Built on commit 4f0cfa0 (rounds 47 and 48). Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r49/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | Cover | "bring back the old cover page" | ✅ | Round 47's game cover (sky, number tiles, floating blocks, rocket) is gone. The chalkboard cover from rounds 45–46 is back: the board picture, the doodles, the chalk stick writing **586 − 234** and "? ? ?" in step with the greeting. The cover code in app.js, the landing preload line, the `.cw-*` rules in style.css and codex.md are restored from commit 6acf5b6 (before round 47); the only differences are the round-49 additions in row 2. Round 47's other two changes (the dashed ring, the grey blocks) and round 48's shop pictures are untouched. Film of the restored board before the additions: `r49/old/sheet.png`. |
+| 2 | Cover | "we need to make that cover page interesting" | ✅ | The board and its chalk sum are unchanged; around them:<br>• **Block buddies:** the lesson's own hundred flat, ten rod and one cube stand on the floor to the right of the board, each on a soft shadow. They pop up one after another as the board starts (0.12, 0.24, 0.36 s). On «तीन-अंकीय» each one hops, with a squash and stretch, as its column's digits nod (3.6, 3.82, 4.04 s: hundreds, tens, ones). All three jump when the chalk goes back to the ledge (6.42 s).<br>• **Sparkles:** each "?" is written in a burst of yellow star sparkles (5.64, 5.94, 6.24 s; `r49/spark_crop.png`).<br>• **Still moving while it waits for Play:** about every 3 s the three "?" bob one after another (ones first), the blocks bob, and the doodle star twinkles. Five small stars twinkle in the card's empty corners.<br>The timeline still ends at 7.5 s, so the Play button turns active at the same moment as before. Film `r49/final/sheet.png`, 0 errors. |
+
+## How I read the points (correct any)
+- **1:** "the old cover page" = the chalkboard cover just before round 47 (rounds 45–46), not the earlier block-building covers (rounds 9–11).
+- **2:** "interesting" = more life and more of a game feel around the board, without clutter and without changing what the board says. So: no new art (the blocks are the lesson's own pictures), no sounds, the answer stays "?" (round 37), and the digits stay white chalk (round 37: one colour of text; round 45: white chalk). Not added, ask if wanted: blocks or "?" that bounce when tapped, sound effects, coloured chalk.
+
+## Decisions (round 49)
+- **Restore:** the round-47 cover code and its CSS were swapped back for the 6acf5b6 text. codex.md and the lessons.py comment were also restored, which undoes round 47's "cover drawn in code" note.
+- **Block buddies:** these are added inside the same cover code (`[cover hto_write]`) as `.cw-buddy` with a `.cw-foot` shadow.
+  - They stand on a floor at y 606: the flat is 136 px wide at x 964, the rod 150 px tall at x 1114, the cube 40 px wide at x 1150 (scene px).
+  - The board's frame ends at x 958 and y 483, so nothing overlaps it.
+  - If a picture is missing, its block is simply left out.
+- **Waiting animation:** a separate repeating gsap timeline, played by `tick()` only while the cover is live (on the cover, shown, not paused, page visible, no review hold, no reduced motion). The `.cw-live` class runs the corner stars' CSS animation under the same rule. When Play is pressed and the cover hides, both stop.
+- **Kept contracts:** "sg-cover-built" (the Play button waits for it), reduced motion → the finished board at once (blocks standing, nothing moving), restart with the greeting, `scene._coverTimeline`, `dataset.phase`.
+- **Cache:** `20261230r49` in both HTML files.
+
+## Card diff (round 49)
+- None. card.json is unchanged byte for byte.
+
+**Changed beyond the points:**
+- **tools/lessons.py:** one comment on `landing_hero` (no effect on the card).
+
+## EAR-CHECK (round 49)
+- None: no new or changed sounds.
+
+## Verification (round 49)
+- **Probes:**
+  - `r49/coverfilm.py`: the cover filmed from load, every 0.5 s and every 0.25 s (`r49/final`, `r49/new2`), 0 errors;
+  - `r49/check.py`: waiting animation sampled every 0.1 s for 3.6 s after the writing ends, giving 8 different "?" positions and 9 block positions (it moves);
+  - `r49/check.py`, reduced motion: `__sgCoverBuilt` true, phase "done", every chalk stroke drawn, blocks standing, no bobbing, corner stars still, 0 errors;
+  - `r49/afterplay.py`: Play pressed, lesson started; the cover is hidden, `cw-live` is off and nothing on it moves (1 state in 3 s), 0 errors.
+- **Mount sweep:** 28/28 lines, no errors.
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json stay CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical;
+  - build: "145 VO lines · 0 not on disk yet".
+- **Limits:** headless Chrome, muted, at 1333×750. No one has watched the new cover on a tablet yet.
+
+## Observations: noticed, NOT changed
+- **The Lead's round-47 point** (the board "gives a classroom vibe") is reversed here at your request. If the Lead raises it again, the blocks and the motion are the game-feel parts; the board itself is unchanged.
+- **`assets/codex/cover_board.webp`** is used again, so round 47's note that it could be deleted no longer applies.
+- **The waiting animation** stops wherever it is when Play is pressed. The cover is hidden by then, so this is never seen.
+- **The `output/` folders** committed in 4f0cfa0 (`imagegen/toy-shop-review-20261230/`, `shop-install-r48/`) are from round 48, not this round. They were left alone.
+
 # MT03A01_L02_S07 — round 48: install the reviewed picture-book shop art (2026-12-30)
 
 Source: user, "now add these images in the file". File2 only. Nothing staged, committed or pushed.

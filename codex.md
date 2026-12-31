@@ -3,12 +3,6 @@
 This is the brief for Codex, or any image model, to paint the art for this lesson.
 It matches the build of 2026-12-13 (round 17), plus the round-39 pictures below (2026-12-24; the toy shop's sizes as of round 40).
 
-## Round 47: the cover no longer uses a picture
-
-**Why.** The Lead said the chalkboard cover felt like a classroom; the cover should feel like a game the child wants to play, without clutter. The cover is now **drawn in code** from art the lesson already has: a sky with slow sun rays and clouds, the game pages' sum panel with its number tiles (586 − 234 and "? ? ?"), the lesson's three blocks (`assets/pv_flat_matched.webp`, `assets/pv_rod11.webp`, `assets/pv_cube10.webp`) floating on the left, and the rocket (`assets/codex/rk_rocket_lit.webp`) hovering on the right.
-
-**So nothing new is needed for the cover.** `assets/codex/cover_board.webp` (round 12, row 1 below) is no longer used; the section "The cover (the first screen)" below is kept only as a record. Do not paint a new cover background unless a later round asks for one.
-
 ## Round 39: the toy shop (T1) and the space can (P6), new and optional
 
 **Why.** T1 now opens on its story told as a picture, a toy shop, instead of a line of text. P6's blue fuel cans were hard to see against the blue sky of space. Both are **drawn in CSS for now** (the user: "if u need new assets add it in the codex file, but for now create it using css"). Each picture below replaces its CSS stand-in as soon as it is in `ASSET_SIZES` (see "After adding the files"). Until then the CSS version stays, so any subset works.
@@ -114,7 +108,7 @@ Save each picture as a WebP at the exact path and size given.
 The page stretches every image to the box it is given, so keep the exact aspect ratio.
 The sizes are 2× the box, so the art stays sharp on tablets.
 
-### The cover (the first screen) - not used since round 47 (see the top)
+### The cover (the first screen)
 
 | File (exact path) | File size (px) | Shown at (px) | What it is |
 |---|---|---|---|

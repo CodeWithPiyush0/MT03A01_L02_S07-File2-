@@ -70,6 +70,9 @@ ASK_COL = {"o": vo("vo_ask_o", "कितनी इकाइयाँ बची�
 # child builds names the column the next block goes in - every page where the child adds blocks (T2, T3, G1, G2)
 MAKE = {"mk_h": vo("vo_mk_h", "सैकड़ा बनाइए।"), "mk_t": vo("vo_mk_t", "दहाई बनाइए।"), "mk_o": vo("vo_mk_o", "इकाई बनाइए।")}
 ASK = vo("vo_vs_ask", "अब कितने बचे? सही संख्या चुनिए।")                    # pages 6-8 (unchanged)
+# (round 52, the Lead: "If the child removes any Hundreds blocks and then taps Check, play: «इसमें शून्य सैकड़े घटाने हैं, यानी कुछ
+# नहीं।»" - G2, G5) not recorded: an Edge TTS stand-in (tools/edge_vo.py) until the SME's take comes
+ZERO_WRONG = vo("vo_zero_h", "इसमें शून्य सैकड़े घटाने हैं, यानी कुछ नहीं।")
 # (round 45, point 4, the user's answer: a tap on the column that already lent is a plain wrong tap) vo_vs_nope «अभी इसकी ज़रूरत
 # नहीं हैं।» is gone (vo_source/replaced_r45/)
 
@@ -95,12 +98,13 @@ slides.append({
         "built": vo("vo_t1_built", "यह हमने ब्लॉक्स से संख्या दो सौ छियासी बना ली।"),
         "sub": vo("vo_t1_sub", "अब दो सौ छियासी में से एक सौ बावन घटाते हैं।"),
         # (round 20, point 5: "Add the highlighted text") Swiftie's hand takes the two ones away on «एक» and «दो» (data.tapw)
-        "rm_o": vo("vo_t1_rm_o", "पहले इकाइयाँ घटाते हैं, छह में से दो इकाइयाँ हटाते हैं, एक, दो।"),
-        "left_o": vo("vo_t1_left_o", "छह में से दो इकाइयाँ हटाने पर बचीं, चार इकाइयाँ।"),
-        "rm_t": vo("vo_t1_rm_t", "अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ हटाइए।"),
-        "left_t": vo("vo_t1_left_t", "आठ में से पाँच दहाइयाँ हटाने पर बचीं, तीन दहाइयाँ।"),    # (round 20, point 5 - CHANGES.md R1: after the tens)
-        "rm_h": vo("vo_t1_rm_h", "दो सैकड़ों में से एक सैकड़ा हटाइए।"),
-        "left_h": vo("vo_t1_left_h", "दो में से एक सैकड़ा हटाने पर बचा, एक सैकड़ा।"),            # (round 20, point 5 - R1: after the hundreds)
+        # (round 52: the SME's new takes - «हटा…» -> «घटा…»; vo_t1_rm_t / _rm_h replace round 51's splices)
+        "rm_o": vo("vo_t1_rm_o", "पहले इकाइयाँ घटाते हैं, छह में से दो इकाइयाँ घटाते हैं, एक, दो।"),
+        "left_o": vo("vo_t1_left_o", "छह में से दो इकाइयाँ घटाने पर बचीं, चार इकाइयाँ।"),
+        "rm_t": vo("vo_t1_rm_t", "अब आप दहाइयाँ घटाइए। आठ दहाइयों में से पाँच दहाइयाँ घटाइए।"),
+        "left_t": vo("vo_t1_left_t", "आठ में से पाँच दहाइयाँ घटाने पर बचीं, तीन दहाइयाँ।"),    # (round 20, point 5 - CHANGES.md R1: after the tens)
+        "rm_h": vo("vo_t1_rm_h", "दो सैकड़ों में से एक सैकड़ा घटाइए।"),
+        "left_h": vo("vo_t1_left_h", "दो में से एक सैकड़ा घटाने पर बचा, एक सैकड़ा।"),            # (round 20, point 5 - R1: after the hundreds)
         "total": vo("vo_t1_total", "दो सौ छियासी में से एक सौ बावन घटाने पर हमें मिले, एक सैकड़ा, तीन दहाइयाँ और चार इकाइयाँ, यानी एक सौ चौंतीस।")},
     "lit": {"intro": [["दो सौ छियासी", "a"]], "built": [["दो सौ छियासी", "a"]],
             "story": [["दो सौ छियासी", "a"], ["एक सौ बावन", "b"]], "story1": [["दो सौ छियासी", "a"], ["एक सौ बावन", "b"]]},
@@ -127,22 +131,24 @@ slides.append({
         "tap_o": vo("vo_t2_tap_t", "तो एक दहाई पर टैप करके उसे इकाइयों में बदलिए।"),
         "opened_o": "vo_g2_opened_o",
         "now_o": vo("vo_t2_now_o", "अब यहाँ बारह इकाइयाँ हो गईं।"),
-        # (round 46: the SME's new take - the child takes the ones away, so «… हटाइए»)
-        "rm_o": vo("vo_t2_rm_o", "अब आप इनमें से छह इकाइयाँ हटाइए।"),
+        # (round 46: the SME's new take - the child takes the ones away; round 52: «… घटाइए», the SME's new takes)
+        "rm_o": vo("vo_t2_rm_o", "अब आप इनमें से छह इकाइयाँ घटाइए।"),
         "left_o": vo("vo_t2_left_o", "बचीं छह इकाइयाँ।"),
-        "rm_t": vo("vo_t2_rm_t", "अब छह में से दो दहाइयाँ हटाइए।"),      # (round 20, point 6 - CHANGES.md R2: 7 - 1 = 6 tens)
-        "rm_h": vo("vo_t2_rm_h", "तीन में से दो सैकड़े हटाइए।"),
+        "rm_t": vo("vo_t2_rm_t", "अब छह में से दो दहाइयाँ घटाइए।"),      # (round 20, point 6 - CHANGES.md R2: 7 - 1 = 6 tens)
+        # (round 52, the Lead: "T2: Tutorial Screen - VO added") after the tens and after the hundreds, as left_o after the ones;
+        # the Lead's «बची» written «बचीं» (plural, as left_o - the same slip fixed in round 1)
+        "left_t": vo("vo_t2_left_t", "बचीं चार दहाइयाँ।"),
+        "rm_h": vo("vo_t2_rm_h", "तीन में से दो सैकड़े घटाइए।"),
+        "left_h": vo("vo_t2_left_h", "बचा एक सैकड़ा।"),
         "total": vo("vo_t2_total", "तीन सौ बाहत्तर में से दो सौ छब्बीस घटाने पर हमें मिले, एक सैकड़ा, चार दहाइयाँ और छह इकाइयाँ, यानी एक सौ छियालीस।"),
-        "rule": vo("vo_t2_rule", "जब ऊपर कम हों, तो बगल वाले से एक लेते हैं।"), **MAKE},   # (round 46: the SME's new take)
+        **MAKE},   # (round 52, the Lead: "VO Removal: Delete vo_t2_rule completely." - vo_source/replaced_r52/)
     # (round 3, point 2: "when it says jab upper kam ho … highlight the number") ऊपर 2 < नीचे 6 (amber); the दहाई that gave one
     # (7 -> 6) and its column; the ones it became (12) and their column
     # (round 21, row 1: "Highlight missing hain. When VO plays: पहले तीन सैकड़े, फिर सात दहाइयाँ और दो इकाइयाँ रखिए।") each place's
     # digit and column light as it is said, as on G1
     "lit": {"intro": [["तीन सौ बाहत्तर", "a"]], "built": [["तीन सौ बाहत्तर", "a"]],
             "build": [["तीन सैकड़े", "a.h"], ["तीन सैकड़े", "col.h"], ["सात दहाइयाँ", "a.t"], ["सात दहाइयाँ", "col.t"],
-                      ["दो इकाइयाँ", "a.o"], ["दो इकाइयाँ", "col.o"]],
-            "rule": [["जब ऊपर कम हों", "a.o.old!"], ["जब ऊपर कम हों", "b.o!"], ["बगल वाले से एक", "a.t"],
-                     ["बगल वाले से एक", "col.t"], ["लेते हैं", "a.o"], ["लेते हैं", "col.o"]]},
+                      ["दो इकाइयाँ", "a.o"], ["दो इकाइयाँ", "col.o"]]},
     # (round 20, point 6: "Remove the counting VO while subtracting" · "Only the required blocks are tappable")
     # (round 37, point 3: "… and user will tap on ones blocks to remove") hand: [] - the child takes the ones away too
     # (round 38: "user should be able to remove any blocks not specific one also all blocks should have pulse not specific") no
@@ -158,16 +164,16 @@ slides.append({
         "build": vo("vo_t3_build", "पहले चार सैकड़े, फिर तीन दहाइयाँ और नौ इकाइयाँ रखिए।"),
         "built": vo("vo_t3_built", "बहुत बढ़िया! आपने ब्लॉक्स से चार सौ उनतालीस बना लिया।"),
         "sub": vo("vo_t3_sub", "अब चार सौ उनतालीस में से एक सौ छियासठ घटाते हैं।"),
-        "rm_o": vo("vo_t3_rm_o", "पहले इकाइयाँ घटाइए। नौ में से छह इकाइयाँ हटाइए।"),
+        "rm_o": vo("vo_t3_rm_o", "पहले इकाइयाँ घटाइए। नौ में से छह इकाइयाँ घटाइए।"),   # (round 52: «हटाइए» -> «घटाइए» here and below, the SME's new takes)
         "left_o": vo("vo_t3_left_o", "अब तीन इकाइयाँ बचीं।"),
         "cant_t": vo("vo_t3_cant_t", "अब दहाइयाँ घटाते हैं। तीन में से छह दहाइयाँ नहीं घटा सकते।"),
         # (round 37, the user's answer: T3's borrow is the child's tap too) vo_t3_open_t is gone (vo_source/replaced_r37/)
         "tap_t": vo("vo_t3_tap_h", "तो एक सैकड़े पर टैप करके उसे दहाइयों में बदलिए।"),
         "opened_t": vo("vo_t3_opened_t", "ये एक सैकड़ा, दस दहाइयों में बदल गया।"),
         "now_t": vo("vo_t3_now_t", "अब तेरह दहाइयाँ हो गईं।"),
-        "rm_t": vo("vo_t3_rm_t", "अब तेरह में से छह दहाइयाँ हटाइए।"),
+        "rm_t": vo("vo_t3_rm_t", "अब तेरह में से छह दहाइयाँ घटाइए।"),
         "left_t": vo("vo_t3_left_t", "सात दहाइयाँ बचीं।"),
-        "rm_h": vo("vo_t3_rm_h", "तीन में से एक सैकड़ा हटाइए।"),
+        "rm_h": vo("vo_t3_rm_h", "तीन में से एक सैकड़ा घटाइए।"),
         "left_h": vo("vo_t3_left_h", "दो सैकड़े बचे।"),
         "total": vo("vo_t3_total", "चार सौ उनतालीस में से एक सौ छियासठ घटाने पर दो सैकड़े, सात दहाइयाँ और तीन इकाइयाँ बचीं। यानी दो सौ तिहत्तर।"), **MAKE},
     "lit": {"intro": [["चार सौ उनतालीस", "a"]], "built": [["चार सौ उनतालीस", "a"]],
@@ -184,7 +190,7 @@ def guided(sid, a, b, opts, au, build, lit=None, extra=None):
     s = {"id": sid, "phase": "guided", "eis": "iconic", "type": "HTO_VSUB", "prompt_hi": "घटाइए।",
          "audio": dict(au, ask=ASK, wr1=WR1, **(MAKE if build == "child" else {})), "lit": lit or {},
          "data": {"a": a, "b": b, "mode": "guided", "build": build, "answer": "mcq", "options": opts, "count": False,
-                  "bot": True, "bg": "workshop"}}   # (round 3, point 6: the bot holding the sum; round 4, point 6: its workshop)
+                  "bot": True, "bg": "workshop", "check": True}}   # (round 3, point 6: the bot holding the sum; round 4, point 6: its workshop; round 52: the Check button - app.js removeCol)
     # (round 20, points 9-11: "Remove counting VO while subtracting" on G1, G2, G3)
     s["data"].update(extra or {})
     late(s["audio"]["correct"]); s["audio"]["correct_late"] = s["audio"]["correct"] + "_late"
@@ -193,42 +199,50 @@ def guided(sid, a, b, opts, au, build, lit=None, extra=None):
 slides.append(guided("G1", 469, 215, [254, 244, 684], {
     "prompt": vo("vo_g1_prompt", "चार सौ उनहत्तर में से दो सौ पंद्रह घटाइए।"),
     "build": vo("vo_g1_build", "सबसे पहले चार सौ उनहत्तर बनाइए, जिसमें चार सैकड़े, छह दहाइयाँ और नौ इकाइयाँ हैं।"),
-    "built": vo("vo_g1_built", "बहुत बढ़िया! आपने संख्या चार सौ उनहत्तर बना ली।"),
-    "sub": vo("vo_g1_sub", "और अब दो सौ पंद्रह घटाते हैं। दो सौ पंद्रह में दो सैकड़े, एक दहाई और पाँच इकाइयाँ हैं।"),
-    "rm_o": vo("vo_g1_rm_o", "अब नौ में से पाँच इकाइयाँ हटाइए।"),
-    "rm_t": vo("vo_g1_rm_t", "अब छह में से एक दहाई हटाइए।"),
-    "rm_h": vo("vo_g1_rm_h", "अब चार में से दो सैकड़े हटाइए।"),
+    # (round 52: the SME's new takes - built and sub trimmed, «हटाइए» -> «घटाइए»)
+    "built": vo("vo_g1_built", "बहुत बढ़िया!"),
+    "sub": vo("vo_g1_sub", "अब इनमें दो सौ पंद्रह घटाते हैं। दो सौ पंद्रह में दो सैकड़े, एक दहाई और पाँच इकाइयाँ हैं।"),
+    "rm_o": vo("vo_g1_rm_o", "अब नौ में से पाँच इकाइयाँ घटाइए।"),
+    "rm_t": vo("vo_g1_rm_t", "अब छह में से एक दहाई घटाइए।"),
+    "rm_h": vo("vo_g1_rm_h", "अब चार में से दो सैकड़े घटाइए।"),
+    # (round 52, the Lead, G1: "Incorrect removal: Restore all blocks … Play the relevant instructional VO … Use only the final
+    # instructional phrase from the corresponding VO files") the SME's recordings of those phrases - after a wrong Check
+    "wa_o": vo("vo_g1_rm_o_wa", "पाँच इकाइयाँ घटाइए।"),
+    "wa_t": vo("vo_g1_rm_t_wa", "एक दहाई घटाइए।"),
+    "wa_h": vo("vo_g1_rm_h_wa", "दो सैकड़े घटाइए।"),
     "h2": vo("vo_g1_h2", "दो सैकड़े, पाँच दहाइयाँ और चार इकाइयाँ बची हैं।"),
     "reveal": vo("vo_g1_reveal", "सही उत्तर दो सौ चौवन है।"),
     "correct": vo("vo_g1_correct", "शाबाश! चार सौ उनहत्तर में से दो सौ पंद्रह घटाने पर दो सौ चौवन बचे।")}, "child",
     # (round 4, point 4: "jisme X saikre, Y dahai or Z ikai - highlight the number") / point 8: as on T1-T3
     {"build": [["चार सौ उनहत्तर", "a"], ["चार सैकड़े", "a.h"], ["चार सैकड़े", "col.h"], ["छह दहाइयाँ", "a.t"], ["छह दहाइयाँ", "col.t"],
                ["नौ इकाइयाँ", "a.o"], ["नौ इकाइयाँ", "col.o"]],
-     "built": [["चार सौ उनहत्तर", "a"]], "sub": [["दो सौ पंद्रह घटाते", "b"]]},
+     "sub": [["दो सौ पंद्रह घटाते", "b"]]},   # (round 52: «… चार सौ उनहत्तर बना ली» is gone from the built line, and its light)
     {"dimB": True}))   # (round 20, point 9: "Display the subtraction expression (469 − 215) on screen, then fade 215 when the child needs to create the required blocks")
 
+# (round 52, the Lead, G2: "Display 345 blocks in PV table pehle se. Delete the VO vo_g2_build.") built from the start, as G3 -
+# vo_g2_build and the child's build (its «… बनाइए» reminders) are gone (vo_source/replaced_r52/)
 slides.append(guided("G2", 345, 37, [308, 312, 318], {
     "prompt": vo("vo_g2_prompt", "तीन सौ पैंतालीस में से सैंतीस घटाइए।"),
-    "build": vo("vo_g2_build", "सबसे पहले तीन सौ पैंतालीस बनाइए।"),
-    "sub": vo("vo_g2_sub", "और अब सैंतीस घटाते हैं। सैंतीस में तीन दहाइयाँ और सात इकाइयाँ हैं।"),
+    "sub": vo("vo_g2_sub", "सैंतीस में तीन दहाइयाँ और सात इकाइयाँ हैं।"),   # (round 52: the SME's new take, trimmed)
     "regroup_o": vo("vo_g2_regroup_o", "पाँच में से सात इकाइयाँ नहीं घटाई जा सकतीं, तो एक दहाई को इकाइयों में बदलिए।"),   # (round 20, point 10)
     "opened_o": vo("vo_g2_opened_o", "ये एक दहाई, दस इकाइयों में बदल गई।"),
     "now_o": vo("vo_g2_now_o", "अब यहाँ पंद्रह इकाइयाँ हो गईं।"),
-    "rm_o": vo("vo_g2_rm_o", "अब इनमें से सात इकाइयाँ हटाइए।"),
-    "rm_t": vo("vo_g2_rm_t", "अब तीन में से तीन दहाइयाँ हटाइए।"),
+    "rm_o": vo("vo_g2_rm_o", "अब इनमें से सात इकाइयाँ घटाइए।"),   # (round 52: «हटाइए» -> «घटाइए», the SME's new takes)
+    "rm_t": vo("vo_g2_rm_t", "अब तीन में से तीन दहाइयाँ घटाइए।"),
     "zero_h": vo("vo_g2_zero_h", "सैकड़ों में से शून्य सैकड़ा घटाना है। शून्य यानी कुछ नहीं।"),
+    "zw_h": ZERO_WRONG,   # (round 52: hundreds taken away and Check tapped)
     "h2": vo("vo_g2_h2", "तीन सैकड़े, शून्य दहाइयाँ और आठ इकाइयाँ बची हैं।"),
     "reveal": vo("vo_g2_reveal", "सही उत्तर तीन सौ आठ है।"),
-    "correct": vo("vo_g2_correct", "शाबाश! तीन सौ पैंतालीस में से सैंतीस घटाने पर तीन सौ आठ बचे।")}, "child",
-    {"build": [["तीन सौ पैंतालीस", "a"]], "sub": [["सैंतीस घटाते", "b"]], "now_o": [["पंद्रह इकाइयाँ", "a.o"], ["पंद्रह इकाइयाँ", "col.o"]]}))
+    "correct": vo("vo_g2_correct", "शाबाश! तीन सौ पैंतालीस में से सैंतीस घटाने पर तीन सौ आठ बचे।")}, False,
+    {"sub": [["सैंतीस", "b"]], "now_o": [["पंद्रह इकाइयाँ", "a.o"], ["पंद्रह इकाइयाँ", "col.o"]]}))
 
 slides.append(guided("G3", 437, 184, [253, 353, 243], {
     "prompt": vo("vo_g3_prompt", "चार सौ सैंतीस में से एक सौ चौरासी घटाइए।"),
     # (round 21: the SME's sheet marks vo_g3_sub DELETE - the bot shows the whole sum from the start)
     "rm_o": vo("vo_g3_rm_o", "पहले इकाइयाँ घटाइए।"),
     "regroup_t": vo("vo_g3_regroup_t", "तीन में से आठ दहाइयाँ नहीं घटाई जा सकतीं, तो एक सैकड़ा दहाइयों में बदलिए।"),   # (round 20, point 11)
-    "rm_t": vo("vo_g3_rm_t", "तेरह में से आठ दहाइयाँ हटाइए।"),
-    "rm_h": vo("vo_g3_rm_h", "अब तीन में से एक सैकड़ा हटाइए।"),
+    "rm_t": vo("vo_g3_rm_t", "तेरह में से आठ दहाइयाँ घटाइए।"),   # (round 52: «हटाइए» -> «घटाइए», the SME's new takes)
+    "rm_h": vo("vo_g3_rm_h", "अब तीन में से एक सैकड़ा घटाइए।"),
     "h2": vo("vo_g3_h2", "यहाँ दो सैकड़े, पाँच दहाइयाँ और तीन इकाइयाँ बची हैं।"),
     "reveal": vo("vo_g3_reveal", "सही उत्तर दो सौ तिरपन है।"),
     "correct": vo("vo_g3_correct", "शाबाश! चार सौ सैंतीस में से एक सौ चौरासी घटाने पर दो सौ तिरपन बचे।")}, False,
@@ -248,50 +262,57 @@ def left_line(k, n):
     return f"यहाँ {NUMW[n]} {wn} बचे हैं।" if k == "h" else f"यहाँ {NUMW[n]} {wn} बची हैं।"
 
 
-def practice(sid, a, b, tint, au, extra=None, lit=None):
+def practice(sid, a, b, tint, au, extra=None, lit=None, phase="practice", cp=None):
+    """(round 52, the Lead: "Rename P1 to G4", "Rename P2 to G5", and «अब आपकी बारी।» after G6 - so P3 is G6) the keypad pages, now
+    G4-G6 of the guided part (phase); their clips keep their ids (cp: the P1-P3 prefix of vo_p1_wr2_o …)"""
     R = split3(a - b)
     au = dict(au, wr3=WR3_DIGIT, **{"ask_" + k: c for k, c in ASK_COL.items()}, **{"wr1_" + k: c for k, c in WA1.items()})
     for k in "hto":
-        au["wr2_" + k] = vo(f"vo_{sid.lower()}_wr2_{k}", left_line(k, R[k]))
+        au["wr2_" + k] = vo(f"vo_{(cp or sid).lower()}_wr2_{k}", left_line(k, R[k]))
     if "correct_late" not in au:
         late(au["correct"]); au["correct_late"] = au["correct"] + "_late"
     # (round 45, point 4: "for removing the blocks from g3 to last page … user can tap any other blocks also, but only required
     # column's blocks will pulse") anyBlock: every block takes a tap; a wrong one wiggles, the 3rd plays the reminder
-    d = {"a": a, "b": b, "mode": "practice", "build": False, "answer": "type", "bg": "workshop", "bot": True, "anyBlock": True}   # (round 2, point 10: no robot; round 3, point 6: the charging bot; round 5, point 9: the G pages' workshop bg)
+    d = {"a": a, "b": b, "mode": "practice", "build": False, "answer": "type", "bg": "workshop", "bot": True, "anyBlock": True,
+         "check": True}   # (round 52, the Lead's notes 2-5: the Check button on every guided page)   # (round 2, point 10: no robot; round 3, point 6: the charging bot; round 5, point 9: the G pages' workshop bg)
     d.update(extra or {})
     # (round 37, point 6) was «ब्लॉक हटाकर घटाइए और उत्तर लिखिए।»
-    return {"id": sid, "phase": "practice", "eis": "iconic", "type": "HTO_VSUB", "prompt_hi": "घटाइए।",
+    return {"id": sid, "phase": phase, "eis": "iconic", "type": "HTO_VSUB", "prompt_hi": "घटाइए।",
             "audio": au, "data": d, "lit": lit or {}}
 
-slides.append(practice("P1", 461, 228, "#7C5CFF", {
+# (round 52, the Lead: "P1 → G4: Rename P1 to G4. Delete the VO vo_p1_order.") vo_source/replaced_r52/
+slides.append(practice("G4", 461, 228, "#7C5CFF", {
     "intro": vo("vo_p1_intro", "चार सौ इकसठ में से दो सौ अट्ठाईस घटाइए।"),
-    "order": vo("vo_p1_order", "पहले इकाई घटाइए, फिर दहाई, और फिर सैकड़ा।"),
     "need_o": vo("vo_p1_need_o", "एक दहाई के बंडल को इधर लाइए।"),
     # (round 3, point 8: the reminder after the ten is brought was still «एक दहाई के बंडल को इधर लाइए») the line after it
-    "lent_o": vo("vo_p1_lent_o", "अब ग्यारह में से आठ इकाइयाँ हटाइए।"),
+    "lent_o": vo("vo_p1_lent_o", "अब इसमें से आठ इकाइयाँ घटाइए।"),   # (round 52: the SME's new take)
     "go_t": vo("vo_vs_go_t", "अब दहाइयाँ घटाइए।"),
     "go_h": vo("vo_vs_go_h", "अब सैकड़े घटाइए।"),
-    "correct": vo("vo_p1_correct", "शाबाश! चार सौ इकसठ में से दो सौ अट्ठाईस घटाने पर बचे दो सौ तैंतीस।")}))
+    "correct": vo("vo_p1_correct", "शाबाश! चार सौ इकसठ में से दो सौ अट्ठाईस घटाने पर बचे दो सौ तैंतीस।")}, phase="guided", cp="P1"))
 
-slides.append(practice("P2", 563, 42, "#FF7A59", {
-    "intro": vo("vo_p2_intro", "पाँच सौ तिरसठ में से बयालीस घटाइए। पहले इकाई, फिर दहाई और फिर सैकड़ा घटाइए।"),
-    "go_o": vo("vo_p2_go_o", "तीन में से दो इकाइयाँ हटाइए।"),
-    "go_t": vo("vo_p2_go_t", "अब छह में से चार दहाइयाँ हटाइए।"),
-    "zero_h": vo("vo_p2_zero_h", "बयालीस में कोई सैकड़ा नहीं होता, इसलिए एक भी सैकड़ा नहीं हटाना है।"),
+# (round 52, the Lead: "P2 → G5: Rename P2 to G5. Delete the VO vo_p2_zero_h." - vo_source/replaced_r52/) the hundreds: «अब सैकड़े
+# घटाइए।» (the user's answer: G4's line), the Check button live from the start; hundreds taken + Check: «इसमें शून्य सैकड़े …»
+slides.append(practice("G5", 563, 42, "#FF7A59", {
+    "intro": vo("vo_p2_intro", "पाँच सौ तिरसठ में से बयालीस घटाइए।"),   # (round 52: the SME's new takes - trimmed, and shorter go lines)
+    "go_o": vo("vo_p2_go_o", "इकाइयाँ घटाइए।"),
+    "go_t": vo("vo_p2_go_t", "अब दहाइयाँ घटाइए।"),
+    "go_h": "vo_vs_go_h",
+    "zw_h": ZERO_WRONG,
     "correct": vo("vo_p2_correct", "शाबाश! पाँच सौ इक्कीस बचे।"),
     # (round 21: the SME's sheet changed the correct line but kept its late twin - recorded as written)
     "correct_late": vo("vo_p2_correct_late", "पाँच सौ इक्कीस ब्लॉक्स बचे।")},
-    lit={"correct": [["पाँच सौ इक्कीस", "q"]], "correct_late": [["पाँच सौ इक्कीस", "q"]]}))
+    lit={"correct": [["पाँच सौ इक्कीस", "q"]], "correct_late": [["पाँच सौ इक्कीस", "q"]]}, phase="guided", cp="P2"))
 
-slides.append(practice("P3", 518, 263, "#00B8A9", {
+# (round 52, the Lead: «अब आपकी बारी।» "after G6 and before the Game" - P3 is G6)
+slides.append(practice("G6", 518, 263, "#00B8A9", {
     "intro": vo("vo_p3_intro", "पाँच सौ अठारह में से दो सौ तिरसठ घटाइए।"),
-    "go_o": vo("vo_p3_go_o", "आठ में से तीन इकाइयाँ हटाइए।"),
+    "go_o": vo("vo_p3_go_o", "इकाइयाँ घटाइए।"),   # (round 52: the SME's new takes - shorter)
     "regroup_t": vo("vo_p3_regroup_t", "एक सैकड़ा यहाँ लाकर दस दहाइयों में बदलिए।"),
-    "now_t": vo("vo_p3_now_t", "अब ग्यारह में से छह दहाइयाँ हटाइए।"),
-    "go_h": vo("vo_p3_go_h", "अब चार में से दो सैकड़े हटाइए।"),
+    "now_t": vo("vo_p3_now_t", "अब दहाइयाँ घटाइए।"),
+    "go_h": vo("vo_p3_go_h", "अब सैकड़े घटाइए।"),
     "correct": vo("vo_p3_correct", "शाबाश! दो सौ पचपन बचे।"),
     "correct_late": vo("vo_p3_correct_late", "दो सौ पचपन ब्लॉक्स बचे।")},   # (round 21: as P2)
-    lit={"correct": [["दो सौ पचपन", "q"]], "correct_late": [["दो सौ पचपन", "q"]]}))
+    lit={"correct": [["दो सौ पचपन", "q"]], "correct_late": [["दो सौ पचपन", "q"]]}, phase="guided", cp="P3"))
 
 # ======== deck pages 13-15 - Independent practice 4-6: numbers only - round 2, point 13: «स्विफ्टी का रॉकेट» ========
 # one game over three pages: each right answer is a fuel can that fills a third of Swiftie's rocket; after P6 it lifts off
@@ -525,6 +546,10 @@ for s in slides:
             cues["sub"] = [frac(au["sub"], 0) + .02, frac(au["sub"], max(0, i - 1)) * .9]
             # (round 45: the SME's sub lines end after their first sentence - no places named, so none lit)
             cues["subPlaces"] = places(au["sub"], i) if i < len(t.rstrip()) else []
+            # (round 52: G2's new sub line is its old second sentence alone - «सैंतीस में तीन दहाइयाँ और सात इकाइयाँ हैं।» - it still
+            # names the places, so they still light as it names them)
+            if not cues["subPlaces"] and any(w in t for w, _ in PLACE_OF):
+                cues["subPlaces"] = places(au["sub"])
         if "total" in au:
             p = places(au["total"], VO[au["total"]].find("पर"))
             cues["total"] = p + [at(au["total"], "यानी")]
@@ -569,7 +594,7 @@ card = {
     "theme": "toybox",
     "title": {"hi": "3-अंकीय संख्याओं का घटाव", "en": "Regroup & subtract 3-digit numbers vertically"},
     # deck page 2: the title over the hundred-flat, ten-rod and cube hero (blue / green / orange)
-    "landing_hero": {"kind": "hto_write", "a": 586, "b": 234},   # (round 12, point 4: the greeting's "ऊपर-नीचे लिखकर घटाना" - the sum written on a chalkboard; round 9 was "hto_break"; round 32, point 1: "don't need to show the carry/borrow" - a sum with no exchange, was 452 - 128; round 47, point 1: no chalkboard - a game title screen: the same sum on the game pages' tiles, the lesson's blocks and the rocket)
+    "landing_hero": {"kind": "hto_write", "a": 586, "b": 234},   # (round 12, point 4: the greeting's "ऊपर-नीचे लिखकर घटाना" - the sum written on a chalkboard; round 9 was "hto_break"; round 32, point 1: "don't need to show the carry/borrow" - a sum with no exchange, was 452 - 128; round 49: the chalkboard back - round 47's game cover undone; round 50: no blocks beside it)
     "skill_description_hi": "3-अंकीय संख्याओं को ऊपर-नीचे लिखकर घटाता है — पुनः समूहन (दहाई या सैकड़ा तोड़कर) के साथ और उसके बिना।",
     "phase_distribution": phase_n,
     "scaffold_rules": {"nudge_timeout_ms": {"tutorial": 12000, "guided": 12000, "practice": 12000, "independent": 12000},
