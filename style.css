@@ -3717,6 +3717,7 @@ body.band-mini .prompt-band{clip-path:inset(0 100% 0 0 round 999px);opacity:0;po
 .rk2-layer{position:absolute;left:0;top:0;width:1333px;height:750px;will-change:translate;}
 .rk2-sky{top:-3000px;height:3750px;background:linear-gradient(180deg,#04051A 0%,#090D30 14%,#141F5C 30%,#2A4E9E 48%,#4F92E0 64%,#8CC9F7 80%,#CDEBFF 100%);}
 .rk2-o{position:absolute;display:block;}
+.rk2-o.rk2-lv-fade{transition:opacity .6s ease;}   /* (round 54) a level above comes into view as the rocket lifts off for it */
 .rk2-o > svg{display:block;}
 .rk2-stars{position:absolute;left:0;top:0;width:1333px;height:750px;opacity:0;will-change:translate,opacity;}
 .rk2-stars i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFF;box-shadow:0 0 6px 1px rgba(255,255,255,.7);animation:rk2Tw 2.6s ease-in-out infinite;}

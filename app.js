@@ -11113,13 +11113,22 @@ const RK2 = (function(){
     if(ART("rk_tower")) obj(near, "rk_tower", TC - SZ(46), TB - SZ(420), SZ(92), SZ(420), TOWER); else obj(near, "rk_tower", TC - SZ(23), TB - SZ(420), SZ(46), SZ(420), TOWER);
     obj(near, "rk_pad", PL, padY, SZ(330), SZ(150), PAD);
     const cfill = add(near, "i", "rk2-fill rk2-fill-cloud", "left:-1700px;top:" + px(540 - VH + 150) + ";width:4733px;height:900px");
-    obj(near, "rk_cloudsea", -40, 540 - VH, 1413, 210, CLOUDSEA);
-    obj(near, "rk_skydock", XC - SZ(165), deckY("rk_skydock") - VH, SZ(330), SZ(140), SKYDOCK);
-    obj(near, "rk_station", XC - SZ(173), deckY("rk_station") - 2 * VH, SZ(350), SZ(140), STATION);
+    const sea = obj(near, "rk_cloudsea", -40, 540 - VH, 1413, 210, CLOUDSEA);
+    const sky2 = obj(near, "rk_skydock", XC - SZ(165), deckY("rk_skydock") - VH, SZ(330), SZ(140), SKYDOCK);
+    const st3 = obj(near, "rk_station", XC - SZ(173), deckY("rk_station") - 2 * VH, SZ(350), SZ(140), STATION);
+    /* (round 54, the user: "in the game part when first level loads bottom part of level 2 visible which should not happen") a level
+       above the page's own is not shown until the rocket climbs to it (W.reveal at lift-off): level 2's cloud sea starts right at
+       level 1's top edge, so it and its dock showed above the stage on a screen taller than 16:9 (the world runs on past the stage,
+       round 4, point 10), and in P4's crane shot; the same for level 3's station above P5 */
+    const LV = [[2, [sea, sky2]], [3, [st3]]];
+    LV.forEach(([, els])=> els.forEach(e => e.classList.add("rk2-lv")));
+    W.upTo = Math.floor(c0 / VH) + 1;
     W.root = root;
     W.apply = ()=>{ W.layers.forEach(l => l.el.style.translate = px(W.mx * l.dx) + " " + px(l.el.fn ? l.el.fn(W.c) : W.c * l.f));
       stars.style.opacity = String(Math.max(0, Math.min(1, (W.c - 300) / 900)));
-      cfill.style.opacity = W.c > 700 ? "1" : "0"; };   /* (under the cloud sea - only once the camera is up there) */
+      cfill.style.opacity = W.c > 700 ? "1" : "0";   /* (under the cloud sea - only once the camera is up there) */
+      LV.forEach(([n, els])=> els.forEach(e => e.style.opacity = n <= W.upTo ? "" : "0")); };
+    W.reveal = n =>{ if(n <= W.upTo) return; LV.forEach(([, els])=> els.forEach(e => e.classList.add("rk2-lv-fade"))); W.upTo = n; W.apply(); };
     W.apply();
     /* (round 37, point 10: "due to parallax effect when I move mouse the background also move which should not happen") the layers no
        longer lean with the pointer (W.mx stays 0) */
@@ -11247,11 +11256,12 @@ PVModules.HTO_ROCKET = {
       if(G) gsap.fromTo(Wo.root, { x: -3 }, { x: 3, duration: .05, repeat: 15, yoyo: true, ease: "none", onComplete: ()=> gsap.set(Wo.root, { x: 0 }) });
       await C.wait(850);
       const gone = [panel].concat(W.all(), Mq ? [Mq.box] : []);
-      if(!G){ gone.forEach(e => e.style.opacity = "0"); Wo.c = stage * VH; Wo.apply(); if(last) rk.style.opacity = "0"; else rk.classList.remove("rk2-burn", "rk2-fuel"); await C.wait(400); return; }
+      if(!G){ gone.forEach(e => e.style.opacity = "0"); Wo.reveal(stage + 1); Wo.c = stage * VH; Wo.apply(); if(last) rk.style.opacity = "0"; else rk.classList.remove("rk2-burn", "rk2-fuel"); await C.wait(400); return; }
       gsap.to(gone, { opacity: 0, y: 70, duration: .5, ease: "power2.in", stagger: .03 });
       sc.classList.add("rk2-flying");
       const tl = gsap.timeline();
       tl.to(rk, { y: -300, duration: 1.5, ease: "power2.in" }, 0)
+        .call(()=> Wo.reveal(stage + 1), null, .2)   /* (round 54) the next level comes into view as the camera starts to climb */
         .to(Wo, { c: stage * VH, duration: 3.1, ease: "power2.inOut", onUpdate: ()=>{ if(!sc.isConnected){ tl.kill(); return; } Wo.apply(); } }, .2)
         .to(rk, { rotation: 2.5, duration: .35, yoyo: true, repeat: 5, ease: "sine.inOut" }, .6);
       if(!last){

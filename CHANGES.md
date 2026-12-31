@@ -1,3 +1,46 @@
+# MT03A01_L02_S07 — round 54: the game's first level no longer shows level 2 (2026-12-31)
+
+Source: the user's message of 2026-12-31: "in the game part when first level loads bottom part of level 2 visible which should not happen please fix it asap". File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on rounds 49–53, which are not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r54/…`.
+
+## Checklist
+| # | page | change (verbatim) | status | proof |
+|---|---|---|---|---|
+| 1 | P4 (game, level 1) | "in the game part when first level loads bottom part of level 2 visible which should not happen" | ✅ | **Cause:** level 2's cloud sea starts right at level 1's top edge, with level 2's sky dock above it. The game draws its world past the stage edges (round 4, point 10: "fill the same bg outside the 16:9"). So level 2 showed in two places:<br>• P4's opening crane shot, which starts 240 px up: the dock and clouds filled the top of the screen;<br>• the band above the stage on any screen taller than 16:9, all the time.<br>**Now:** a level above the page's own stays hidden until the rocket lifts off for it. Then it fades in (0.6 s) as the camera starts to climb.<br>Frames in a 4:3 window: before `r54/before_tall.png`, after `r54/after_tall.png` (crane shot opening, P4 settled, P5). The crane shot now opens on plain sky. |
+
+## How I read the point (correct any)
+- **"bottom part of level 2":** level 2's cloud sea and sky dock, seen above level 1. Level 3's station showed above P5 (level 2) in the same way, so the same fix covers it. P6 has nothing above it but space.
+
+## Decisions (round 54)
+- **Hidden, not moved:** level 2 still sits exactly where it was, so the flight and the landing on the sky dock are unchanged. Its cloud sea and dock are only hidden while the camera rests on level 1. Level 3's station is hidden while on P5.
+- **Revealed at lift-off:** each level appears 0.2 s into the climb, when the camera starts to move (the same point in the reduced-motion jump). The fade is added only then, so nothing animates on load.
+- **Cache:** `20261231r54` in both HTML files.
+
+## Card diff (round 54)
+- None.
+
+**Changed beyond the point:**
+- **The same fix above P5** (level 3's station), because it is the same fault one level up.
+
+## EAR-CHECK (round 54)
+- None: no sounds changed.
+
+## Verification (round 54)
+- **Files:**
+  - the `node` syntax check is OK;
+  - app.js, style.css and card.json are CRLF (0 bare LF);
+  - index.html and MT03A01_L02_S07.html are byte-identical.
+- **The game played through, P4 → P5 → P6 → celebration:** right cans tapped, a 4:3 window, a frame every 0.45 s (`r54/flight.txt`, `r54/fl/`, sheet `r54/flight_sheet.png`). The hidden or shown state of the levels above:
+  - P4: hidden;
+  - P4's lift-off: level 2 shown, landing on its dock;
+  - P5: level 3 still hidden;
+  - P5's lift-off: level 3 shown.
+  0 errors.
+- **The sweep:** all 13 slides mount in both files, 0 errors.
+- **Limits:** autoplay in headless Chrome, not on a tablet; no human play-through.
+
+## Observations: noticed, NOT changed
+- None.
+
 # MT03A01_L02_S07 — round 53: the retry takes any blocks; the Check button's shade; sounds for T1's toys (2026-12-31)
 
 Source: the user's message of 2026-12-31: "see after mistake in removing the blocks, the blocks reset, the user should be able to remove any blocks, not specific one but after fixed number of removal the tapping on blocks will be disabled just like it was earlier" / "there is some kind of glitch or something on check button, it gets dark gray when appear then its shade changes" / "also I need sfx when toys appears and when removed so please add it asap". File2 only; File1 was not touched. Nothing is staged, committed or pushed. Builds on rounds 49–52, which are not committed yet. Status key: ✅ done (with proof) · ⚑ flagged back · ⏳ pending · N/C. Probes are in the session scratchpad, `r53/…`.
